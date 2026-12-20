@@ -348,9 +348,6 @@ main { flex: 1; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling
 .sup-card, .basket { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); padding: 12px 14px; margin-bottom: 10px; } .basket .btn { margin-top: 12px; } .basket .btn-row { margin-top: 0; }
 .basket-h { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-size: 16px; padding-bottom: 6px; } .basket-h small { display: block; font-size: 12px; color: var(--text-2); font-weight: 400; } .basket-t { text-align: right; font-weight: 600; font-size: 15px; white-space: nowrap; }
 .sug { border-top: 1px solid var(--surface-2); padding: 8px 0; } .sug .qty-val { min-width: 0; padding: 0 2px; white-space: nowrap; } .qty-btn, .del-btn { width: 32px; height: 32px; flex-shrink: 0; }
-.stepper { display: flex; align-items: center; gap: 6px; padding-top: 4px; font-size: 13.5px; color: var(--text-2); flex: 1; } .stepper .qty-btn { width: 38px; height: 38px; border: 1px solid var(--border); background: var(--surface-2); border-radius: var(--r-sm); font-size: 18px; } .stepper input { width: 60px; height: 38px; text-align: center; border: 1px solid var(--border); border-radius: var(--r-sm); background: var(--bg); font: 500 16px 'DM Sans',sans-serif; color: var(--text); } .stepper input:focus { border-color: var(--green); outline: none; } .stepper span { white-space: nowrap; margin-left: 2px; } .cost { font-weight: 500; font-size: 14px; white-space: nowrap; }
-.need { display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: 6px; } .need > div { border-radius: var(--r-sm); padding: 6px 8px; background: var(--bg); min-width: 0; } .need > div > span { display: block; font-size: 11.5px; color: var(--text-2); line-height: 1.3; margin-bottom: 2px; } .need b { font-weight: 500; font-size: 15px; line-height: 1.6; } .need .on { background: var(--green-light); } .need .on b { font-weight: 600; color: var(--green); }
-.need .st-in input { width: 100%; min-width: 0; height: 36px; background: var(--surface); } .need .st-in { gap: 4px; } .need .st-in span { min-width: 0; } .sug .need { margin: 6px 0 2px; } .ord, .st-act > b { font-weight: 600; font-size: 13.5px; } .st-act .stepper { padding-top: 0; } .st-act { justify-content: flex-start; } .st-act .pantry-act-btn { margin-left: auto; min-height: 38px; padding: 0 14px; }
 .tip { font-size: 12.5px; line-height: 1.5; color: var(--green); background: var(--green-light); border-radius: var(--r-sm); padding: 7px 10px; margin-top: 6px; } .tip b { font-weight: 600; } .tip .link { padding: 3px 0; } .tip.quiet { background: var(--surface-2); color: var(--text-2); } .tip.min { background: var(--amber-light); color: #7A5020; margin-top: 4px; } .tip.min .link { color: #7A5020; }
 .note { width: 100%; text-align: left; border: none; background: var(--blue-light); color: var(--blue); border-radius: var(--r-sm); padding: 10px 12px; margin-bottom: 10px; font: 400 13px/1.45 'DM Sans',sans-serif; cursor: pointer; }
 .days { display: flex; gap: 4px; } .field .days label { flex: 1; margin: 0; text-transform: none; letter-spacing: 0; font-size: 12.5px; position: relative; } .days input { position: absolute; opacity: 0; } .days span { display: block; text-align: center; padding: 9px 0; border: 1px solid var(--border); border-radius: var(--r-xs); background: var(--bg); } .days input:checked + span { background: var(--green); color: #fff; border-color: var(--green); } .days input:focus-visible + span { outline: 2px solid var(--green); outline-offset: 2px; }
@@ -490,7 +487,7 @@ main { flex: 1; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling
         <button class="inner-tab" onclick="pantryTab('components')">Components</button>
       </div>
       <div id="pantry-ing-wrap">
-        <div class="inner-tabs week"><button data-week="1" onclick="setWeek(1)">1 week</button><button data-week="2" class="active" onclick="setWeek(2)">2 weeks</button></div>
+        <div class="inner-tabs week"><button data-week="this" class="active" onclick="setWeek('this')">This week</button><button data-week="next" onclick="setWeek('next')">Next week</button></div>
         <div class="search-wrap" style="padding-top:2px"><span class="search-icon"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg></span><input type="search" id="pantry-ing-search" placeholder="Search ingredients…" oninput="renderStock()"></div>
         <div class="chip-row" id="stock-chips"></div>
         <div id="stock-gaps"></div>
@@ -519,7 +516,7 @@ main { flex: 1; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling
     <!-- ORDERS -->
     <section class="section" id="sec-orders">
       <div class="inner-tabs"><button class="inner-tab active" data-t="suggest" onclick="orderTab('suggest')">Suggested</button><button class="inner-tab" data-t="orders" onclick="orderTab('orders')">Orders<span id="orders-n"></span></button><button class="inner-tab" data-t="suppliers" onclick="orderTab('suppliers')">Suppliers</button><button class="inner-tab" data-t="history" onclick="orderTab('history')">History</button></div>
-      <div id="ot-suggest"><div class="inner-tabs week"><button data-week="1" onclick="setWeek(1)">1 week</button><button data-week="2" class="active" onclick="setWeek(2)">2 weeks</button></div><div class="pad" id="ot-suggest-list"><div class="loading">Loading…</div></div></div>
+      <div id="ot-suggest"><div class="inner-tabs week"><button data-week="this" class="active" onclick="setWeek('this')">This week</button><button data-week="next" onclick="setWeek('next')">Next week</button></div><div class="pad" id="ot-suggest-list"><div class="loading">Loading…</div></div></div>
       <div id="ot-orders" style="display:none"><div class="pad" id="ot-orders-list"></div></div>
       <div id="ot-suppliers" style="display:none"><div class="pad"><div id="sup-cards"></div><button class="btn btn-ghost" onclick="openSupplier()">Add supplier</button></div></div>
       <div id="ot-history" style="display:none"><div class="pad" id="ot-history-list"></div></div>
@@ -621,7 +618,6 @@ main { flex: 1; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling
 <div class="overlay" id="m-send"><div class="modal"><div class="modal-handle"></div><div id="send-body"></div></div></div>
 <div class="overlay" id="m-login"><div class="modal"><div class="modal-handle"></div><div id="login-body"></div></div></div>
 <div class="overlay" id="m-access"><div class="modal"><div class="modal-handle"></div><div id="access-body"></div></div></div>
-<div class="overlay" id="m-extra"><div class="modal"><div class="modal-handle"></div><div id="extra-body"></div></div></div>
 <div id="toast" role="status"></div>
 
 <!-- ADD / EDIT CHEF -->
@@ -1982,33 +1978,31 @@ let _toastT;
 function toast(msg, bad) { const t = $id('toast'); t.textContent = msg; t.classList.toggle('bad', !!bad); t.classList.add('on'); clearTimeout(_toastT); _toastT = setTimeout(() => t.classList.remove('on'), bad ? 6000 : 2600); }
 // every save goes through here, so a failed one is never silent
 async function must(q, what = 'Not saved') { const { data, error } = await q; if (error) { toast(`${what}: ${error.message}`, true); throw error; } return data; }
-const addD = (iso, n) => { const d = new Date(iso + 'T12:00'); d.setDate(d.getDate() + n); return toDateStr(d); };
-const dShort = iso => new Date(iso + 'T12:00').toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
-// orders go out on Mondays: week 1 ends on the coming Sunday (on a Sunday, the next one)
-const viewEnd = w => { const m = monday(new Date(addD(dayISO(), 1) + 'T12:00')); return addD(toDateStr(m), 6 + 7 * (w - 1)); };
+const mondayISO = (add = 0) => { const m = monday(new Date()); m.setDate(m.getDate() + add * 7); return toDateStr(m); };
 
 // ═══════════════════════════════════════════
 // STOCK
 // ═══════════════════════════════════════════
-Object.assign(S, { status: [], weeks: 2, stockView: 'act', stockCat: 'all', comps: [], suppliers: [], offers: [], gaps: [], pick: {}, packs: {}, amts: {}, skip: {} });
-const ORDER = { out: 0, order: 1, count: 2, coming: 3, ok: 4, later: 5, idle: 6 };
-try { if (localStorage.getItem('kos-weeks') === '1') S.weeks = 1; } catch {}
+Object.assign(S, { status: [], stockWeek: 'this', stockView: 'act', stockCat: 'all', comps: [], suppliers: [], offers: [], gaps: [], pick: {}, packs: {}, skip: {} });
+const ORDER = { out: 0, order: 1, count: 2, coming: 3, ok: 4, idle: 5 };
+const weekISO = () => mondayISO(S.stockWeek === 'next' ? 1 : 0);
 const st = id => S.status.find(x => x.ingredient_id === id);
 
 async function fetchStatus() {
-  const weeks = S.weeks;
+  const wk = weekISO(), to = new Date(wk + 'T12:00'); to.setDate(to.getDate() + 6);
+  const from = wk > dayISO() ? wk : dayISO();
   const [rows, needs] = await Promise.all([
-    must(db.rpc('kos_status', { p_weeks: weeks }), "Couldn't load stock"),
-    must(db.rpc('kos_needs', { p_from: dayISO(), p_to: viewEnd(weeks) }), "Couldn't load planned use"),
+    must(db.rpc('kos_stock_status', { p_week: wk }), "Couldn't load stock"),
+    must(db.rpc('kos_needs', { p_from: from, p_to: toDateStr(to) }), "Couldn't load planned use"),
   ]);
-  if (weeks !== S.weeks) return; // the view was switched meanwhile
+  if (wk !== weekISO()) return; // the week was switched meanwhile
   S.status = rows || [];
   S.gaps = [...new Set((needs || []).map(n => n.problem).filter(Boolean))];
   updatePantryBadge();
 }
 async function loadPantry() {
   if (!S.status.length) $id('pantry-ing-list').innerHTML = '<div class="loading">Loading…</div>';
-  await Promise.all([fetchStatus(), loadComps(), loadOffers()]);
+  await Promise.all([fetchStatus(), loadComps()]);
   renderStock(); renderPantryComp();
 }
 function pantryTab(tab) {
@@ -2016,8 +2010,8 @@ function pantryTab(tab) {
   $id('pantry-ing-wrap').style.display  = tab === 'ingredients' ? '' : 'none';
   $id('pantry-comp-wrap').style.display = tab === 'components' ? '' : 'none';
 }
-async function setWeek(w) { S.weeks = w; try { localStorage.setItem('kos-weeks', w); } catch {} S.packs = {}; S.amts = {}; renderWeekBtns(); await fetchStatus(); renderStock(); if (S.section === 'orders') renderSuggest(); }
-function renderWeekBtns() { document.querySelectorAll('[data-week]').forEach(b => { const w = +b.dataset.week; b.classList.toggle('active', w === S.weeks); b.textContent = `Order for ${w} week${w > 1 ? 's' : ''}`; }); }
+async function setWeek(w) { S.stockWeek = w; S.packs = {}; renderWeekBtns(); await fetchStatus(); renderStock(); if (S.section === 'orders') renderSuggest(); }
+function renderWeekBtns() { document.querySelectorAll('[data-week]').forEach(b => b.classList.toggle('active', b.dataset.week === S.stockWeek)); }
 function setStockView(v) { S.stockView = v; renderStock(); }
 
 function renderStock() {
@@ -2034,33 +2028,24 @@ function renderStock() {
   const empty = q ? 'No ingredient with that name.' : S.stockView === 'act' && cnt.use ? 'All good. Nothing to order or count.' : 'Nothing is tracked yet.<br>Open <b>All</b>, tap an ingredient and set its weekly minimum.';
   $id('pantry-ing-list').innerHTML = list.length ? list.map(stockRow).join('') : `<div class="empty"><p>${empty}</p></div>`;
 }
-const STATE = { out: 'Out', order: 'Order', count: 'Count it', coming: 'On its way', ok: 'Enough', later: '', idle: '' };
-const roundUp = (n, u) => { n = +n; const step = ['kg', 'liter'].includes(u) ? (n < 0.1 ? 0.01 : n < 1 ? 0.1 : n < 10 ? 0.5 : 1) : ['g', 'ml'].includes(u) ? (n < 100 ? 10 : 50) : 1; return +(Math.ceil(+(n / step).toFixed(6)) * step).toFixed(3); };
-const orderTxt = x => x.packs ? packTxt(x.packs, x.pack_size, x.unit) : 'about ' + qty(roundUp(x.short, x.unit), x.unit);
-// − [type here] +   used in Suggested and in Orders
-const unitTxt = u => ({ piece: 'pcs', liter: 'l' }[u] || u || '');
-const stepper = (name, val, after, act) => `<div class="stepper"><button class="qty-btn" aria-label="Less ${esc(name)}" onclick="(${act})(-1)">−</button><input type="text" inputmode="decimal" autocomplete="off" aria-label="Order amount of ${esc(name)}" value="${+val}" onfocus="this.select()" onchange="(${act})(0,this)"><button class="qty-btn" aria-label="More ${esc(name)}" onclick="(${act})(1)">+</button><span>${after}</span></div>`;
-// one step up or down for amounts without packs
-const stepOf = (n, u) => ['kg', 'liter'].includes(u) ? (n < 1 ? 0.1 : n < 10 ? 0.5 : 1) : ['g', 'ml'].includes(u) ? 50 : 1;
+const STATE = { out: 'Out', order: 'Order', count: 'Count it', coming: 'On its way', ok: 'Enough', idle: '' };
+const orderTxt = x => x.packs ? packTxt(x.packs, x.pack_size, x.unit) : qty(x.short, x.unit);
 const planned = x => +x.use_kitchen + +x.use_bakery + +x.extra;
-// have · need next week · need 2 weeks · order
-const isSun = () => new Date().getDay() === 0;
-const wLabel = w => isSun() ? (w === 1 ? 'Next week' : 'Next 2 weeks') : (w === 1 ? 'This week' : 'With next week');
-function needGrid(x, have) {
-  return `<div class="need"><div><span>You have</span>${have}</div><div class="${S.weeks === 1 ? 'on' : ''}"><span>${wLabel(1)}</span><b>${+x.need_w1 ? qty(x.need_w1, x.unit) : '0'}</b></div><div class="${S.weeks === 2 ? 'on' : ''}"><span>${wLabel(2)}</span><b>${+x.need_w2 ? qty(x.need_w2, x.unit) : '0'}</b></div></div>`;
-}
-const haveIn = x => `<label class="st-in"><input type="text" inputmode="decimal" autocomplete="off" aria-label="${esc(x.name)} in stock" placeholder="–" value="${x.in_stock ?? ''}" onchange="saveStock('${x.ingredient_id}',this)" onfocus="this.select()"><span>${esc(unitTxt(x.unit))}</span></label>`;
-const orderCtl = l => stepper(l.x.name, l.packs || l.amt, l.packs ? `× ${qty(l.o.pack_size, l.x.unit)}` : unitTxt(l.x.unit), `setAmt.bind(null,'${l.x.ingredient_id}')`);
 function stockRow(x) {
-  const cls = { out: 'out-stock', order: 'low-stock', count: 'count-stock' }[x.state] || '', id = x.ingredient_id, live = x.state !== 'idle';
+  const cls = { out: 'out-stock', order: 'low-stock', count: 'count-stock' }[x.state] || '';
   const bits = [];
-  if (x.runs_out) bits.push(`Needed ${dShort(x.runs_out)}`);
-  if (+x.on_order > 0) bits.push(`${qty(x.on_order, x.unit)} already in orders`);
-  if (x.later_day && x.later_day > viewEnd(2)) bits.push(`Later: ${qty(x.later_qty, x.unit)} from ${dShort(x.later_day)}`);
-  if (x.supplier) bits.push(esc(x.supplier));
-  const head = `<button class="st-main" onclick="openStock('${id}')"><span class="st-name">${esc(x.name)}</span><span class="st-sub">${bits.join(' · ') || (live ? 'Tap for details' : 'Not tracked')}</span></button>`;
-  return `<div class="pantry-row ${cls}" data-stock="${id}">${live ? `${head}${needGrid(x, haveIn(x))}` : `<div class="st-row">${head}${haveIn(x)}</div>`}
-    ${['out', 'order'].includes(x.state) ? `<div class="st-act"><b>Order</b>${orderCtl(line(x))}<button class="pantry-act-btn order" onclick="quickOrder('${id}')">Add</button></div>` : x.state === 'count' ? '<div class="st-act"><span>Type what you have to see what to order</span></div>' : ''}
+  if (x.week_min != null) bits.push(`Min ${qty(x.week_min, x.unit)}`);
+  if (planned(x) > 0) bits.push(`Planned ${qty(planned(x), x.unit)}`);
+  if (+x.on_order > 0) bits.push(`Ordered ${qty(x.on_order, x.unit)}`);
+  return `<div class="pantry-row ${cls}" data-stock="${x.ingredient_id}">
+    <div class="st-row">
+      <button class="st-main" onclick="openStock('${x.ingredient_id}')">
+        <span class="st-name">${esc(x.name)}</span>
+        <span class="st-sub">${bits.join(' · ') || 'Not tracked'}</span>
+      </button>
+      <label class="st-in"><input type="text" inputmode="decimal" autocomplete="off" aria-label="${esc(x.name)} in stock" placeholder="–" value="${x.in_stock ?? ''}" onchange="saveStock('${x.ingredient_id}',this)" onfocus="this.select()"><span>${esc({ piece: 'pcs', liter: 'l' }[x.unit] || x.unit || '')}</span></label>
+    </div>
+    ${['out', 'order'].includes(x.state) ? `<div class="st-act"><span><b>${x.state === 'out' ? 'Out. ' : ''}Order ${orderTxt(x)}</b>${x.supplier ? ` · ${esc(x.supplier)}` : ''}</span><button class="pantry-act-btn order" onclick="quickOrder('${x.ingredient_id}')">Add to order</button></div>` : x.state === 'count' ? '<div class="st-act"><span>Planned for this week, but not counted yet</span></div>' : ''}
   </div>`;
 }
 async function refreshRow(id) {
@@ -2074,7 +2059,6 @@ async function saveStock(id, input) {
   if (Number.isNaN(v)) { toast('Please type a number.', true); input.value = x.in_stock ?? ''; return; }
   try {
     await must(db.from('kos_stock').upsert({ ingredient_id: id, in_stock: v, counted_at: v == null ? null : new Date().toISOString() }, { onConflict: 'ingredient_id' }));
-    delete S.packs[id]; delete S.amts[id]; // a new count means a new suggestion
     await refreshRow(id);
   } catch (e) { input.value = x.in_stock ?? ''; }
 }
@@ -2082,9 +2066,9 @@ async function saveStock(id, input) {
 // one ingredient: where every number comes from
 function openStock(id) {
   const x = st(id); if (!x) return;
-  const u = x.unit, uses = planned(x), min = +(x.week_min || 0), auto = x.fresh ? '1 week' : `${S.weeks} week${S.weeks > 1 ? 's' : ''}`;
-  const src = { bakery: 'Bakery Planner', kitchen: 'Kitchen prep', extra: 'Added by you' };
-  const why = (x.why || []).map(w => `<div class="eq"><span>${esc(w.label || 'Prep')}<small>${dShort(w.day)} · ${src[w.source]}${w.problem ? " · some units can't be converted" : ''}</small></span><b>${w.qty == null ? '?' : qty(w.qty, u)}</b></div>`).join('');
+  const u = x.unit, wk = S.stockWeek === 'next' ? 'next week' : 'this week';
+  const why = (x.why || []).map(w => `<div class="eq"><span>${esc(w.label || 'Prep')}<small>${w.source === 'bakery' ? 'Bakery Planner' : 'Kitchen prep'}${w.problem ? ' · some units can\'t be converted' : ''}</small></span><b>${w.qty == null ? '?' : qty(w.qty, u)}</b></div>`).join('');
+  const uses = planned(x), min = +(x.week_min || 0);
   $id('stock-body').innerHTML = `
     <div class="modal-title" style="margin-bottom:4px">${esc(x.name)}</div>
     <p class="hint" style="margin-bottom:14px">${x.counted_at ? 'Last counted ' + new Date(x.counted_at).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }) : 'Not counted yet'}</p>
@@ -2092,53 +2076,42 @@ function openStock(id) {
       <div class="field"><label for="sd-stock">In stock (${esc(u)})</label><input id="sd-stock" inputmode="decimal" autocomplete="off" value="${x.in_stock ?? ''}"></div>
       <div class="field"><label for="sd-min">Weekly minimum</label><input id="sd-min" inputmode="decimal" autocomplete="off" value="${x.week_min ?? ''}"></div>
     </div>
-    <div class="field"><label for="sd-cover">Order enough for</label><select id="sd-cover">${AHEAD.map(([d, l]) => `<option value="${d}" ${(x.cover_days ?? '') === d ? 'selected' : ''}>${d === '' ? `Automatic (${x.fresh ? 'fresh, 1 week' : '1–2 weeks'})` : l}</option>`).join('')}${x.cover_days && !AHEAD.some(k => k[0] === x.cover_days) ? `<option value="${x.cover_days}" selected>${x.cover_days} days</option>` : ''}</select>
-      <p class="hint" style="margin-top:5px">Pick longer only for small things that keep and fit on the shelf, like agar.</p></div>
+    <div class="field-row">
+      <div class="field"><label for="sd-extra">Extra ${wk}</label><input id="sd-extra" inputmode="decimal" autocomplete="off" value="${+x.extra || ''}" placeholder="0"></div>
+      <div class="field"><label for="sd-note">What for</label><input id="sd-note" value="${esc(x.extra_note || '')}" placeholder="e.g. Saturday wedding"></div>
+    </div>
     <button class="btn btn-primary" onclick="saveStockDetail('${id}')">Save</button>
     <div class="eqs">
-      <div class="eq-h">Planned use until ${dShort(x.until)}</div>
-      ${why || '<div class="eq"><span class="hint">Nothing planned in prep or the Bakery Planner</span></div>'}
-      ${x.later_day ? `<div class="eq"><span class="hint">Later, from ${dShort(x.later_day)}: too early to buy</span><b>${qty(x.later_qty, u)}</b></div>` : ''}
-      <button class="link" onclick="openExtra('${id}')">Add or remove extra use, e.g. an event</button>
+      <div class="eq-h">Planned use ${wk}</div>
+      ${why || (+x.extra ? '' : `<div class="eq"><span class="hint">Nothing planned in prep or the Bakery Planner</span></div>`)}
+      ${+x.extra ? `<div class="eq"><span>${esc(x.extra_note || 'Extra')}<small>Added by you</small></span><b>${qty(x.extra, u)}</b></div>` : ''}
       <div class="eq-h">What to order</div>
-      <div class="eq"><span>Needed<small>${uses >= +x.need && uses ? 'Planned use' : min ? `Weekly minimum of ${qty(min, u)}` : 'No minimum set'}</small></span><b>${qty(x.need, u)}</b></div>
+      <div class="eq"><span>Needed ${wk}<small>${uses > min ? 'Planned use is higher than the minimum' : min ? 'The weekly minimum' : 'No minimum set'}</small></span><b>${qty(x.need, u)}</b></div>
+      ${+x.used_before > 0 ? `<div class="eq"><span>Used before then<small>Rest of this week</small></span><b>+ ${qty(x.used_before, u)}</b></div>` : ''}
       <div class="eq"><span>In stock</span><b>− ${qty(x.in_stock, u)}</b></div>
       ${+x.on_order > 0 ? `<div class="eq"><span>In your orders</span><b>− ${qty(x.on_order, u)}</b></div>` : ''}
-      ${+x.short > +x.lack ? `<div class="eq"><span>More, to last until ${dShort(x.until)}<small>Your “Order enough for” setting</small></span><b>+ ${qty(x.short - x.lack, u)}</b></div>` : ''}
-      <div class="eq total"><span>${x.in_stock == null ? 'Count it first' : +x.short > 0 ? `Order ${qty(x.short, u)}` : 'Enough'}${x.runs_out ? `<small>Needed ${dShort(x.runs_out)}</small>` : ''}</span><b>${+x.short > 0 && x.packs ? orderTxt(x) : ''}</b></div>
+      <div class="eq total"><span>${x.in_stock == null ? 'Count it first' : +x.short > 0 ? 'Short by ' + qty(x.short, u) : 'Enough'}</span><b>${+x.short > 0 ? orderTxt(x) : ''}</b></div>
     </div>
     <div class="btn-row"><button class="btn btn-ghost" onclick="closeModal('m-stock')">Close</button><button class="btn btn-ghost" onclick="closeModal('m-stock');openOffers('${id}')">Suppliers &amp; prices</button></div>`;
   showModal('m-stock');
 }
-const AHEAD = [['', ''], [3, '3 days'], [7, '1 week'], [14, '2 weeks'], [30, '1 month'], [60, '2 months'], [90, '3 months'], [180, '6 months'], [365, '1 year']];
 async function saveStockDetail(id) {
-  const x = st(id), stock = num($id('sd-stock').value), min = num($id('sd-min').value), cover = $id('sd-cover').value;
-  if ([stock, min].some(Number.isNaN)) { toast('Please check the numbers.', true); return; }
-  const row = { ingredient_id: id, week_min: min, in_stock: stock, cover_days: cover ? +cover : null };
+  const x = st(id), stock = num($id('sd-stock').value), min = num($id('sd-min').value), extra = num($id('sd-extra').value), note = $id('sd-note').value.trim() || null;
+  if ([stock, min, extra].some(Number.isNaN)) { toast('Please check the numbers.', true); return; }
+  const row = { ingredient_id: id, week_min: min, in_stock: stock };
   const was = x.in_stock == null ? null : +x.in_stock;
   if (stock !== was) row.counted_at = stock == null ? null : new Date().toISOString();
-  try { await must(db.from('kos_stock').upsert(row, { onConflict: 'ingredient_id' })); delete S.packs[id]; delete S.amts[id]; await fetchStatus(); renderStock(); if (S.section === 'orders') renderSuggest(); openStock(id); toast('Saved'); } catch (e) {}
+  try {
+    await must(db.from('kos_stock').upsert(row, { onConflict: 'ingredient_id' }));
+    if (extra) await must(db.from('kos_extra').upsert({ ingredient_id: id, week: weekISO(), qty: extra, note }, { onConflict: 'ingredient_id,week' }));
+    else if (+x.extra) await must(db.from('kos_extra').delete().eq('ingredient_id', id).eq('week', weekISO()));
+    await fetchStatus(); renderStock(); openStock(id); toast('Saved');
+  } catch (e) {}
 }
-// extra use on a date: a wedding, a tasting, a big table
-async function openExtra(id) {
-  const x = st(id); let rows; try { rows = await must(db.from('kos_extra').select('*').eq('ingredient_id', id).gte('day', dayISO()).order('day')) || []; } catch (e) { return; }
-  $id('extra-body').innerHTML = `<div class="modal-title" style="margin-bottom:10px">Extra use: ${esc(x.name)}</div>
-    ${rows.map(r => `<div class="eq" style="align-items:center"><span>${esc(r.note || 'Extra')}<small>${dShort(r.day)}</small></span><span style="display:flex;gap:10px;align-items:center"><b>${qty(r.qty, x.unit)}</b><button class="del-btn" aria-label="Remove ${esc(r.note || 'extra')}" onclick="removeExtra('${id}','${r.id}')">×</button></span></div>`).join('')}
-    <div class="field-row" style="margin-top:14px"><div class="field"><label for="ex-q">Amount (${esc(x.unit)})</label><input id="ex-q" inputmode="decimal" autocomplete="off"></div><div class="field"><label for="ex-d">Date</label><input id="ex-d" type="date" min="${dayISO()}" value="${addD(dayISO(), 1)}"></div></div>
-    <div class="field"><label for="ex-n">What for</label><input id="ex-n" placeholder="e.g. Saturday wedding"></div>
-    <div class="btn-row"><button class="btn btn-ghost" onclick="closeModal('m-extra')">Done</button><button class="btn btn-primary" onclick="addExtra('${id}')">Add</button></div>`;
-  showModal('m-extra', true);
-}
-async function afterExtra(id) { await fetchStatus(); renderStock(); if (S.section === 'orders') renderSuggest(); openStock(id); await openExtra(id); }
-async function addExtra(id) {
-  const q = num($id('ex-q').value), day = $id('ex-d').value; if (!(q > 0)) { toast('How much extra?', true); return; } if (!day || day < dayISO()) { toast('Choose a date from today on.', true); return; }
-  try { await must(db.from('kos_extra').insert({ ingredient_id: id, day, qty: q, note: $id('ex-n').value.trim() || null })); await afterExtra(id); } catch (e) {}
-}
-async function removeExtra(id, ex) { try { await must(db.from('kos_extra').delete().eq('id', ex)); await afterExtra(id); } catch (e) {} }
 async function quickOrder(id) {
   const x = st(id); await loadOffers();
-  const l = line(x), o = l.o;
-  try { await must(db.from('orders').insert(orderRow(x, o, l.packs, l.amt)).select()); delete S.packs[id]; delete S.amts[id]; delete S.pick[id]; await fetchStatus(); renderStock(); toast(`${x.name} added to your orders`); } catch (e) {}
+  const o = chosen(id);
+  try { await must(db.from('orders').insert(orderRow(x, o, x.packs ? +x.packs : null)).select()); await fetchStatus(); renderStock(); toast(`${x.name} added to your orders`); } catch (e) {}
 }
 function updatePantryBadge() {
   const n = S.status.filter(x => x.state === 'out' || x.state === 'order').length, el = $id('pantry-badge');
@@ -2309,11 +2282,11 @@ function orderTab(tab) {
   for (const k of ['suggest', 'orders', 'suppliers', 'history']) $id('ot-' + k).style.display = k === tab ? '' : 'none';
   if (tab === 'history') loadHistory();
 }
-const orderRow = (x, o, packs, amt) => ({ ingredient_id: x.ingredient_id, ingredient_name: x.name, unit: x.unit, amount: packs && o?.pack_size ? +(packs * o.pack_size).toFixed(3) : amt ?? roundUp(x.short, x.unit), packs: packs && o?.pack_size ? packs : null, pack_size: o?.pack_size ?? null, unit_price: o?.unit_price ?? null, supplier_id: o?.supplier_id ?? null, priority: 'asap', status: 'pending' });
+const orderRow = (x, o, packs) => ({ ingredient_id: x.ingredient_id, ingredient_name: x.name, unit: x.unit, amount: packs && o?.pack_size ? +(packs * o.pack_size).toFixed(3) : +x.short, packs: packs && o?.pack_size ? packs : null, pack_size: o?.pack_size ?? null, unit_price: o?.unit_price ?? null, supplier_id: o?.supplier_id ?? null, priority: S.stockWeek === 'next' ? 'next_week' : 'asap', status: 'pending' });
 const packsFor = (x, o) => o?.pack_size > 0 ? Math.max(o.min_packs || 1, Math.ceil(+(x.short / o.pack_size).toFixed(6))) : null;
 // one line of the suggestion: supplier, packs, amount and cost
 function line(x, o = chosen(x.ingredient_id)) {
-  const min = packsFor(x, o), packs = min == null ? null : o === chosen(x.ingredient_id) ? S.packs[x.ingredient_id] ?? min : min, amt = packs ? packs * o.pack_size : S.amts[x.ingredient_id] ?? roundUp(x.short, x.unit);
+  const min = packsFor(x, o), packs = min == null ? null : o === chosen(x.ingredient_id) ? S.packs[x.ingredient_id] ?? min : min, amt = packs ? packs * o.pack_size : +x.short;
   return { x, o, packs, amt, cost: o?.unit_price != null ? amt * o.unit_price : null };
 }
 function suggestGroups() {
@@ -2329,40 +2302,30 @@ function cheaper(l) {
   if (!alt || alt.unit_price > l.o.unit_price * 0.98) return null;
   return { alt, pct: Math.round((1 - alt.unit_price / l.o.unit_price) * 100), al: line(l.x, alt) };
 }
-// Sunday: tomorrow's order. Monday: today's. Other days: the next Monday.
-function orderDay() { const d = new Date().getDay(), next = addD(dayISO(), d === 1 ? 0 : (8 - d) % 7 || 7); return `${d === 1 ? "Today's" : d === 0 ? "Tomorrow's" : 'Next'} order: <b>${dShort(next)}</b>. Amounts are approximate and last until ${dShort(viewEnd(S.weeks))}. Fresh food is for one week only.`; }
 function renderSuggest() {
   const gs = suggestGroups(), left = S.status.filter(x => x.state === 'count').length;
-  $id('ot-suggest-list').innerHTML = `<p class="hint" style="padding:0 2px 10px">${orderDay()}</p>` + (left ? `<button class="note" onclick="S.stockView='act';goTo('pantry')">${left} planned ingredient${left > 1 ? 's are' : ' is'} not counted yet, so ${left > 1 ? 'they\'re' : 'it\'s'} not in this list. Count now</button>` : '') + (gs.map(g => {
+  $id('ot-suggest-list').innerHTML = (left ? `<button class="note" onclick="S.stockView='act';goTo('pantry')">${left} planned ingredient${left > 1 ? 's are' : ' is'} not counted yet, so ${left > 1 ? 'they\'re' : 'it\'s'} not in this list. Count now</button>` : '') + (gs.map(g => {
     const draft = g.s ? draftTotal(g.s.id) : 0, all = g.total + draft, gap = g.s?.min_order ? g.s.min_order - all : 0;
     // what could move here from other suppliers to reach the minimum
     const moves = g.s && gap > 0 ? gs.filter(h => h !== g && h.s && !h.s.keep).flatMap(h => h.ls).map(l => ({ l, o: offersOf(l.x.ingredient_id).find(o => o.supplier_id === g.s.id && o.unit_price > 0) })).filter(m => m.o).map(m => ({ ...m, n: line(m.l.x, m.o) })).sort((a, b) => b.n.cost - a.n.cost).slice(0, 2) : [];
     return `<div class="basket"><div class="basket-h"><div><b>${g.s ? esc(g.s.name) : 'No supplier yet'}</b>${g.s?.order_days?.length ? `<small>Order ${g.s.order_days.map(d => DOW[d - 1]).join(', ')}${g.s.cutoff ? ' by ' + esc(g.s.cutoff) : ''}</small>` : ''}</div>${g.s ? `<div class="basket-t">${eur(g.total)}${g.open ? '<small>some prices missing</small>' : ''}</div>` : ''}</div>
       ${g.ls.map(l => { const id = l.x.ingredient_id, c = cheaper(l), u = l.x.unit;
-        return `<div class="sug"><div class="st-row"><button class="st-main" onclick="openStock('${id}')"><span class="st-name">${esc(l.x.name)}</span><span class="st-sub">${[l.x.runs_out ? `Needed ${dShort(l.x.runs_out)}` : '', +l.x.on_order ? `${qty(l.x.on_order, u)} already in orders` : ''].filter(Boolean).join(' · ') || 'Weekly minimum'}</span></button>
-          <button class="del-btn" aria-label="Leave out ${esc(l.x.name)}" onclick="S.skip['${id}']=1;renderSuggest()">×</button></div>
-          ${needGrid(l.x, `<b>${+l.x.in_stock ? qty(l.x.in_stock, u) : '0'}</b>`)}
-          <div class="st-row"><b class="ord">Order</b>${orderCtl(l)}<b class="cost">${l.cost != null ? eur(l.cost) : ''}</b></div>
+        return `<div class="sug"><div class="st-row"><button class="st-main" onclick="openStock('${id}')"><span class="st-name">${esc(l.x.name)}</span><span class="st-sub">Short ${qty(l.x.short, u)}${l.cost != null ? ` · ${eur(l.cost)}` : ''}</span></button>
+          ${l.packs ? `<div class="qty-ctrl"><button class="qty-btn" aria-label="One pack less" onclick="stepPack('${id}',-1)">−</button><span class="qty-val">${packTxt(l.packs, l.o.pack_size, u)}</span><button class="qty-btn" aria-label="One pack more" onclick="stepPack('${id}',1)">+</button></div>` : `<span class="qty-val">${qty(l.amt, u)}</span>`}
+          <button class="del-btn" aria-label="Leave out" onclick="S.skip['${id}']=1;renderSuggest()">×</button></div>
           ${!l.o ? `<div class="tip">No supplier set. <button class="link" onclick="openOffers('${id}')">Add one</button></div>` : c ? (g.s.keep ? `<div class="tip quiet">${esc(sup(c.alt.supplier_id).name)} is ${c.pct}% cheaper. You're keeping ${esc(g.s.name)}. <button class="link" onclick="pickOffer('${id}','${c.alt.id}')">Switch anyway</button></div>`
             : `<div class="tip"><b>${esc(sup(c.alt.supplier_id).name)} is ${c.pct}% cheaper:</b> ${eur(c.alt.unit_price)} instead of ${eur(l.o.unit_price)} per ${esc(u)}${c.al.packs ? `, ${packTxt(c.al.packs, c.alt.pack_size, u)} for ${eur(c.al.cost)}` : ''}. <button class="link" onclick="pickOffer('${id}','${c.alt.id}')">Switch</button></div>`)
           : S.pick[id] ? `<div class="tip quiet">Switched for this order. <button class="link" onclick="delete S.pick['${id}'];delete S.packs['${id}'];renderSuggest()">Undo</button> <button class="link" onclick="makeMain('${id}','${l.o.id}')">Always use ${esc(g.s.name)}</button></div>` : ''}</div>`; }).join('')}
       ${g.s && gap > 0 ? `<div class="tip min"><b>${eur(gap)} short of the ${eur(g.s.min_order)} minimum</b>${draft ? ` (${eur(draft)} is already in your orders)` : ''}. ${moves.length ? 'You could move here:' : 'Add packs with +, or wait for the next order.'}${moves.map(m => { const d = m.l.cost != null ? m.n.cost - m.l.cost : null; return `<div>${esc(m.l.x.name)}, ${eur(m.n.cost)}${d != null && Math.abs(d) >= 0.01 ? ` (${d > 0 ? '+' : '−'}${eur(Math.abs(d))})` : ''} <button class="link" onclick="pickOffer('${m.l.x.ingredient_id}','${m.o.id}')">Move</button></div>`; }).join('')}</div>` : ''}
-      <button class="btn btn-primary" onclick="addBasket('${g.s?.id || ''}')">Add ${g.ls.length} to orders</button></div>`; }).join('') || `<div class="empty"><p>Nothing to order until ${dShort(viewEnd(S.weeks))}.</p></div>`);
+      <button class="btn btn-primary" onclick="addBasket('${g.s?.id || ''}')">Add ${g.ls.length} to orders</button></div>`; }).join('') || `<div class="empty"><p>Nothing to order for ${S.stockWeek === 'next' ? 'next' : 'this'} week.</p></div>`);
 }
-function redraw(id) { if (S.section === 'orders') { renderSuggest(); return; } const el = document.querySelector(`[data-stock="${id}"]`); if (el) el.outerHTML = stockRow(st(id)); }
-function setAmt(id, d, input) {
-  const l = line(st(id)), v = input ? num(input.value) : null;
-  if (input && !(v > 0)) { toast('Type an amount, or tap × to leave it out.', true); redraw(id); return; }
-  if (l.packs) { const min = l.o.min_packs || 1; let n = input ? Math.ceil(v) : l.packs + d; if (n < min) { n = min; toast(`${sup(l.o.supplier_id).name} sells at least ${min} pack${min > 1 ? 's' : ''}.`); } S.packs[id] = n; }
-  else S.amts[id] = input ? v : Math.max(stepOf(0, l.x.unit), +(l.amt + d * stepOf(d < 0 ? l.amt - 1e-9 : l.amt, l.x.unit)).toFixed(3));
-  redraw(id);
-}
+function stepPack(id, d) { const l = line(st(id)); S.packs[id] = Math.max(l.o.min_packs || 1, l.packs + d); renderSuggest(); }
 function pickOffer(id, off) { S.pick[id] = off; delete S.packs[id]; renderSuggest(); }
 let _adding = false;
 async function addBasket(sid) {
   if (_adding) return; _adding = true;
   const g = suggestGroups().find(g => (g.s?.id || '') === sid);
-  try { if (g) { await must(db.from('orders').insert(g.ls.map(l => orderRow(l.x, l.o, l.packs, l.amt))).select()); g.ls.forEach(l => { delete S.pick[l.x.ingredient_id]; delete S.packs[l.x.ingredient_id]; delete S.amts[l.x.ingredient_id]; }); await loadOrders(); toast('Added. Send it from Orders.'); } } catch (e) {} finally { _adding = false; }
+  try { if (g) { await must(db.from('orders').insert(g.ls.map(l => orderRow(l.x, l.o, l.packs))).select()); g.ls.forEach(l => { delete S.pick[l.x.ingredient_id]; delete S.packs[l.x.ingredient_id]; }); await loadOrders(); toast('Added. Send it from Orders.'); } } catch (e) {} finally { _adding = false; }
 }
 
 // ── open orders, one card per supplier ──
@@ -2374,20 +2337,15 @@ function renderOrders() {
   $id('ot-orders-list').innerHTML = orderGroups().map(([k, os]) => { const s = sup(k), pend = os.filter(o => o.status === 'pending'), sent = os.filter(o => o.status === 'ordered'), total = os.reduce((a, o) => a + o.amount * (o.unit_price || 0), 0);
     return `<div class="basket"><div class="basket-h"><div><b>${s ? esc(s.name) : 'No supplier'}</b><small>${pend.length ? `${pend.length} to send` : ''}${pend.length && sent.length ? ' · ' : ''}${sent.length ? `${sent.length} waiting for delivery` : ''}</small></div><div class="basket-t">${total ? eur(total) : ''}</div></div>
       ${os.map(o => `<div class="sug"><div class="st-row"><div class="task-check ${o.status === 'ordered' ? 'done' : ''}" role="checkbox" aria-checked="${o.status === 'ordered'}" aria-label="${esc(o.ingredient_name)} ordered" tabindex="0" onclick="toggleOrder('${o.id}')"></div><div class="st-main"><span class="st-name">${esc(o.ingredient_name)}</span><span class="st-sub">${oAmt(o)}${o.packs ? ` = ${qty(o.amount, o.unit)}` : ''}${o.priority === 'next_week' ? ' · next week' : ''}${o.notes ? ' · ' + esc(o.notes) : ''}</span></div>
-        <button class="del-btn" aria-label="Delete" onclick="deleteOrder('${o.id}')">×</button></div>${o.status === 'pending' ? stepper(o.ingredient_name, o.packs || o.amount, o.packs ? `× ${qty(o.pack_size, o.unit)}` : unitTxt(o.unit), `nudgeOrder.bind(null,'${o.id}')`) : ''}</div>`).join('')}
+        ${o.status === 'pending' ? `<div class="qty-ctrl"><button class="qty-btn" aria-label="Less" onclick="nudgeOrder('${o.id}',-1)">−</button><button class="qty-btn" aria-label="More" onclick="nudgeOrder('${o.id}',1)">+</button></div>` : ''}<button class="del-btn" aria-label="Delete" onclick="deleteOrder('${o.id}')">×</button></div></div>`).join('')}
       <div class="btn-row">${pend.length ? `<button class="btn btn-primary" onclick="openSend('${k}')">Send order</button>` : ''}${sent.length ? `<button class="btn ${pend.length ? 'btn-ghost' : 'btn-primary'}" onclick="openDelivery('${k}')">Delivery arrived</button>` : ''}</div></div>`; }).join('') || '<div class="empty"><p>No open orders.</p></div>';
 }
 async function toggleOrder(id) { const o = S.orders.find(x => x.id === id), next = o.status === 'ordered' ? 'pending' : 'ordered';
   try { await must(db.from('orders').update({ status: next, ordered_at: next === 'ordered' ? new Date().toISOString() : null }).eq('id', id)); o.status = next; renderOrders(); } catch (e) {} }
 async function deleteOrder(id) { const o = S.orders.find(x => x.id === id); if (o.status === 'ordered' && !confirm(`${o.ingredient_name} is already ordered. Delete it anyway?`)) return;
   try { await must(db.from('orders').delete().eq('id', id)); S.orders = S.orders.filter(x => x.id !== id); renderOrders(); await fetchStatus(); renderSuggest(); } catch (e) {} }
-async function nudgeOrder(id, d, input) {
-  const o = S.orders.find(x => x.id === id), v = input ? num(input.value) : null;
-  if (input && !(v > 0)) { toast('Type an amount, or tap × to delete it.', true); renderOrders(); return; }
-  const p = o.packs ? Math.max(1, input ? Math.ceil(v) : +o.packs + d) : null, amount = p ? +(p * o.pack_size).toFixed(3) : input ? v : Math.max(stepOf(0, o.unit), +(+o.amount + d * stepOf(d < 0 ? o.amount - 1e-9 : +o.amount, o.unit)).toFixed(3));
-  const old = [o.amount, o.packs]; o.amount = amount; o.packs = p; renderOrders();
-  try { await must(db.from('orders').update({ amount, packs: p }).eq('id', id)); await fetchStatus(); renderSuggest(); } catch (e) { [o.amount, o.packs] = old; renderOrders(); }
-}
+async function nudgeOrder(id, d) { const o = S.orders.find(x => x.id === id), p = o.packs ? Math.max(1, +o.packs + d) : null, amount = p ? +(p * o.pack_size).toFixed(3) : Math.max(1, +o.amount + d);
+  try { await must(db.from('orders').update({ amount, packs: p }).eq('id', id)); o.amount = amount; o.packs = p; renderOrders(); await fetchStatus(); renderSuggest(); } catch (e) {} }
 
 function orderText(k) {
   const s = sup(k), os = S.orders.filter(o => supOf(o) === k && o.status === 'pending');
@@ -2703,10 +2661,7 @@ async function toggleTask(id, cur) {
   }
 }
 async function deleteTask(id) {
-  const t = S.prepTasks.find(x => x.id === id); if (!t) return;
-  if (!confirm(`Delete “${t.title}” on ${dShort(t.scheduled_date)}?`)) return;
-  try { await must(db.from('prep_list').delete().eq('id', id), 'Not deleted'); } catch (e) { return; }
-  fetchStatus().catch(() => {});
+  await db.from('prep_list').delete().eq('id', id);
   S.prepTasks = S.prepTasks.filter(t => t.id !== id);
   renderPrep();
 }
@@ -2742,8 +2697,7 @@ async function savePrepTask() {
     scale:          scale,
   };
   if (!payload.title || !payload.scheduled_date) return;
-  try { await must(db.from('prep_list').insert(payload)); } catch (e) { return; }
-  fetchStatus().catch(() => {});
+  await db.from('prep_list').insert(payload);
   closeModal('m-prep');
   ['prep-title','prep-notes'].forEach(x => document.getElementById(x).value = '');
   document.getElementById('prep-ready-by').value = '';
