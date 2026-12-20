@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Prep">
+<title>Prep list</title>
+<script src="https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F0EBE1;--card:#FAF7F2;--line:#DAD4CB;--soft:#E8E2D9;--text:#1A1915;--dim:#6A6560;--green:#4A6E52;--green-l:#E8F0EA;--red:#9E3D2F;--amber:#7A5020;--amber-l:#FBF0E2}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+body{font:16px/1.45 'DM Sans',system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100dvh;padding:env(safe-area-inset-top) 0 calc(24px + env(safe-area-inset-bottom))}
+.wrap{max-width:640px;margin:0 auto;padding:0 16px}
+h1{font:400 30px/1.1 'Instrument Serif',serif}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 0 12px}
+.quiet{background:none;border:none;color:var(--dim);font-size:14px;padding:10px 0;text-decoration:underline;text-underline-offset:3px}
+.tabs{display:flex;background:var(--soft);border-radius:10px;padding:3px;margin-bottom:10px}
+.tabs button{flex:1;min-height:44px;border:none;border-radius:8px;background:none;color:var(--dim)}
+.tabs button[aria-pressed=true]{background:var(--card);color:var(--text);font-weight:600}
+.row{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--dim);min-height:44px}
+.row label{display:flex;gap:8px;align-items:center;min-height:44px}.row input{width:20px;height:20px;accent-color:var(--green)}
+.task{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:8px;overflow:hidden}
+.top{display:flex;align-items:stretch}
+.tick{flex:none;width:60px;border:none;background:none;display:grid;place-items:center}
+.tick i{width:30px;height:30px;border:2px solid #A09890;border-radius:9px;display:grid;place-items:center}
+.done .tick i{background:var(--green);border-color:var(--green)}.done .tick i::after{content:'';width:7px;height:13px;border:solid #fff;border-width:0 3px 3px 0;rotate:45deg;translate:0 -2px}
+.main{flex:1;min-width:0;text-align:left;background:none;border:none;padding:13px 14px 13px 0}
+.main b{display:block;font-weight:600;font-size:17px;overflow-wrap:anywhere}.done .main b{font-weight:400;color:var(--dim);text-decoration:line-through}
+.main small{display:block;font-size:14px;color:var(--dim)}
+.urgent{color:var(--red);font-weight:600}
+.steps{border-top:1px solid var(--line);padding:4px 16px 14px}
+.step{padding-top:12px}.step h3{font-size:15px;font-weight:600}.step p{font-size:15px;white-space:pre-line;margin-top:4px}
+.hi{background:var(--amber-l);color:var(--amber);border-radius:8px;padding:7px 10px;font-weight:600}
+.it{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-bottom:1px solid var(--soft);font-size:15px}.it b{font-weight:500;white-space:nowrap}
+.empty{text-align:center;color:var(--dim);padding:56px 20px}
+form{max-width:320px;margin:22vh auto 0;display:grid;gap:10px;text-align:center}
+form input{min-height:50px;padding:0 16px;border:1px solid var(--line);border-radius:12px;background:var(--card);text-align:center}
+form button{min-height:50px;border:none;border-radius:12px;background:var(--green);color:#fff;font-weight:600}
+.err{color:var(--red);font-size:14px;min-height:20px}
+#q{width:100%;min-height:48px;padding:0 16px;border:1px solid var(--line);border-radius:12px;background:var(--card);margin-bottom:10px}
+#bar{position:fixed;inset:auto 16px calc(16px + env(safe-area-inset-bottom));max-width:608px;margin:auto;background:var(--red);color:#fff;border-radius:12px;padding:12px 16px;font-size:15px}
+</style>
+</head>
+<body><div class="wrap" id="app"></div><div id="bar" role="alert" hidden></div>
+<script>
+const db = supabase.createClient('https://qoawsxutvxwzdgerzunw.supabase.co', 'sb_publishable_6CxO-uSs9sAsFUQL5rrj-w_RWlsJc3t', { auth: { storageKey: 'kitchen-prep-login' } });
+const $ = s => document.querySelector(s), esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const iso = add => { const d = new Date(); d.setDate(d.getDate() + add); return [d.getFullYear(), String(d.getMonth() + 1).padStart(2, '0'), String(d.getDate()).padStart(2, '0')].join('-'); };
+let me = null, tasks = [], recs = null, q = '', day = 0, mine = false, open = new Set(), timer;
+try { mine = localStorage.getItem('prep-mine') === '1'; } catch {}
+const mins = m => m >= 60 ? `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60} min` : ''}` : `${m} min`;
+const amt = (n, u) => { if (n == null) return ''; n = +n; const s = { kg: 'g', liter: 'ml' }[u]; if (s && n < 1) return `${+(n * 1000).toFixed(n < 0.01 ? 1 : 0)} ${s}`; return `${+n.toFixed(3)} ${{ liter: 'l', piece: 'pcs' }[u] || u || ''}`; };
+let barT; const bar = m => { $('#bar').textContent = m; $('#bar').hidden = false; clearTimeout(barT); barT = setTimeout(() => $('#bar').hidden = true, 5000); };
+
+function login(msg = '') {
+  clearInterval(timer); me = null;
+  $('#app').innerHTML = `<form><h1>Prep list</h1><input id="u" aria-label="Login name" placeholder="Login name" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false"><input id="p" type="password" aria-label="Password" placeholder="Password" autocomplete="current-password"><div class="err" role="alert">${esc(msg)}</div><button>Sign in</button></form>`;
+  $('form').onsubmit = async e => {
+    e.preventDefault(); const u = $('#u').value.trim().toLowerCase(), password = $('#p').value, b = $('form button'); if (!u || !password) return;
+    b.disabled = true; b.textContent = 'Signing in…';
+    const { error } = await db.auth.signInWithPassword({ email: u.includes('@') ? u : u + '@staff.kitchen-os.invalid', password }).catch(error => ({ error }));
+    if (error) login(/invalid/i.test(error.message) ? "That name and password don't match." : /fetch|network/i.test(error.message) ? "Can't connect. Check the Wi-Fi." : error.message); else start();
+  };
+}
+async function load(quiet) {
+  const { data, error } = await db.rpc('kos_prep', { p_from: iso(0), p_to: iso(1) });
+  if (error) { if (/sign in|turned off|jwt|permission/i.test(error.message)) { await db.auth.signOut({ scope: 'local' }); return login(/turned off/i.test(error.message) ? 'This login is turned off. Ask the head chef.' : 'Please sign in again.'); } if (!quiet) bar("Couldn't load the list. Check the Wi-Fi."); return; }
+  me = data.me; tasks = data.tasks; render();
+}
+async function start() { $('#app').innerHTML = '<div class="empty">Loading…</div>'; await load(); clearInterval(timer); timer = setInterval(() => { if (!document.hidden) load(true); }, 60000); }
+document.addEventListener('visibilitychange', () => { if (!document.hidden && timer && $('.tabs')) load(true); });
+const stepsHtml = ss => ss.map((s, i) => `<div class="step"><h3>${i + 1}. ${esc(s.title)}${s.off ? ` <small style="font-weight:400;color:var(--dim)">then ${mins(s.off)} waiting</small>` : ''}</h3>${s.highlight ? `<p class="hi">${esc(s.highlight)}</p>` : ''}${s.items.map(x => `<div class="it"><span>${esc(x.name)}</span><b>${esc(amt(x.amount, x.unit))}</b></div>`).join('')}${s.text ? `<p>${esc(s.text)}</p>` : ''}</div>`).join('');
+const tabs = n => `<header><h1>${esc(me?.name ? `Hi, ${me.name}` : 'Prep list')}</h1><button class="quiet" id="out">Sign out</button></header><div class="tabs">${['Today', 'Tomorrow', 'Recipes'].map((l, i) => `<button data-day="${i}" aria-pressed="${i === day}">${l}${n[i] ? ` · ${n[i]}` : ''}</button>`).join('')}</div>`;
+const fold = s => String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+async function loadRecs() { const { data, error } = await db.rpc('kos_recipes'); if (error) return bar("Couldn't load the recipes. Check the Wi-Fi."); recs = data; if (day === 2) render(); }
+function recList() { const l = (recs || []).filter(r => fold(r.name).includes(fold(q)));
+  return l.map(r => { const o = open.has(r.id); return `<div class="task"><button class="main" style="width:100%;padding-left:16px" data-open="${r.id}" aria-expanded="${o}"><b>${esc(r.name)}</b><small>${[r.type === 'component' ? 'Component' : 'Dish', r.portions ? `makes ${r.portions} ${r.yield_unit || ''}` : ''].filter(Boolean).map(esc).join(' · ')}</small></button>${o ? `<div class="steps">${r.notes ? `<p style="padding-top:10px">${esc(r.notes)}</p>` : ''}${stepsHtml(r.steps) || '<p style="padding-top:10px;color:var(--dim)">No steps written yet.</p>'}</div>` : ''}</div>`; }).join('') || `<div class="empty">${!recs ? 'Loading…' : q ? 'No recipe with that name.' : 'No recipes shared with you yet.'}</div>`; }
+function render() {
+  const of = d => tasks.filter(t => t.date === iso(d) && (!mine || !me?.chef_id || t.chef_id === me.chef_id)), list = [...of(day)].sort((a, b) => a.done - b.done), left = d => of(d).filter(t => !t.done).length;
+  const n = [0, 1].map(left);
+  if (day === 2) { const f = document.activeElement?.id === 'q'; $('#app').innerHTML = tabs(n) + `<input id="q" type="search" aria-label="Search recipes" placeholder="Search recipes" value="${esc(q)}"><div id="rl">${recList()}</div>`; if (f) $('#q').focus(); return; }
+  $('#app').innerHTML = tabs(n) + `
+    <div class="row"><span>${list.length ? `${list.filter(t => t.done).length} of ${list.length} done` : ''}</span>${me?.chef_id ? `<label><input type="checkbox" id="mine" ${mine ? 'checked' : ''}>Only mine</label>` : ''}</div>
+    ${list.map(t => { const on = t.steps.reduce((a, s) => a + (s.on || 0), 0), o = open.has(t.id);
+      return `<div class="task ${t.done ? 'done' : ''}"><div class="top"><button class="tick" data-tick="${t.id}" role="checkbox" aria-checked="${t.done}" aria-label="${esc(t.title)} done"><i></i></button>
+        <button class="main" ${t.steps.length ? `data-open="${t.id}" aria-expanded="${o}"` : 'disabled style="color:inherit"'}><b>${esc(t.title)}${t.scale > 1 ? ` × ${t.scale}` : ''}</b><small>${t.done && t.done_by ? `Done by ${esc(t.done_by)}` : [(t.priority === 'asap' || t.priority === 'high') ? '<span class="urgent">First</span>' : '', t.chef ? esc(t.chef) : 'Anyone', on ? mins(on) : '', t.steps.length ? (o ? 'Hide steps' : `${t.steps.length} step${t.steps.length > 1 ? 's' : ''}`) : '', t.hidden ? 'ask for the recipe' : ''].filter(Boolean).join(' · ')}</small>${t.notes ? `<small>${esc(t.notes)}</small>` : ''}</button></div>
+        ${o ? `<div class="steps">${stepsHtml(t.steps)}</div>` : ''}</div>`; }).join('') || `<div class="empty">${mine ? 'Nothing here for you.' : 'Nothing planned.'}</div>`}`;
+}
+$('#app').addEventListener('click', async e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.id === 'out') { await db.auth.signOut({ scope: 'local' }); login(); }
+  else if (b.dataset.day) { day = +b.dataset.day; render(); if (day === 2) loadRecs(); }
+  else if (b.dataset.open) { open.has(b.dataset.open) ? open.delete(b.dataset.open) : open.add(b.dataset.open); render(); }
+  else if (b.dataset.tick) { const t = tasks.find(x => x.id === b.dataset.tick), was = [t.done, t.done_by]; t.done = !t.done; t.done_by = me?.name; render();
+    const { error } = await db.rpc('kos_prep_tick', { p_id: t.id, p_done: t.done }).catch(error => ({ error })); if (error) { [t.done, t.done_by] = was; render(); bar('Not saved. Check the Wi-Fi and tap again.'); } }
+});
+$('#app').addEventListener('input', e => { if (e.target.id === 'q') { q = e.target.value; $('#rl').innerHTML = recList(); } });
+$('#app').addEventListener('change', e => { if (e.target.id === 'mine') { mine = e.target.checked; try { localStorage.setItem('prep-mine', mine ? '1' : '0'); } catch {} render(); } });
+db.auth.getSession().then(({ data }) => data.session ? start() : login());
+</script>
+</body></html>
