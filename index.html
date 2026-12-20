@@ -351,6 +351,8 @@ main { flex: 1; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling
 .stepper { display: flex; align-items: center; gap: 6px; padding-top: 4px; font-size: 13.5px; color: var(--text-2); flex: 1; } .stepper .qty-btn { width: 38px; height: 38px; border: 1px solid var(--border); background: var(--surface-2); border-radius: var(--r-sm); font-size: 18px; } .stepper input { width: 60px; height: 38px; text-align: center; border: 1px solid var(--border); border-radius: var(--r-sm); background: var(--bg); font: 500 16px 'DM Sans',sans-serif; color: var(--text); } .stepper input:focus { border-color: var(--green); outline: none; } .stepper span { white-space: nowrap; margin-left: 2px; } .cost { font-weight: 500; font-size: 14px; white-space: nowrap; }
 .need { display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: 6px; } .need > div { border-radius: var(--r-sm); padding: 6px 8px; background: var(--bg); min-width: 0; } .need > div > span { display: block; font-size: 11.5px; color: var(--text-2); line-height: 1.3; margin-bottom: 2px; } .need b { font-weight: 500; font-size: 15px; line-height: 1.6; } .need .on { background: var(--green-light); } .need .on b { font-weight: 600; color: var(--green); }
 .need .st-in input { width: 100%; min-width: 0; height: 36px; background: var(--surface); } .need .st-in { gap: 4px; } .need .st-in span { min-width: 0; } .sug .need { margin: 6px 0 2px; } .ord, .st-act > b { font-weight: 600; font-size: 13.5px; } .st-act .stepper { padding-top: 0; } .st-act { justify-content: flex-start; } .st-act .pantry-act-btn { margin-left: auto; min-height: 38px; padding: 0 14px; }
+.eq.hist { width: 100%; font: inherit; color: inherit; text-align: left; background: none; border-left: 0; border-right: 0; border-bottom: 0; cursor: pointer; min-height: 44px; align-items: center; } .eq.hist small { color: var(--green); text-decoration: underline; }
+.src { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; } .src-b { flex: 1 1 auto; min-width: 84px; min-height: 44px; padding: 5px 10px; text-align: left; font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-sm); cursor: pointer; } .src-b b { display: block; font-size: 13px; font-weight: 600; } .src-b span { font-size: 12px; color: var(--text-2); } .src-b.on { background: var(--green-light); border-color: var(--green); } .src-b.on b, .src-b.on span { color: var(--green-dim); } .src-b.out b { text-decoration: line-through; font-weight: 400; color: var(--text-2); } .src-b.more { flex: 0 0 auto; min-width: 64px; } .src-more { margin-top: 4px; }
 .tip { font-size: 12.5px; line-height: 1.5; color: var(--green); background: var(--green-light); border-radius: var(--r-sm); padding: 7px 10px; margin-top: 6px; } .tip b { font-weight: 600; } .tip .link { padding: 3px 0; } .tip.quiet { background: var(--surface-2); color: var(--text-2); } .tip.min { background: var(--amber-light); color: #7A5020; margin-top: 4px; } .tip.min .link { color: #7A5020; }
 .note { width: 100%; text-align: left; border: none; background: var(--blue-light); color: var(--blue); border-radius: var(--r-sm); padding: 10px 12px; margin-bottom: 10px; font: 400 13px/1.45 'DM Sans',sans-serif; cursor: pointer; }
 .days { display: flex; gap: 4px; } .field .days label { flex: 1; margin: 0; text-transform: none; letter-spacing: 0; font-size: 12.5px; position: relative; } .days input { position: absolute; opacity: 0; } .days span { display: block; text-align: center; padding: 9px 0; border: 1px solid var(--border); border-radius: var(--r-xs); background: var(--bg); } .days input:checked + span { background: var(--green); color: #fff; border-color: var(--green); } .days input:focus-visible + span { outline: 2px solid var(--green); outline-offset: 2px; }
@@ -642,6 +644,8 @@ main { flex: 1; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling
 <div class="overlay" id="m-peek"><div class="modal"><div class="modal-handle"></div><div id="peek-body"></div></div></div>
 <div class="overlay" id="m-special"><div class="modal"><div class="modal-handle"></div><div id="special-body"></div></div></div>
 <div class="overlay" id="m-taps"><div class="modal"><div class="modal-handle"></div><div id="taps-body"></div></div></div>
+<div class="overlay" id="m-source"><div class="modal"><div class="modal-handle"></div><div id="source-body"></div></div></div>
+<div class="overlay" id="m-hist"><div class="modal"><div class="modal-handle"></div><div id="hist-body"></div></div></div>
 <div id="toast" role="status"></div>
 
 <!-- ADD / EDIT CHEF -->
@@ -2267,7 +2271,8 @@ async function loadOffers() {
 }
 const sup = id => S.suppliers.find(s => s.id === id);
 const offersOf = ing => S.offers.filter(o => o.ingredient_id === ing && sup(o.supplier_id)?.active !== false).sort((a, b) => (b.preferred - a.preferred) || (a.unit_price ?? 1e9) - (b.unit_price ?? 1e9));
-const chosen = ing => S.offers.find(o => o.id === S.pick[ing]) || S.offers.find(o => o.ingredient_id === ing && o.preferred) || null;
+// picked for this order, else the main one, else the cheapest that has it
+const chosen = ing => { const p = S.offers.find(o => o.id === S.pick[ing]); if (p && !isOut(p)) return p; const m = S.offers.find(o => o.ingredient_id === ing && o.preferred); return m && !isOut(m) ? m : offersOf(ing).filter(o => !isOut(o)).sort(byPrice)[0] || m || null; };
 const DOW = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 
 async function openOffers(ingId) {
@@ -2289,7 +2294,7 @@ async function makeMain(ingId, offId) {
   try {
     await must(db.from('supplier_offers').update({ preferred: false }).eq('ingredient_id', ingId).eq('preferred', true));
     await must(db.from('supplier_offers').update({ preferred: true }).eq('id', offId));
-    delete S.pick[ingId]; delete S.packs[ingId]; await afterOffer(ingId); toast('Main supplier changed');
+    delete S.pick[ingId]; delete S.packs[ingId]; savePicks(); await afterOffer(ingId); toast('Main supplier changed');
   } catch (e) {}
 }
 async function afterOffer(ingId) {
@@ -2385,8 +2390,8 @@ async function hideSupplier(id) {
 // ORDERS
 // ═══════════════════════════════════════════
 async function loadOrders() {
-  const [o] = await Promise.all([must(db.from('orders').select('*').neq('status', 'received').order('created_at', { ascending: false })), loadOffers(), fetchStatus(),
-    S.ingredients.length ? null : must(db.from('ingredients').select('*').order('name')).then(d => { S.ingredients = d || []; })]);
+  const [o] = (S.cards = [], await Promise.all([must(db.from('orders').select('*').neq('status', 'received').order('created_at', { ascending: false })), loadOffers(), fetchStatus(),
+    S.ingredients.length ? null : must(db.from('ingredients').select('*').order('name')).then(d => { S.ingredients = d || []; })]));
   S.orders = o || []; renderWeekBtns(); renderSuggest(); renderOrders();
 }
 function orderTab(tab) {
@@ -2401,36 +2406,32 @@ function line(x, o = chosen(x.ingredient_id)) {
   const min = packsFor(x, o), packs = min == null ? null : o === chosen(x.ingredient_id) ? S.packs[x.ingredient_id] ?? min : min, amt = packs ? packs * o.pack_size : S.amts[x.ingredient_id] ?? roundUp(x.short, x.unit);
   return { x, o, packs, amt, cost: o?.unit_price != null ? amt * o.unit_price : null };
 }
+// cards keep their place while items move between them
+const rank = k => { const i = (S.cards || []).indexOf(k); return i < 0 ? 1e6 : i; };
 function suggestGroups() {
   const g = new Map();
   for (const x of S.status.filter(x => +x.short > 0 && !S.skip[x.ingredient_id])) { const l = line(x), k = l.o?.supplier_id || ''; if (!g.has(k)) g.set(k, []); g.get(k).push(l); }
-  return [...g].map(([k, ls]) => ({ s: sup(k), ls, total: ls.reduce((a, l) => a + (l.cost || 0), 0), open: ls.some(l => l.cost == null) })).sort((a, b) => (!a.s - !b.s) || b.total - a.total);
+  return [...g].map(([k, ls]) => ({ s: sup(k), ls, total: ls.reduce((a, l) => a + (l.cost || 0), 0), open: ls.some(l => l.cost == null) })).sort((a, b) => (!a.s - !b.s) || rank(a.s?.id) - rank(b.s?.id) || b.total - a.total);
 }
 // already in the basket at this supplier, not sent yet
 const draftTotal = sid => S.orders.filter(o => o.supplier_id === sid && o.status === 'pending').reduce((a, o) => a + (+o.amount * +(o.unit_price || 0)), 0);
-function cheaper(l) {
-  if (!l.o || !(+l.o.unit_price > 0)) return null;
-  const alt = offersOf(l.x.ingredient_id).filter(o => o.id !== l.o.id && +o.unit_price > 0).sort((a, b) => a.unit_price - b.unit_price)[0];
-  if (!alt || alt.unit_price > l.o.unit_price * 0.98) return null;
-  return { alt, pct: Math.round((1 - alt.unit_price / l.o.unit_price) * 100), al: line(l.x, alt) };
-}
 // Sunday: tomorrow's order. Monday: today's. Other days: the next Monday.
 function orderDay() { const d = new Date().getDay(), next = addD(dayISO(), d === 1 ? 0 : (8 - d) % 7 || 7); return `${d === 1 ? "Today's" : d === 0 ? "Tomorrow's" : 'Next'} order: <b>${dShort(next)}</b>. Amounts are approximate and last until ${dShort(viewEnd(S.weeks))}. Fresh food is for one week only.`; }
 function renderSuggest() {
-  const gs = suggestGroups(), left = S.status.filter(x => x.state === 'count').length;
+  const gs = suggestGroups(); S.cards = [...(S.cards || []), ...gs.map(g => g.s?.id).filter(k => k && !(S.cards || []).includes(k))];
+  const left = S.status.filter(x => x.state === 'count').length;
   $id('ot-suggest-list').innerHTML = `<p class="hint" style="padding:0 2px 10px">${orderDay()}</p>` + (left ? `<button class="note" onclick="S.stockView='act';S.stockType='ingredient';goTo('pantry')">${left} ingredient${left > 1 ? 's are' : ' is'} not counted yet and taken as 0. Count what you have, so you don't order too much</button>` : '') + (gs.map(g => {
     const draft = g.s ? draftTotal(g.s.id) : 0, all = g.total + draft, gap = g.s?.min_order ? g.s.min_order - all : 0;
     // what could move here from other suppliers to reach the minimum
-    const moves = g.s && gap > 0 ? gs.filter(h => h !== g && h.s && !h.s.keep).flatMap(h => h.ls).map(l => ({ l, o: offersOf(l.x.ingredient_id).find(o => o.supplier_id === g.s.id && o.unit_price > 0) })).filter(m => m.o).map(m => ({ ...m, n: line(m.l.x, m.o) })).sort((a, b) => b.n.cost - a.n.cost).slice(0, 2) : [];
+    const moves = g.s && gap > 0 ? gs.filter(h => h !== g && h.s && !h.s.keep).flatMap(h => h.ls).map(l => ({ l, o: offersOf(l.x.ingredient_id).find(o => o.supplier_id === g.s.id && o.unit_price > 0 && !isOut(o)) })).filter(m => m.o).map(m => ({ ...m, n: line(m.l.x, m.o) })).sort((a, b) => b.n.cost - a.n.cost).slice(0, 2) : [];
     return `<div class="basket"><div class="basket-h"><div><b>${g.s ? esc(g.s.name) : 'No supplier yet'}</b>${g.s?.order_days?.length ? `<small>Order ${g.s.order_days.map(d => DOW[d - 1]).join(', ')}${g.s.cutoff ? ' by ' + esc(g.s.cutoff) : ''}</small>` : ''}</div>${g.s ? `<div class="basket-t">${eur(g.total)}${g.open ? '<small>some prices missing</small>' : ''}</div>` : ''}</div>
-      ${g.ls.map(l => { const id = l.x.ingredient_id, c = cheaper(l), u = l.x.unit;
+      ${g.ls.map(l => { const id = l.x.ingredient_id, u = l.x.unit, main = S.offers.find(o => o.ingredient_id === id && o.preferred);
         return `<div class="sug"><div class="st-row"><button class="st-main" onclick="openStock('${id}')"><span class="st-name">${esc(l.x.name)}</span><span class="st-sub">${[l.x.runs_out ? `Needed ${dShort(l.x.runs_out)}` : '', +l.x.on_order ? `${qty(l.x.on_order, u)} already in orders` : ''].filter(Boolean).join(' · ') || 'Weekly minimum'}</span></button>
           <button class="del-btn" aria-label="Leave out ${esc(l.x.name)}" onclick="S.skip['${id}']=1;renderSuggest()">×</button></div>
           ${needGrid(l.x, `<b>${+l.x.in_stock ? qty(l.x.in_stock, u) : '0'}</b>`)}
           <div class="st-row"><b class="ord">Order</b>${orderCtl(l)}<b class="cost">${l.cost != null ? eur(l.cost) : ''}</b></div>
-          ${!l.o ? `<div class="tip">No supplier set. <button class="link" onclick="openOffers('${id}')">Add one</button></div>` : c ? (g.s.keep ? `<div class="tip quiet">${esc(sup(c.alt.supplier_id).name)} is ${c.pct}% cheaper. You're keeping ${esc(g.s.name)}. <button class="link" onclick="pickOffer('${id}','${c.alt.id}')">Switch anyway</button></div>`
-            : `<div class="tip"><b>${esc(sup(c.alt.supplier_id).name)} is ${c.pct}% cheaper:</b> ${eur(c.alt.unit_price)} instead of ${eur(l.o.unit_price)} per ${esc(u)}${c.al.packs ? `, ${packTxt(c.al.packs, c.alt.pack_size, u)} for ${eur(c.al.cost)}` : ''}. <button class="link" onclick="pickOffer('${id}','${c.alt.id}')">Switch</button></div>`)
-          : S.pick[id] ? `<div class="tip quiet">Switched for this order. <button class="link" onclick="delete S.pick['${id}'];delete S.packs['${id}'];renderSuggest()">Undo</button> <button class="link" onclick="makeMain('${id}','${l.o.id}')">Always use ${esc(g.s.name)}</button></div>` : ''}</div>`; }).join('')}
+          ${l.o && isOut(l.o) ? `<div class="tip min">${esc(g.s.name)} doesn't have it, and no other supplier is saved.</div>` : ''}${sugChips(l)}
+          ${l.o && main && l.o !== main ? (isOut(main) ? `<div class="tip quiet">${esc(sup(main.supplier_id).name)} doesn't have it until ${dShort(addD(main.out_until, 1))}. <button class="link" onclick="setOut('s','${id}','${main.id}',false)">They have it again</button></div>` : `<div class="tip quiet">Changed for this order. <button class="link" onclick="makeMain('${id}','${l.o.id}')">Always use ${esc(g.s.name)}</button></div>`) : ''}</div>`; }).join('')}
       ${g.s && gap > 0 ? `<div class="tip min"><b>${eur(gap)} short of the ${eur(g.s.min_order)} minimum</b>${draft ? ` (${eur(draft)} is already in your orders)` : ''}. ${moves.length ? 'You could move here:' : 'Add packs with +, or wait for the next order.'}${moves.map(m => { const d = m.l.cost != null ? m.n.cost - m.l.cost : null; return `<div>${esc(m.l.x.name)}, ${eur(m.n.cost)}${d != null && Math.abs(d) >= 0.01 ? ` (${d > 0 ? '+' : '−'}${eur(Math.abs(d))})` : ''} <button class="link" onclick="pickOffer('${m.l.x.ingredient_id}','${m.o.id}')">Move</button></div>`; }).join('')}</div>` : ''}
       <button class="btn btn-primary" onclick="addBasket('${g.s?.id || ''}')">Add ${g.ls.length} to orders</button></div>`; }).join('') || `<div class="empty"><p>Nothing to order until ${dShort(viewEnd(S.weeks))}.</p></div>`);
 }
@@ -2442,12 +2443,12 @@ function setAmt(id, d, input) {
   else S.amts[id] = input ? v : Math.max(stepOf(0, l.x.unit), +(l.amt + d * stepOf(d < 0 ? l.amt - 1e-9 : l.amt, l.x.unit)).toFixed(3));
   redraw(id);
 }
-function pickOffer(id, off) { S.pick[id] = off; delete S.packs[id]; renderSuggest(); }
+function pickOffer(id, off) { const o = S.offers.find(x => x.id === off); S.pick[id] = off; if (o.preferred) delete S.pick[id]; delete S.packs[id]; savePicks(); renderSuggest(); toast(`${st(id).name} moved to ${sup(o.supplier_id).name}`); }
 let _adding = false;
 async function addBasket(sid) {
   if (_adding) return; _adding = true;
   const g = suggestGroups().find(g => (g.s?.id || '') === sid);
-  try { if (g) { await must(db.from('orders').insert(g.ls.map(l => orderRow(l.x, l.o, l.packs, l.amt))).select()); g.ls.forEach(l => { delete S.pick[l.x.ingredient_id]; delete S.packs[l.x.ingredient_id]; delete S.amts[l.x.ingredient_id]; }); await loadOrders(); toast('Added. Send it from Orders.'); } } catch (e) {} finally { _adding = false; }
+  try { if (g) { await must(db.from('orders').insert(g.ls.map(l => orderRow(l.x, l.o, l.packs, l.amt))).select()); g.ls.forEach(l => { delete S.pick[l.x.ingredient_id]; delete S.packs[l.x.ingredient_id]; delete S.amts[l.x.ingredient_id]; }); savePicks(); await loadOrders(); toast('Added. Send it from Orders.'); } } catch (e) {} finally { _adding = false; }
 }
 
 // ── open orders, one card per supplier ──
@@ -2459,8 +2460,8 @@ function renderOrders() {
   $id('ot-orders-list').innerHTML = orderGroups().map(([k, os]) => { const s = sup(k), pend = os.filter(o => o.status === 'pending'), sent = os.filter(o => o.status === 'ordered'), total = os.reduce((a, o) => a + o.amount * (o.unit_price || 0), 0);
     return `<div class="basket"><div class="basket-h"><div><b>${s ? esc(s.name) : 'No supplier'}</b><small>${pend.length ? `${pend.length} to send` : ''}${pend.length && sent.length ? ' · ' : ''}${sent.length ? `${sent.length} waiting for delivery` : ''}</small></div><div class="basket-t">${total ? eur(total) : ''}</div></div>
       ${os.map(o => `<div class="sug"><div class="st-row"><div class="task-check ${o.status === 'ordered' ? 'done' : ''}" role="checkbox" aria-checked="${o.status === 'ordered'}" aria-label="${esc(o.ingredient_name)} ordered" tabindex="0" onclick="toggleOrder('${o.id}')"></div><div class="st-main"><span class="st-name">${esc(o.ingredient_name)}</span><span class="st-sub">${oAmt(o)}${o.packs ? ` = ${qty(o.amount, o.unit)}` : ''}${o.priority === 'next_week' ? ' · next week' : ''}${o.notes ? ' · ' + esc(o.notes) : ''}</span></div>
-        <button class="del-btn" aria-label="Delete" onclick="deleteOrder('${o.id}')">×</button></div>${o.status === 'pending' ? stepper(o.ingredient_name, o.packs || o.amount, o.packs ? `× ${qty(o.pack_size, o.unit)}` : unitTxt(o.unit), `nudgeOrder.bind(null,'${o.id}')`) : ''}</div>`).join('')}
-      <div class="btn-row">${pend.length ? `<button class="btn btn-primary" onclick="openSend('${k}')">Send order</button>` : ''}${sent.length ? `<button class="btn ${pend.length ? 'btn-ghost' : 'btn-primary'}" onclick="openDelivery('${k}')">Delivery arrived</button>` : ''}</div></div>`; }).join('') || '<div class="empty"><p>No open orders.</p></div>';
+        <button class="del-btn" aria-label="Delete" onclick="deleteOrder('${o.id}')">×</button></div>${o.status === 'pending' ? stepper(o.ingredient_name, o.packs || o.amount, o.packs ? `× ${qty(o.pack_size, o.unit)}` : unitTxt(o.unit), `nudgeOrder.bind(null,'${o.id}')`) : ''}${ordChips(o)}</div>`).join('')}
+      <div class="btn-row">${pend.length ? `<button class="btn btn-primary" onclick="openSend('${k}')">Send order</button>` : ''}${sent.length ? `<button class="btn ${pend.length ? 'btn-ghost' : 'btn-primary'}" onclick="openDelivery('${k}')">Delivery arrived</button>` : ''}</div></div>`; }).join('') || '<div class="empty"><p>No open orders.</p></div>'; $id('ot-orders-list').innerHTML += `<button class="link" onclick="goTo('history')">Order history</button>`;
 }
 async function toggleOrder(id) { const o = S.orders.find(x => x.id === id), next = o.status === 'ordered' ? 'pending' : 'ordered';
   try { await must(db.from('orders').update({ status: next, ordered_at: next === 'ordered' ? new Date().toISOString() : null }).eq('id', id)); o.status = next; renderOrders(); } catch (e) {} }
@@ -2505,10 +2506,10 @@ async function confirmDelivery() {
   try { await must(db.rpc('kos_receive', { p: rows })); closeModal('m-delivery'); await loadOrders(); toast('Added to stock'); } catch (e) {} finally { btn.disabled = false; }
 }
 async function loadHistory() {
-  const h = await must(db.from('orders').select('*').eq('status', 'received').order('received_at', { ascending: false }).limit(200)) || [], g = new Map();
+  const h = await must(db.from('orders').select('*').eq('status', 'received').order('received_at', { ascending: false }).limit(200)) || [], g = new Map(); S.hist = h; if (!S.suppliers.length) await loadOffers();
   for (const o of h) { const k = (o.received_at || o.created_at).slice(0, 10) + '|' + (o.supplier_id || ''); if (!g.has(k)) g.set(k, []); g.get(k).push(o); }
   $id('ot-history-list').innerHTML = [...g].map(([k, os]) => { const [d, s] = k.split('|'), t = os.reduce((a, o) => a + (o.received_qty ?? o.amount) * (o.unit_price || 0), 0);
-    return `<div class="basket"><div class="basket-h"><div><b>${esc(sup(s)?.name || 'No supplier')}</b><small>${new Date(d + 'T12:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}</small></div><div class="basket-t">${t ? eur(t) : ''}</div></div>${os.map(o => `<div class="eq"><span>${esc(o.ingredient_name)}</span><b>${qty(o.received_qty ?? o.amount, o.unit)}</b></div>`).join('')}</div>`; }).join('') || '<div class="empty"><p>Delivered orders will be kept here.</p></div>';
+    return `<div class="basket"><div class="basket-h"><div><b>${esc(sup(s)?.name || 'No supplier')}</b><small>${new Date(d + 'T12:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}</small></div><div class="basket-t">${t ? eur(t) : ''}</div></div>${os.map(o => `<button class="eq hist" onclick="openHist('${o.id}')"><span>${esc(o.ingredient_name)}<small>Edit</small></span><b>${qty(o.received_qty ?? o.amount, o.unit)}</b></button>`).join('')}${os.length > 1 ? `<button class="link" onclick='openHistAll(${JSON.stringify(os.map(o => o.id))})'>Change the whole delivery</button>` : ''}</div>`; }).join('') || '<div class="empty"><p>Delivered orders will be kept here.</p></div>';
 }
 
 // ── one ingredient added by hand ──
@@ -3441,6 +3442,125 @@ async function openHash() {
   S.stockView = 'all'; S.stockType = 'all'; goTo('pantry', () => { if (st(id)) openStock(id); else if (S.comps.some(c => c.id === id)) openCompStock(id); });
 }
 addEventListener('hashchange', () => { if (S.section) openHash(); });
+// ═══════════════════════════════════════════
+// WHO TO ORDER FROM: every choice for one item, in To order and in Orders
+// ═══════════════════════════════════════════
+const isOut = o => !!o?.out_until && o.out_until >= dayISO();
+const byPrice = (a, b) => (a.unit_price > 0 ? +a.unit_price : 1e9) - (b.unit_price > 0 ? +b.unit_price : 1e9);
+// out until Sunday's planning, then it is offered again
+const outDay = () => addD(viewEnd(1), -1);
+const pickWeek = () => viewEnd(1);
+try { const p = JSON.parse(localStorage.getItem('kos-pick') || 'null'); if (p?.w === pickWeek()) S.pick = p.p || {}; } catch {}
+const savePicks = () => { try { localStorage.setItem('kos-pick', JSON.stringify({ w: pickWeek(), p: S.pick })); } catch {} };
+
+// what an item costs at one supplier. x = {short, unit, exact}
+function costAt(x, o) {
+  const packs = packsFor(x, o), amt = packs ? +(packs * o.pack_size).toFixed(3) : x.exact ?? roundUp(x.short, x.unit);
+  return { packs, amt, cost: o?.unit_price > 0 ? amt * o.unit_price : null };
+}
+const buyTxt = (c, o, u) => c.packs ? packTxt(c.packs, o.pack_size, u) : qty(c.amt, u);
+
+// one tap on a supplier moves the line there
+function srcChips(x, cur, act, more) {
+  const list = offersOf(x.ingredient_id), now = cur?.unit_price > 0 ? +cur.unit_price : null, keep = sup(cur?.supplier_id)?.keep;
+  if (list.length < 2) return `<button class="link src-more" onclick="${more}">${cur || list.length ? 'Change supplier' : 'Choose a supplier'}</button>`;
+  return `<div class="src" role="group" aria-label="Supplier">${list.slice().sort((a, b) => isOut(a) - isOut(b) || byPrice(a, b)).map(o => {
+    const on = o.id === cur?.id, c = costAt(x, o), d = !on && now && o.unit_price > 0 ? Math.round((o.unit_price / now - 1) * 100) : null;
+    return `<button class="src-b ${on ? 'on' : ''} ${isOut(o) ? 'out' : ''}" aria-pressed="${on}" onclick="${on || isOut(o) ? more : act(o)}"><b>${esc(sup(o.supplier_id).name)}</b><span>${isOut(o) ? "Doesn't have it" : c.cost != null ? `${eur(c.cost)}${d != null && Math.abs(d) >= 1 && !(keep && d < 0) ? ` · ${d < 0 ? `−${-d}%` : `+${d}%`}${x.unit === 'piece' ? ' each' : ` per ${unitTxt(x.unit)}`}` : ''}` : 'No price yet'}</span></button>`; }).join('')}<button class="src-b more" onclick="${more}"><b>Other</b><span>Details</span></button></div>`;
+}
+const sugChips = l => srcChips({ ...l.x, short: +l.x.short }, l.o, o => `pickOffer('${l.x.ingredient_id}','${o.id}')`, `openSource('s','${l.x.ingredient_id}')`);
+// an order line is in the ingredient's own unit, or its prices can't be compared
+const ordX = o => { const i = S.ingredients.find(i => i.id === o.ingredient_id); return { ingredient_id: o.ingredient_id, name: o.ingredient_name, unit: o.unit, short: +o.amount, exact: +o.amount, same: !!i && i.unit === o.unit }; };
+const ordCur = o => S.offers.find(f => f.ingredient_id === o.ingredient_id && f.supplier_id === supOf(o)) || null;
+const ordChips = o => { const x = ordX(o), more = `openSource('o','${o.id}')`; return x.same && o.status === 'pending' ? srcChips(x, ordCur(o), f => `moveOrder('${o.id}','${f.supplier_id}')`, more) : `<button class="link src-more" onclick="${more}">${o.status === 'ordered' ? "They don't have it? Move it" : 'Change supplier'}</button>`; };
+
+// ── the full list, with "doesn't have it" and any other supplier ──
+function srcItem(kind, id) {
+  if (kind === 's') { const x = st(id), o = chosen(id); return x && { x: { ...x, short: +x.short, same: true }, sid: o?.supplier_id || '' }; }
+  const o = S.orders.find(x => x.id === id); return o && { x: ordX(o), sid: supOf(o), o };
+}
+function openSource(kind, id) {
+  const it = srcItem(kind, id); if (!it) return;
+  const { x, sid, o } = it, list = x.ingredient_id ? offersOf(x.ingredient_id).sort((a, b) => isOut(a) - isOut(b) || byPrice(a, b)) : [], priced = list.filter(f => f.unit_price > 0 && !isOut(f)), low = priced[0], rest = S.suppliers.filter(s => s.active && s.id !== sid && !list.some(f => f.supplier_id === s.id));
+  const others = k => kind === 's' ? suggestGroups().find(g => g.s?.id === k)?.ls.filter(l => l.x.ingredient_id !== id) || [] : [];
+  $id('source-body').innerHTML = `<div class="modal-title" style="margin-bottom:4px">${esc(x.name)}</div><p class="hint" style="margin-bottom:12px">${kind === 's' ? `You need ${qty(x.short, x.unit)}.` : `${oAmt(o)} in the order.`} Changing it here is for this order only.</p>
+    ${o?.status === 'ordered' ? `<div class="tip quiet" style="margin-bottom:10px">Already sent to ${esc(sup(sid)?.name || 'the supplier')}. If you move it, it goes back to “to send”. Let them know if they were still planning to bring it.</div>` : ''}
+    ${list.map(f => { const s = sup(f.supplier_id), on = f.supplier_id === sid, c = x.same ? costAt(x, f) : null, basket = others(s.id).reduce((a, l) => a + (l.cost || 0), 0) + draftTotal(s.id) - (kind === 'o' && on && o.status === 'pending' ? o.amount * (o.unit_price || 0) : 0), all = basket + (c?.cost || 0);
+      return `<div class="offer ${on ? 'main' : ''}" data-src="${f.supplier_id}"><div class="st-main"><span class="st-name">${esc(s.name)} ${on ? '<span class="badge badge-green">This order</span>' : ''}${f.preferred ? ' <span class="badge badge-blue">Main</span>' : ''}${priced.length > 1 && f === low ? ' <span class="badge badge-green">Lowest price</span>' : ''}</span>
+        <span class="st-sub">${isOut(f) ? `Doesn't have it. Offered again on ${dShort(addD(f.out_until, 1))}` : [c ? buyTxt(c, f, x.unit) : '', f.unit_price > 0 ? `${eur(f.unit_price)} per ${esc(x.same ? x.unit : S.ingredients.find(i => i.id === f.ingredient_id)?.unit || '')}` : 'no price yet', s.min_order ? (all >= s.min_order ? `reaches the ${eur(s.min_order)} minimum` : `${eur(s.min_order - all)} short of the minimum`) : basket > 0 ? `${eur(basket)} of other items there` : ''].filter(Boolean).join(' · ')}</span></div>
+        <div class="offer-p"><b>${c?.cost != null && !isOut(f) ? eur(c.cost) : ''}</b></div></div>
+        <div class="offer-b">${on || isOut(f) ? '' : `<button class="link" onclick="useSource('${kind}','${id}','${f.supplier_id}')">Order here</button>`}<button class="link" onclick="setOut('${kind}','${id}','${f.id}',${!isOut(f)})">${isOut(f) ? 'They have it again' : "Doesn't have it now"}</button></div>`; }).join('')}
+    <div class="field" style="margin-top:14px"><label for="src-other">${list.length ? 'Another supplier' : 'Choose a supplier'}</label><select id="src-other" onchange="if(this.value)useSource('${kind}','${id}',this.value)"><option value="">Pick one</option>${rest.map(s => `<option value="${s.id}">${esc(s.name)}</option>`).join('')}</select></div>
+    <p class="hint">${x.ingredient_id ? 'It is remembered as a choice for this ingredient. You can add its price later.' : ''}</p>
+    <div class="btn-row"><button class="btn btn-ghost" onclick="closeModal('m-source')">Close</button>${x.ingredient_id ? `<button class="btn btn-ghost" onclick="closeModal('m-source');openOffers('${x.ingredient_id}')">Edit prices</button>` : ''}</div>`;
+  showModal('m-source');
+}
+// a supplier without an offer becomes a choice; the first one becomes the main supplier and keeps the known price and pack
+async function ensureOffer(ing, sid) {
+  const f = S.offers.find(o => o.ingredient_id === ing && o.supplier_id === sid); if (f) return f;
+  const none = !S.offers.some(o => o.ingredient_id === ing), i = S.ingredients.find(i => i.id === ing);
+  const row = none ? { pack_size: +i?.pack_size || null, unit_price: i?.price_per_unit ?? null, min_packs: Math.max(1, +i?.pack_min_qty || 1), preferred: true } : { preferred: false };
+  const n = await must(db.from('supplier_offers').insert({ ingredient_id: ing, supplier_id: sid, ...row }).select().single()); S.offers.push(n); return n;
+}
+let _moving = false;
+async function useSource(kind, id, sid) {
+  if (_moving) return; _moving = true;
+  try {
+    const it = srcItem(kind, id), f = it.x.ingredient_id ? await ensureOffer(it.x.ingredient_id, sid) : null;
+    if (f && isOut(f)) { await must(db.from('supplier_offers').update({ out_until: null }).eq('id', f.id)); f.out_until = null; }
+    closeModal('m-source'); _moving = false;
+    if (kind === 's') pickOffer(id, f.id); else await moveOrder(id, sid);
+  } catch (e) {} finally { _moving = false; }
+}
+// an item already in Orders goes to another supplier, with that supplier's pack and price
+async function moveOrder(id, sid) {
+  const o = S.orders.find(x => x.id === id); if (!o || supOf(o) === sid) return;
+  const x = ordX(o), f = x.same ? S.offers.find(f => f.ingredient_id === o.ingredient_id && f.supplier_id === sid) : null, c = costAt(x, f), from = sup(supOf(o))?.name;
+  const row = { supplier_id: sid, amount: f ? c.amt : +o.amount, packs: c.packs, pack_size: c.packs ? f.pack_size : null, unit_price: f?.unit_price ?? null, status: 'pending', ordered_at: null };
+  try { await must(db.from('orders').update(row).eq('id', id)); Object.assign(o, row); renderOrders(); renderSuggest(); toast(`${o.ingredient_name} moved${from ? ` from ${from}` : ''} to ${sup(sid).name}`); await fetchStatus(); renderSuggest(); } catch (e) {}
+}
+async function setOut(kind, id, offId, out) {
+  const f = S.offers.find(x => x.id === offId), it = srcItem(kind, id), day = out ? outDay() : null;
+  try { await must(db.from('supplier_offers').update({ out_until: day }).eq('id', offId)); } catch (e) { return; }
+  f.out_until = day;
+  if (!out) { openSource(kind, id); renderSuggest(); renderOrders(); return; }
+  if (S.pick[f.ingredient_id] === offId) { delete S.pick[f.ingredient_id]; savePicks(); } delete S.packs[f.ingredient_id];
+  if (f.supplier_id !== it.sid) { openSource(kind, id); renderSuggest(); renderOrders(); return; }
+  const next = offersOf(f.ingredient_id).filter(o => !isOut(o)).sort(byPrice)[0];
+  if (!next) { renderSuggest(); renderOrders(); openSource(kind, id); toast('No other supplier saved. Pick one below.'); return; }
+  closeModal('m-source');
+  if (kind === 's') { renderSuggest(); toast(`Moved to ${sup(next.supplier_id).name}`); } else await moveOrder(id, next.supplier_id);
+}
+
+// ── order history: correct, remove, or put back ──
+// a count made after the delivery is already right, so stock is left alone then
+const stockToo = os => os.some(o => { const x = st(o.ingredient_id); return x && x.in_stock != null && !(x.counted_at && x.counted_at > o.received_at); });
+const stockBox = os => os.some(o => o.ingredient_id) ? `<label class="check"><input type="checkbox" id="hi-stock" ${stockToo(os) ? 'checked' : ''}><span><b>Correct the stock too</b><br>${stockToo(os) ? 'The delivery was added to stock, so stock changes by the difference' : 'Off, because stock was counted after this delivery or is not tracked'}</span></label>` : '';
+async function openHist(id) {
+  if (!S.status.length) await fetchStatus();
+  const o = S.hist.find(x => x.id === id), u = esc(unitTxt(o.unit));
+  $id('hist-body').innerHTML = `<div class="modal-title" style="margin-bottom:4px">${esc(o.ingredient_name)}</div><p class="hint" style="margin-bottom:12px">Ordered ${oAmt(o)}</p>
+    <div class="field-row"><div class="field"><label for="hi-qty">Arrived (${u})</label><input id="hi-qty" inputmode="decimal" autocomplete="off" value="${+(o.received_qty ?? o.amount)}"></div><div class="field"><label for="hi-price">Price per ${esc(o.unit || 'unit')} (€)</label><input id="hi-price" inputmode="decimal" autocomplete="off" value="${o.unit_price ?? ''}"></div></div>
+    <div class="field-row"><div class="field"><label for="hi-sup">Supplier</label><select id="hi-sup"><option value="">No supplier</option>${S.suppliers.filter(s => s.active || s.id === o.supplier_id).map(s => `<option value="${s.id}" ${s.id === o.supplier_id ? 'selected' : ''}>${esc(s.name)}</option>`).join('')}</select></div><div class="field"><label for="hi-day">Arrived on</label><input id="hi-day" type="date" max="${dayISO()}" value="${o.received_at.slice(0, 10)}"></div></div>
+    ${stockBox([o])}
+    <button class="btn btn-primary" onclick="fixHist('save',['${id}'])">Save</button>
+    <div class="btn-row" style="margin-top:8px"><button class="btn btn-ghost" onclick="fixHist('back',['${id}'])">Not delivered yet</button><button class="btn btn-ghost" style="color:var(--red)" onclick="fixHist('remove',['${id}'])">Remove</button></div>`;
+  showModal('m-hist');
+}
+async function openHistAll(ids) {
+  if (!S.status.length) await fetchStatus();
+  const os = S.hist.filter(o => ids.includes(o.id));
+  $id('hist-body').innerHTML = `<div class="modal-title" style="margin-bottom:4px">${esc(sup(os[0].supplier_id)?.name || 'No supplier')}</div><p class="hint" style="margin-bottom:12px">${plural(os.length, 'item')}: ${os.map(o => esc(o.ingredient_name)).join(', ')}</p>${stockBox(os)}
+    <div class="btn-row"><button class="btn btn-ghost" onclick='fixHist("back",${JSON.stringify(ids)})'>Not delivered yet</button><button class="btn btn-ghost" style="color:var(--red)" onclick='fixHist("remove",${JSON.stringify(ids)})'>Remove all</button></div>`;
+  showModal('m-hist');
+}
+async function fixHist(act, ids) {
+  const p = {};
+  if (act === 'save') { p.qty = num($id('hi-qty').value); p.price = num($id('hi-price').value); p.supplier = $id('hi-sup').value || null; p.day = $id('hi-day').value || null; if (p.qty == null || Number.isNaN(p.qty) || Number.isNaN(p.price)) { toast('Please check the numbers.', true); return; } }
+  const stock = !!$id('hi-stock')?.checked;
+  if (act === 'remove' && !confirm(`Remove ${ids.length > 1 ? plural(ids.length, 'item') : 'this item'} from the history for good?${stock ? ' The amount is taken out of stock.' : ''}`)) return;
+  try { await must(db.rpc('kos_fix_received', { p_ids: ids, p_action: act, p_stock: stock, p })); closeModal('m-hist'); await Promise.all([loadHistory(), fetchStatus()]); toast({ save: 'Saved', remove: 'Removed', back: 'Back in Orders, waiting for delivery' }[act]); } catch (e) {}
+}
 // ═══════════════════════════════════════════
 // PORTIONS: plan what you'll sell, write down what you sold
 // ═══════════════════════════════════════════
