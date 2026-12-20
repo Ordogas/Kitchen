@@ -378,6 +378,11 @@ main { flex: 1; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling
 .wx { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; margin: 4px 0 8px; } .wx > div { flex: 1 0 46px; text-align: center; padding: 7px 2px; border-radius: var(--r-sm); } .wx > .op { background: var(--green-light); } .wx b { display: block; font-size: 17px; font-weight: 600; } .wx small { display: block; font-size: 11.5px; line-height: 1.35; color: var(--text-2); } .wx .mm { color: var(--blue); } .td a { color: inherit; white-space: nowrap; }
 .pk-top { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; } .pk-top b { font-size: 15px; font-weight: 600; min-width: 70px; text-align: center; } .pk-top .qty-btn { width: 38px; height: 38px; border: 1px solid var(--border); background: var(--surface-2); } .pk-s { padding: 12px 0; border-top: 1px solid var(--border); } .pk-s h4 { font-size: 15.5px; font-weight: 600; margin-bottom: 4px; } .pk-h { background: var(--amber-light); color: var(--amber); border-radius: var(--r-sm); padding: 7px 10px; font-size: 14px; font-weight: 600; margin: 5px 0; } .pk-d { font-size: 14.5px; line-height: 1.5; white-space: pre-line; margin-top: 6px; }
 .pk-i { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 6px 0; font-size: 15px; border-bottom: 1px solid var(--surface-2); } .pk-i > span, .pk-i .link { min-width: 0; text-align: left; font-size: 15px; overflow-wrap: anywhere; } .pk-i .link { padding: 4px 0; } .pk-i b { font-weight: 600; text-align: right; max-width: 55%; } .pk-i small { display: block; font-weight: 400; font-size: 12px; color: var(--text-2); } #m-peek .modal { padding-bottom: 0; } .pk-f { position: sticky; bottom: 0; background: var(--surface); padding: 12px 0 calc(16px + env(safe-area-inset-bottom, 0px)); margin-top: 0; }
+.need .st-in span { overflow: hidden; text-overflow: ellipsis; } #stock-chips, .pantry-row .st-act { flex-wrap: wrap; } .need .st-in input { flex: 1 1 34px; } .stock-wk { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 0 18px 8px; font-size: 13px; color: var(--text-2); } .st-h { font-size: 15px; font-weight: 600; margin: 10px 2px 2px; } .st-h span { color: var(--text-2); font-weight: 400; }
+.go-stock { display: flex; justify-content: space-between; align-items: center; gap: 12px; width: 100%; min-height: 58px; margin-top: 18px; padding: 10px 14px; text-align: left; background: var(--green-light); border: none; border-radius: var(--r); font-family: inherit; color: var(--text); cursor: pointer; } .go-stock b { display: block; font-size: 16px; font-weight: 600; } .go-stock small { font-size: 13px; color: var(--text-2); } .go-stock i { font-style: normal; font-size: 14px; font-weight: 500; color: var(--green); white-space: nowrap; }
+.need-d { margin-top: 14px; } .need-d summary { min-height: 40px; padding: 10px 2px; font-size: 14.5px; font-weight: 500; color: var(--green); cursor: pointer; }
+.por-tip { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 9px; padding: 8px 10px; background: var(--amber-light); border-radius: var(--r-sm); font-size: 13.5px; } .por-x { display: block; padding: 6px 0 2px; } .por.slim { display: flex; align-items: center; gap: 6px 12px; flex-wrap: wrap; } .por.slim .por-t { flex: 1 1 0; min-width: 0; } .por.slim .por-b { padding: 0; } .por.slim .por-f > span { display: none; } .por.slim .por-tip { width: 100%; margin: 0; } .por.moved .por-f:first-child input { color: var(--amber); }
+.uw-r { display: flex; gap: 6px; padding: 8px 0 4px; } .uw { flex: 1; min-width: 0; max-width: 84px; } .uw button { display: block; width: 100%; min-height: 32px; border: 1px solid var(--border); border-bottom: none; border-radius: var(--r-sm) var(--r-sm) 0 0; background: var(--surface-2); color: var(--text-2); font: 400 13px 'DM Sans',sans-serif; text-decoration: line-through; cursor: pointer; } .uw.on button { background: var(--green); border-color: var(--green); color: #fff; font-weight: 500; text-decoration: none; } .uw input { display: block; width: 100%; height: 42px; padding: 0; text-align: center; border: 1px solid var(--border); border-radius: 0 0 var(--r-sm) var(--r-sm); background: var(--bg); color: var(--text); font: 600 16px 'DM Sans',sans-serif; } .uw-s { display: block; font-size: 12.5px; font-weight: 400; color: var(--text-2); }
 .ev-card { display: block; width: 100%; text-align: left; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); padding: 13px 14px; margin-bottom: 10px; font-family: inherit; color: inherit; cursor: pointer; } .ev-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding-bottom: 3px; } .ev-top b { font-size: 16px; font-weight: 600; overflow-wrap: anywhere; } .ev-top em { font-style: normal; font-size: 12.5px; color: var(--green); white-space: nowrap; } .ev-top .off { color: var(--red); }
 .ev-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; } .ev-head h2 { font-size: 22px; font-weight: 600; line-height: 1.25; margin: 2px 0; overflow-wrap: anywhere; } .ev-note { font-size: 13.5px; line-height: 1.5; margin-top: 8px; white-space: pre-line; }
 .ev-counts { display: flex; gap: 10px; margin: 14px 0 4px; } .ev-n { flex: 1; min-width: 0; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); padding: 9px 10px; } .ev-n > span { display: block; font-size: 12px; color: var(--text-2); padding-bottom: 5px; } .ev-n .st-in { justify-content: space-between; }
@@ -515,26 +520,13 @@ main { flex: 1; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling
 
     <!-- PANTRY -->
     <section class="section" id="sec-pantry">
-      <div class="g-tabs"><button class="g-tab" data-o="suggest" onclick="orderGo('suggest')">Suggested</button><button class="g-tab" data-o="orders" onclick="orderGo('orders')">Orders</button><button class="g-tab active" data-o="stock" onclick="orderGo('stock')">Stock</button><button class="g-tab" data-o="prices" onclick="orderGo('prices')">Prices</button><button class="g-tab" data-o="history" onclick="orderGo('history')">History</button></div>
-      <div class="inner-tabs">
-        <button class="inner-tab active" onclick="pantryTab('ingredients')">Ingredients</button>
-        <button class="inner-tab" onclick="pantryTab('components')">Components</button>
-      </div>
-      <div id="pantry-ing-wrap">
-        <div class="inner-tabs week"><button data-week="1" onclick="setWeek(1)">1 week</button><button data-week="2" class="active" onclick="setWeek(2)">2 weeks</button></div>
-        <div class="search-wrap" style="padding-top:2px"><span class="search-icon"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg></span><input type="search" id="pantry-ing-search" placeholder="Search ingredients…" oninput="renderStock()"></div>
-        <div class="chip-row" id="stock-chips"></div>
-        <div id="stock-gaps"></div>
-        <div class="list" id="pantry-ing-list"><div class="loading">Loading…</div></div>
-      </div>
-      <div id="pantry-comp-wrap" style="display:none">
-        <div class="search-wrap" style="padding-top:4px">
-          <span class="search-icon"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg></span>
-          <input type="search" id="pantry-comp-search" placeholder="Search components…" oninput="renderPantryComp()">
-        </div>
-        <div class="row-label"><span class="row-label-text">All components</span><span class="row-label-count" id="pantry-comp-attention"></span></div>
-        <div class="list" id="pantry-comp-list"><div class="loading">Loading…</div></div>
-      </div>
+      <div class="g-tabs"><button class="g-tab active" data-o="stock" onclick="orderGo('stock')">Stock</button><button class="g-tab" data-o="suggest" onclick="orderGo('suggest')">To order</button><button class="g-tab" data-o="orders" onclick="orderGo('orders')">Orders</button></div>
+      <div class="inner-tabs" id="stock-type"></div>
+      <div class="search-wrap" style="padding-top:2px"><span class="search-icon"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg></span><input type="search" id="pantry-ing-search" aria-label="Search stock" placeholder="Search stock…" oninput="renderStock()"></div>
+      <div class="chip-row" id="stock-chips"></div>
+      <div class="stock-wk" id="stock-wk"></div>
+      <div id="stock-gaps"></div>
+      <div class="list" id="pantry-ing-list"><div class="loading">Loading…</div></div>
     </section>
 
     <!-- PREP -->
@@ -549,11 +541,15 @@ main { flex: 1; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling
 
     <!-- ORDERS -->
     <section class="section" id="sec-orders">
-      <div class="g-tabs"><button class="g-tab active" data-t="suggest" onclick="orderGo('suggest')">Suggested</button><button class="g-tab" data-t="orders" onclick="orderGo('orders')">Orders<span id="orders-n"></span></button><button class="g-tab" data-t="stock" onclick="orderGo('stock')">Stock</button><button class="g-tab" data-t="prices" onclick="orderGo('prices')">Prices</button><button class="g-tab" data-t="history" onclick="orderGo('history')">History</button></div>
+      <div class="g-tabs"><button class="g-tab" data-t="stock" onclick="orderGo('stock')">Stock</button><button class="g-tab active" data-t="suggest" onclick="orderGo('suggest')">To order</button><button class="g-tab" data-t="orders" onclick="orderGo('orders')">Orders<span id="orders-n"></span></button></div>
       <div id="ot-suggest"><div class="inner-tabs week"><button data-week="1" onclick="setWeek(1)">1 week</button><button data-week="2" class="active" onclick="setWeek(2)">2 weeks</button></div><div class="pad" id="ot-suggest-list"><div class="loading">Loading…</div></div></div>
       <div id="ot-orders" style="display:none"><div class="pad" id="ot-orders-list"></div></div>
-      <div id="ot-prices" style="display:none"><div class="search-wrap"><span class="search-icon"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg></span><input type="search" id="price-q" aria-label="Search prices" placeholder="Search ingredients…" oninput="renderPrices()"></div><div class="pad" id="price-list"></div></div>
-      <div id="ot-history" style="display:none"><div class="pad" id="ot-history-list"></div></div>
+    </section>
+    <section class="section" id="sec-prices">
+      <div id="ot-prices"><div class="search-wrap"><span class="search-icon"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg></span><input type="search" id="price-q" aria-label="Search prices" placeholder="Search ingredients…" oninput="renderPrices()"></div><div class="pad" id="price-list"></div></div>
+    </section>
+    <section class="section" id="sec-history">
+      <div id="ot-history"><div class="pad" id="ot-history-list"></div></div>
     </section>
 
     <!-- MONEY -->
@@ -608,7 +604,7 @@ main { flex: 1; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling
     <button class="nav-tab" data-s="today" onclick="goTo('today')"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4M9 15l2 2 4-4"/></svg>Today</button>
     <button class="nav-tab" data-s="prep" onclick="goTo('prep')"><svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>Prep</button>
     <button class="nav-tab" data-s="portions" onclick="goTo('portions')"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/></svg>Portions</button>
-    <button class="nav-tab" data-s="orders" onclick="goTo('orders')"><svg viewBox="0 0 24 24"><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/><path d="M2 3h3l2.6 12h10.8L21 7H6"/></svg>Orders<span class="nav-badge" id="pantry-badge" style="display:none"></span></button>
+    <button class="nav-tab" data-s="pantry" onclick="goTo('pantry')"><svg viewBox="0 0 24 24"><path d="M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8"/></svg>Stock<span class="nav-badge" id="pantry-badge" style="display:none"></span></button>
     <button class="nav-tab" data-s="events" onclick="goTo('events')"><svg viewBox="0 0 24 24"><path d="M3 18h18M5 18a7 7 0 0 1 14 0M12 11V8M10 8h4"/></svg>Events</button>
   </nav>
 </div>
@@ -644,6 +640,7 @@ main { flex: 1; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling
 <div class="overlay" id="m-line"><div class="modal"><div class="modal-handle"></div><div id="line-body"></div></div></div>
 <div class="overlay" id="m-menu"><div class="modal"><div class="modal-handle"></div><div id="menu-body"></div></div></div>
 <div class="overlay" id="m-peek"><div class="modal"><div class="modal-handle"></div><div id="peek-body"></div></div></div>
+<div class="overlay" id="m-special"><div class="modal"><div class="modal-handle"></div><div id="special-body"></div></div></div>
 <div id="toast" role="status"></div>
 
 <!-- ADD / EDIT CHEF -->
@@ -966,7 +963,7 @@ const D = {
 };
 
 // ── NAVIGATION ───────────────────────────
-const titles = { today:'Today', setup:'Setup', portions:'Portions', suppliers:'Suppliers', events:'Events', ingredients:'Ingredients', recipes:'Recipes', pantry:'Orders', prep:'Prep', orders:'Orders', money:'Dish costs', chefs:'Team' };
+const titles = { today:'Today', setup:'Setup', portions:'Portions', suppliers:'Suppliers', events:'Events', ingredients:'Ingredients', recipes:'Recipes', pantry:'Stock', prep:'Prep', orders:'Stock', prices:'Prices', history:'Order history', money:'Dish costs', chefs:'Team' };
 const hasAdd  = { suppliers:true, events:true, ingredients:true, recipes:true, pantry:false, prep:true, orders:true, money:false, chefs:true };
 
 function goTo(name, then) {
@@ -1045,6 +1042,8 @@ async function load(name) {
     if (name === 'setup')       drawSetup();
     if (name === 'portions')    await loadPortions();
     if (name === 'suppliers')   { await loadOffers(); renderSuppliers(); }
+    if (name === 'prices')      await loadPrices();
+    if (name === 'history')     { await loadOffers(); await loadHistory(); }
   } catch(e) { console.error(e); }
 }
 function showSetup() {
@@ -2030,7 +2029,7 @@ const viewEnd = w => { const m = monday(new Date(addD(dayISO(), 1) + 'T12:00'));
 // ═══════════════════════════════════════════
 // STOCK
 // ═══════════════════════════════════════════
-Object.assign(S, { status: [], weeks: 2, stockView: 'act', stockCat: 'all', comps: [], suppliers: [], offers: [], gaps: [], pick: {}, packs: {}, amts: {}, skip: {} });
+Object.assign(S, { status: [], weeks: 2, stockView: 'act', stockType: 'all', cprep: {}, planGap: [], stockCat: 'all', comps: [], suppliers: [], offers: [], gaps: [], pick: {}, packs: {}, amts: {}, skip: {} });
 const ORDER = { out: 0, order: 1, count: 2, coming: 3, ok: 4, later: 5, idle: 6 };
 try { if (localStorage.getItem('kos-weeks') === '1') S.weeks = 1; } catch {}
 const st = id => S.status.find(x => x.ingredient_id === id);
@@ -2048,31 +2047,28 @@ async function fetchStatus() {
 }
 async function loadPantry() {
   if (!S.status.length) $id('pantry-ing-list').innerHTML = '<div class="loading">Loading…</div>';
-  await Promise.all([fetchStatus(), loadComps(), loadOffers()]);
-  renderStock(); renderPantryComp();
+  await Promise.all([fetchStatus(), loadComps().then(compNeeds), loadOffers()]);
+  renderStock();
 }
-function pantryTab(tab) {
-  document.querySelectorAll('#sec-pantry .inner-tab').forEach((t, i) => t.classList.toggle('active', i === (tab === 'ingredients' ? 0 : 1)));
-  $id('pantry-ing-wrap').style.display  = tab === 'ingredients' ? '' : 'none';
-  $id('pantry-comp-wrap').style.display = tab === 'components' ? '' : 'none';
-}
+function setStockType(t) { S.stockType = t; renderStock(); }
 async function setWeek(w) { S.weeks = w; try { localStorage.setItem('kos-weeks', w); } catch {} S.packs = {}; S.amts = {}; renderWeekBtns(); await fetchStatus(); renderStock(); if (S.section === 'orders') renderSuggest(); }
 function renderWeekBtns() { document.querySelectorAll('[data-week]').forEach(b => { const w = +b.dataset.week; b.classList.toggle('active', w === S.weeks); b.textContent = `Order for ${w} week${w > 1 ? 's' : ''}`; }); }
 function setStockView(v) { S.stockView = v; renderStock(); }
 
+const ACT = ['out', 'order', 'count'];
 function renderStock() {
   renderWeekBtns();
-  const cnt = { act: S.status.filter(x => ['out', 'order', 'count'].includes(x.state)).length, use: S.status.filter(x => x.state !== 'idle').length, all: S.status.length };
-  $id('stock-chips').innerHTML = [['act', 'Needs action'], ['use', 'In use'], ['all', 'All']].map(([k, l]) => `<button class="chip ${S.stockView === k ? 'active' : ''}" onclick="setStockView('${k}')">${l} ${cnt[k]}</button>`).join('');
-  const q = normSearch($id('pantry-ing-search').value);
-  let list = S.status;
-  if (q) list = list.filter(x => normSearch(x.name).includes(q));
-  else if (S.stockView === 'act') list = list.filter(x => ['out', 'order', 'count'].includes(x.state));
-  else if (S.stockView === 'use') list = list.filter(x => x.state !== 'idle');
-  list = [...list].sort((a, b) => ORDER[a.state] - ORDER[b.state] || a.name.localeCompare(b.name, 'lt'));
-  $id('stock-gaps').innerHTML = S.gaps.length ? `<details class="gaps"><summary>${S.gaps.length} planned ${S.gaps.length > 1 ? 'items' : 'item'} can't be calculated yet</summary>${S.gaps.map(g => `<div>${esc(g)}</div>`).join('')}</details>` : '';
-  const empty = q ? 'No ingredient with that name.' : S.stockView === 'act' && cnt.use ? 'All good. Nothing to order or count.' : 'Nothing is tracked yet.<br>Open <b>All</b>, tap an ingredient and set its weekly minimum.';
-  $id('pantry-ing-list').innerHTML = list.length ? list.map(stockRow).join('') : `<div class="empty"><p>${empty}</p></div>`;
+  const I = S.stockType !== 'component' ? S.status : [], C = S.stockType !== 'ingredient' ? S.comps : [], n = f => I.filter(x => f(x.state)).length + C.filter(c => f(compState(c))).length;
+  $id('stock-type').innerHTML = [['all', 'All'], ['component', 'Components'], ['ingredient', 'Ingredients']].map(([k, l]) => `<button class="inner-tab ${S.stockType === k ? 'active' : ''}" onclick="setStockType('${k}')">${l}</button>`).join('');
+  $id('stock-chips').innerHTML = [['act', 'Needs action', n(x => ACT.includes(x))], ['use', 'In use', n(x => x !== 'idle')], ['all', 'Everything', I.length + C.length]].map(([k, l, c]) => `<button class="chip ${S.stockView === k ? 'active' : ''}" onclick="setStockView('${k}')">${l} ${c}</button>`).join('');
+  $id('stock-wk').innerHTML = `<span>Counted for ${S.weeks === 1 ? wLabel(1).toLowerCase() : isSun() ? 'the next 2 weeks' : 'this week and next'}</span><button class="link" onclick="setWeek(${3 - S.weeks})">${S.weeks === 1 ? 'Count 2 weeks' : 'Count 1 week'}</button>`;
+  const q = normSearch($id('pantry-ing-search').value), keep = (nm, state) => q ? normSearch(nm).includes(q) : S.stockView === 'act' ? ACT.includes(state) : S.stockView === 'use' ? state !== 'idle' : true;
+  const cs = C.filter(c => keep(c.name, compState(c))).sort((a, b) => ORDER[compState(a)] - ORDER[compState(b)] || a.name.localeCompare(b.name, 'lt')), is = I.filter(x => keep(x.name, x.state)).sort((a, b) => ORDER[a.state] - ORDER[b.state] || a.name.localeCompare(b.name, 'lt'));
+  const gaps = [...S.gaps, ...S.planGap.map(g => `${g} has no plate recipe yet`)];
+  $id('stock-gaps').innerHTML = gaps.length ? `<details class="gaps"><summary>${gaps.length} planned ${gaps.length > 1 ? 'items' : 'item'} can't be calculated yet</summary>${gaps.map(g => `<div>${esc(g)}</div>`).join('')}</details>` : '';
+  const empty = q ? 'Nothing with that name.' : S.stockView === 'act' && n(x => x !== 'idle') ? 'All good. Nothing to make, order or count.' : 'Nothing is tracked yet.<br>Plan portions, or open <b>Everything</b> and set a weekly minimum.';
+  const head = (t, a) => S.stockType === 'all' ? `<h3 class="st-h">${t} <span>${a.length}</span></h3>` : '';
+  $id('pantry-ing-list').innerHTML = (cs.length ? head('Components', cs) + cs.map(compRow).join('') : '') + (is.length ? head('Ingredients', is) + is.map(stockRow).join('') : '') || `<div class="empty"><p>${empty}</p></div>`;
 }
 const STATE = { out: 'Out', order: 'Order', count: 'Count it', coming: 'On its way', ok: 'Enough', later: '', idle: '' };
 const roundUp = (n, u) => { n = +n; const step = ['kg', 'liter'].includes(u) ? (n < 0.1 ? 0.01 : n < 1 ? 0.1 : n < 10 ? 0.5 : 1) : ['g', 'ml'].includes(u) ? (n < 100 ? 10 : 50) : 1; return +(Math.ceil(+(n / step).toFixed(6)) * step).toFixed(3); };
@@ -2107,7 +2103,7 @@ async function refreshRow(id) {
   await fetchStatus();
   const el = document.querySelector(`[data-stock="${id}"]`), x = st(id);
   if (el && x && !(el.contains(document.activeElement) && document.activeElement.tagName === 'INPUT')) el.outerHTML = stockRow(x);
-  const cnt = S.status.filter(x => ['out', 'order', 'count'].includes(x.state)).length, chip = document.querySelector('#stock-chips .chip'); if (chip) chip.textContent = 'Needs action ' + cnt;
+  const a = S.stockType === 'component' ? 0 : S.status.filter(x => ACT.includes(x.state)).length, b = S.stockType === 'ingredient' ? 0 : S.comps.filter(c => ACT.includes(compState(c))).length, chip = document.querySelector('#stock-chips .chip'); if (chip) chip.textContent = 'Needs action ' + (a + b);
 }
 async function saveStock(id, input) {
   const v = num(input.value), x = st(id);
@@ -2187,29 +2183,67 @@ function updatePantryBadge() {
 
 // ── components (sauces, doughs, pickles made in house) ──
 async function loadComps() {
-  const [recs, rows] = await Promise.all([must(db.from('recipes').select('id,name,yield_unit').eq('type', 'component').eq('hidden', false).order('name')), must(db.from('kos_stock').select('*').not('recipe_id', 'is', null))]);
-  S.comps = (recs || []).map(r => ({ ...r, ...(() => { const k = (rows || []).find(x => x.recipe_id === r.id) || {}; return { in_stock: k.in_stock ?? null, week_min: k.week_min ?? null, planned: k.planned ?? null }; })() }));
+  const [recs, rows] = await Promise.all([must(db.from('recipes').select('id,name,yield_unit,portions,batch_step,keep_fridge,keep_freezer').eq('type', 'component').eq('hidden', false).order('name')), must(db.from('kos_stock').select('*').not('recipe_id', 'is', null))]);
+  S.comps = (recs || []).map(r => { const k = (rows || []).find(x => x.recipe_id === r.id) || {}, o = S.comps.find(x => x.id === r.id) || {}; return { ...r, w: o.w || [null, null], in_stock: k.in_stock ?? null, week_min: k.week_min ?? null, counted_at: k.counted_at ?? null }; });
 }
-const compState = c => { const need = Math.max(+c.week_min || 0, +c.planned || 0); return c.in_stock == null ? (need ? 'count' : 'idle') : need > +c.in_stock ? (+c.in_stock <= 0 ? 'out' : 'order') : 'ok'; };
-function renderPantryComp() {
-  const q = normSearch($id('pantry-comp-search').value);
-  const list = S.comps.filter(c => normSearch(c.name).includes(q)).sort((a, b) => ORDER[compState(a)] - ORDER[compState(b)] || a.name.localeCompare(b.name, 'lt'));
-  const n = S.comps.filter(c => ['out', 'order', 'count'].includes(compState(c))).length;
-  $id('pantry-comp-attention').textContent = n ? `${n} to make or count` : `${list.length} items`;
-  const inp = (c, f, l) => `<label class="ci"><span>${l}</span><input type="text" inputmode="decimal" autocomplete="off" placeholder="–" aria-label="${esc(c.name)} ${l}" value="${c[f] ?? ''}" onchange="saveComp('${c.id}','${f}',this)" onfocus="this.select()"></label>`;
-  $id('pantry-comp-list').innerHTML = list.map(c => { const s = compState(c), need = Math.max(+c.week_min || 0, +c.planned || 0);
-    return `<div class="pantry-row ${{ out: 'out-stock', order: 'low-stock', count: 'count-stock' }[s] || ''}">
-      <div class="st-row"><div class="st-name" style="flex:1">${esc(c.name)} <small class="hint">${esc(c.yield_unit || '')}</small></div><button class="pantry-act-btn prep" onclick="prepComp('${c.id}')">Prep</button></div>
-      <div class="cis">${inp(c, 'in_stock', 'In stock')}${inp(c, 'week_min', 'Weekly min')}${inp(c, 'planned', 'Planned')}</div>
-      ${['out', 'order'].includes(s) ? `<div class="st-act"><b>Make ${+(need - c.in_stock).toFixed(2)} ${esc(c.yield_unit || '')}</b></div>` : ''}</div>`; }).join('') || '<div class="empty"><p>No components found.</p></div>';
+// portions and events of the next one and two weeks, counted back to components
+async function compNeeds() {
+  const t = dayISO(), end = viewEnd(2), back = addD(t, -7);
+  const [set, por, recs, prep] = await Promise.all([must(db.from('kos_settings').select('*')), must(db.from('kos_portions').select('*').gte('day', addD(t, -70)).lte('day', end)), must(db.from('recipes').select('*').order('name')), must(db.from('prep_list').select('recipe_id,scale,scheduled_date,status,event_item_id').gte('scheduled_date', back).lte('scheduled_date', end)), fetchEvents()]);
+  readSettings(set); S.por = (por || []).map(p => ({ ...p, day: String(p.day).slice(0, 10) })); S.recipes = recs || [];
+  S.cprep = {}; (prep || []).filter(p => p.recipe_id && p.status !== 'done' && !p.event_item_id).forEach(p => { const k = S.cprep[p.recipe_id] ||= { n: 0, day: p.scheduled_date }; k.n += +p.scale || 1; if (p.scheduled_date < k.day) k.day = p.scheduled_date; });
+  const gap = new Set(), ask = w => {
+    const q = {}, put = (id, nm, c) => { if (!(c > 0)) return; const r = S.recipes.find(x => x.id === id); if (r?.per_plate) q[id] = (q[id] || 0) + c; else gap.add(nm); };
+    for (let d = t; d <= viewEnd(w); d = addD(d, 1)) { dishesOn(d).forEach(r => put(r.id, r.name, porOf(r.id, d).sold != null ? 0 : willSell(r, d))); evOn(d).forEach(i => put(i.recipe_id, i.title, +i.qty)); }
+    return Object.keys(q).length ? must(db.rpc('kos_make', { p: [{ no_aside: true }, ...Object.entries(q).map(([recipe, c]) => ({ recipe, qty: c }))] }), "Couldn't count") : [];
+  };
+  const [a, b] = await Promise.all([ask(1), ask(2)]), by = l => Object.fromEntries((l || []).filter(x => x.kind === 'make').map(x => [x.id, x])), m = [by(a), by(b)];
+  S.comps.forEach(c => { c.w = [m[0][c.id] || null, m[1][c.id] || null]; }); S.planGap = [...gap];
 }
-async function saveComp(id, field, input) {
-  const v = num(input.value), c = S.comps.find(x => x.id === id);
-  if (Number.isNaN(v)) { toast('Please type a number.', true); input.value = c[field] ?? ''; return; }
-  const row = { recipe_id: id, [field]: v }; if (field === 'in_stock') row.counted_at = v == null ? null : new Date().toISOString();
-  try { await must(db.from('kos_stock').upsert(row, { onConflict: 'recipe_id' })); c[field] = v; setTimeout(() => { if (!$id('pantry-comp-list').contains(document.activeElement)) renderPantryComp(); }, 50); } catch (e) { input.value = c[field] ?? ''; }
+const cRow = c => c.w?.[S.weeks - 1], cNeed = (c, w = S.weeks) => Math.max(+c.week_min || 0, +c.w?.[w - 1]?.need || 0);
+// how many batches are still to make
+function cBatches(c) {
+  const miss = cNeed(c) - (+c.in_stock || 0); if (miss <= 1e-6) return 0; const r = cRow(c); if (r && +r.need >= (+c.week_min || 0)) return +r.batches || 0;
+  const s = +c.batch_step || 1; return c.portions > 0 ? +(Math.ceil(+(miss / c.portions / s).toFixed(6)) * s).toFixed(3) : 0;
 }
-function prepComp(id) { const c = S.comps.find(x => x.id === id); quickAddPrep(c.name, id); }
+const compState = c => { const need = cNeed(c), b = cBatches(c); return !need ? (c.in_stock == null ? 'idle' : 'ok') : +c.in_stock >= need - 1e-6 && c.in_stock != null ? 'ok' : b && S.cprep[c.id]?.n >= b - 1e-6 ? 'coming' : c.in_stock != null && +c.in_stock <= 0 ? 'out' : c.in_stock == null && !cRow(c) ? 'count' : 'order'; };
+function compRow(c) {
+  const s = compState(c), b = cBatches(c), r = cRow(c), u = c.yield_unit, bad = r?.problem, pr = S.cprep[c.id], live = s !== 'idle', nm = esc(c.name), have = `<label class="st-in"><input type="text" inputmode="decimal" autocomplete="off" aria-label="${nm} in stock" placeholder="–" value="${c.in_stock == null ? '' : +c.in_stock}" onchange="saveComp('${c.id}',this)" onfocus="this.select()"><span>${esc({ portions: 'port.', pieces: 'pcs' }[u] || unitTxt(u))}</span></label>`;
+  const sub = [c.in_stock == null && live ? 'Not counted, taken as 0' : '', r?.lead > 1 && b ? `start ${r.lead} days before` : '', s === 'coming' ? `In prep from ${dShort(pr.day)}` : ''].filter(Boolean).join(' · ') || (live ? 'Tap for details' : 'Not tracked'), w = k => { const n = cNeed(c, k); return n ? wq(n, u) : '0'; };
+  const main = `<button class="st-main" onclick="openCompStock('${c.id}')"><span class="st-name">${nm}</span><span class="st-sub">${esc(sub)}</span></button>`;
+  return `<div class="pantry-row ${{ out: 'out-stock', order: 'low-stock', count: 'count-stock' }[s] || ''}" data-comp="${c.id}">${live ? `${main}<div class="need"><div><span>You have</span>${have}</div><div class="${S.weeks === 1 ? 'on' : ''}"><span>${wLabel(1)}</span><b>${esc(w(1))}</b></div><div class="${S.weeks === 2 ? 'on' : ''}"><span>${wLabel(2)}</span><b>${esc(w(2))}</b></div></div>` : `<div class="st-row">${main}${have}</div>`}
+    ${['out', 'order'].includes(s) ? `<div class="st-act"><b>${b ? `Make ${batchTxt(b)}${c.portions ? `, ${wq(b * c.portions, u)}` : ''}` : bad ? esc(bad) : `Short by ${wq(cNeed(c) - (+c.in_stock || 0), u)}`}</b>${b ? `<button class="pantry-act-btn prep" aria-label="Add ${nm} to prep" onclick="prepComp('${c.id}')">Add to prep</button>` : `<button class="pantry-act-btn" aria-label="Recipe for ${nm}" onclick="openPeek('${c.id}')">Recipe</button>`}</div>` : ''}</div>`;
+}
+async function putComp(id, row) {
+  const c = S.comps.find(x => x.id === id); if ('in_stock' in row) row.counted_at = row.in_stock == null ? null : new Date().toISOString();
+  await must(db.from('kos_stock').upsert({ recipe_id: id, ...row }, { onConflict: 'recipe_id' })); Object.assign(c, row); await compNeeds();
+  if (S.section !== 'pantry') return;
+  // a component can be inside another one, so every row is drawn again unless someone is typing
+  const a = document.activeElement; if (a?.tagName === 'INPUT' && $id('pantry-ing-list').contains(a)) { const el = document.querySelector(`[data-comp="${id}"]`); if (el && !el.contains(a)) el.outerHTML = compRow(c); } else renderStock();
+}
+async function saveComp(id, input) {
+  const v = num(input.value), c = S.comps.find(x => x.id === id); if (Number.isNaN(v)) { toast('Please type a number.', true); input.value = c.in_stock ?? ''; return; }
+  try { await putComp(id, { in_stock: v }); } catch (e) { input.value = c.in_stock ?? ''; }
+}
+function openCompStock(id) {
+  const c = S.comps.find(x => x.id === id), u = unitTxt(c.yield_unit), r = cRow(c), b = cBatches(c), miss = cNeed(c) - (+c.in_stock || 0);
+  $id('stock-body').innerHTML = `<div class="modal-title" style="margin-bottom:4px">${esc(c.name)}</div><p class="hint" style="margin-bottom:14px">${c.counted_at ? 'Last counted ' + new Date(c.counted_at).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }) : 'Not counted yet'}${c.portions ? ` · 1 batch is ${wq(c.portions, c.yield_unit)}` : ''}${c.keep_fridge ? ` · ${plural(c.keep_fridge, 'day')} in the fridge` : ''}${c.keep_freezer ? ` · ${plural(c.keep_freezer, 'day')} in the freezer` : ''}</p>
+    <div class="field-row"><div class="field"><label for="cd-stock">In stock (${esc(u)})</label><input id="cd-stock" inputmode="decimal" autocomplete="off" value="${c.in_stock == null ? '' : +c.in_stock}"></div><div class="field"><label for="cd-min">Always keep at least</label><input id="cd-min" inputmode="decimal" autocomplete="off" value="${c.week_min == null ? '' : +c.week_min}"></div></div>
+    <button class="btn btn-primary" onclick="saveCompDetail('${id}')">Save</button>
+    <div class="eqs"><div class="eq"><span>Portions and events<small>${S.weeks === 1 ? wLabel(1) : isSun() ? 'Next 2 weeks' : 'This week and next'}</small></span><b>${r ? wq(r.need, c.yield_unit) : '0'}</b></div><div class="eq"><span>In stock</span><b>− ${wq(c.in_stock || 0, c.yield_unit)}</b></div><div class="eq total"><span>${r?.problem ? esc(r.problem) : b ? `Make ${batchTxt(b)}` : miss > 0 ? 'Short' : 'Enough'}</span><b>${miss > 0 ? wq(miss, c.yield_unit) : ''}</b></div></div>
+    <div class="btn-row"><button class="btn btn-ghost" onclick="closeModal('m-stock');openPeek('${id}',${b || 1})">Recipe</button><button class="btn btn-ghost" onclick="closeModal('m-stock');prepComp('${id}')">Add to prep</button></div>`;
+  showModal('m-stock');
+}
+async function saveCompDetail(id) {
+  const a = num($id('cd-stock').value), m = num($id('cd-min').value), c = S.comps.find(x => x.id === id); if ([a, m].some(Number.isNaN)) { toast('Please check the numbers.', true); return; }
+  const row = { week_min: m }; if ((a == null) !== (c.in_stock == null) || +a !== +c.in_stock) row.in_stock = a;
+  try { await putComp(id, row); closeModal('m-stock'); toast('Saved'); } catch (e) {}
+}
+async function prepComp(id) {
+  const c = S.comps.find(x => x.id === id);
+  if (!S.chefs?.length) { try { S.chefs = await must(db.from('chefs').select('*').order('name')) || []; } catch (e) { return; } }
+  quickAddPrep(c.name, id); const b = cBatches(c) || 1, sel = $id('prep-scale'); if (![...sel.options].some(o => +o.value === b)) sel.add(new Option(`${nice(b)}×`, b)); sel.value = [...sel.options].find(o => +o.value === b).value;
+}
 
 // ═══════════════════════════════════════════
 // SUPPLIERS & OFFERS
@@ -2248,7 +2282,7 @@ async function makeMain(ingId, offId) {
 async function afterOffer(ingId) {
   await loadOffers(); S.ingredients = await must(db.from('ingredients').select('*').order('name')) || [];
   if ($id('m-offers').classList.contains('open')) await openOffers(ingId);
-  if (S.section === 'ingredients') renderIng(); if (S.section === 'orders') renderPrices();
+  if (S.section === 'ingredients') renderIng(); if (S.section === 'prices') renderPrices();
   if (['pantry', 'orders'].includes(S.section)) { await fetchStatus(); renderStock(); renderSuggest(); }
 }
 function openOffer(ingId, offId) {
@@ -2340,14 +2374,12 @@ async function hideSupplier(id) {
 async function loadOrders() {
   const [o] = await Promise.all([must(db.from('orders').select('*').neq('status', 'received').order('created_at', { ascending: false })), loadOffers(), fetchStatus(),
     S.ingredients.length ? null : must(db.from('ingredients').select('*').order('name')).then(d => { S.ingredients = d || []; })]);
-  S.orders = o || []; renderWeekBtns(); renderSuggest(); renderOrders(); renderSuppliers(); renderPrices();
-  if (S.orderTabActive === 'history') loadHistory();
+  S.orders = o || []; renderWeekBtns(); renderSuggest(); renderOrders();
 }
 function orderTab(tab) {
   S.orderTabActive = tab;
   document.querySelectorAll('#sec-orders .g-tab').forEach(t => t.classList.toggle('active', t.dataset.t === tab));
-  for (const k of ['suggest', 'orders', 'prices', 'history']) $id('ot-' + k).style.display = k === tab ? '' : 'none';
-  if (tab === 'history') loadHistory();
+  for (const k of ['suggest', 'orders']) $id('ot-' + k).style.display = k === tab ? '' : 'none';
 }
 const orderRow = (x, o, packs, amt) => ({ ingredient_id: x.ingredient_id, ingredient_name: x.name, unit: x.unit, amount: packs && o?.pack_size ? +(packs * o.pack_size).toFixed(3) : amt ?? roundUp(x.short, x.unit), packs: packs && o?.pack_size ? packs : null, pack_size: o?.pack_size ?? null, unit_price: o?.unit_price ?? null, supplier_id: o?.supplier_id ?? null, priority: 'asap', status: 'pending' });
 const packsFor = (x, o) => o?.pack_size > 0 ? Math.max(o.min_packs || 1, Math.ceil(+(x.short / o.pack_size).toFixed(6))) : null;
@@ -2373,7 +2405,7 @@ function cheaper(l) {
 function orderDay() { const d = new Date().getDay(), next = addD(dayISO(), d === 1 ? 0 : (8 - d) % 7 || 7); return `${d === 1 ? "Today's" : d === 0 ? "Tomorrow's" : 'Next'} order: <b>${dShort(next)}</b>. Amounts are approximate and last until ${dShort(viewEnd(S.weeks))}. Fresh food is for one week only.`; }
 function renderSuggest() {
   const gs = suggestGroups(), left = S.status.filter(x => x.state === 'count').length;
-  $id('ot-suggest-list').innerHTML = `<p class="hint" style="padding:0 2px 10px">${orderDay()}</p>` + (left ? `<button class="note" onclick="S.stockView='act';goTo('pantry')">${left} planned ingredient${left > 1 ? 's are' : ' is'} not counted yet, so ${left > 1 ? 'they\'re' : 'it\'s'} not in this list. Count now</button>` : '') + (gs.map(g => {
+  $id('ot-suggest-list').innerHTML = `<p class="hint" style="padding:0 2px 10px">${orderDay()}</p>` + (left ? `<button class="note" onclick="S.stockView='act';S.stockType='ingredient';goTo('pantry')">${left} planned ingredient${left > 1 ? 's are' : ' is'} not counted yet, so ${left > 1 ? 'they\'re' : 'it\'s'} not in this list. Count now</button>` : '') + (gs.map(g => {
     const draft = g.s ? draftTotal(g.s.id) : 0, all = g.total + draft, gap = g.s?.min_order ? g.s.min_order - all : 0;
     // what could move here from other suppliers to reach the minimum
     const moves = g.s && gap > 0 ? gs.filter(h => h !== g && h.s && !h.s.keep).flatMap(h => h.ls).map(l => ({ l, o: offersOf(l.x.ingredient_id).find(o => o.supplier_id === g.s.id && o.unit_price > 0) })).filter(m => m.o).map(m => ({ ...m, n: line(m.l.x, m.o) })).sort((a, b) => b.n.cost - a.n.cost).slice(0, 2) : [];
@@ -3243,14 +3275,14 @@ function lineAmt(ri, factor, plain) {
 }
 
 // how far the plates go
-function makeRows(rows) {
+function makeRows(rows, plain) {
   const mk = rows.filter(x => x.kind === 'make'), buy = rows.filter(x => x.kind === 'buy'), chk = rows.filter(x => x.kind === 'check');
   const make = x => {
     const b = +x.batches, u = x.unit, left = +x.have + +x.makes - +x.need, aside = +x.aside || 0;
     const head = b > 0 ? `Make ${batchTxt(b)}, ${wq(x.makes, u)}` : x.problem ? 'Not counted yet' : 'Enough in stock';
     const sub = x.problem ? esc(x.problem) : [`Uses ${wq(x.need, u)}`, left > 0.001 ? `${wq(left, u)} left${aside > 0 && x.aside_for ? (left - aside < 0.5 ? ` for ${esc(x.aside_for)}` : `, ${wq(aside, u)} of it for ${esc(x.aside_for)}`) : ''}` : '', b > 0 ? `start ${x.lead === 1 ? '1 day' : x.lead + ' days'} before` : ''].filter(Boolean).join(' · ');
     return `<div class="ev-row"><button class="st-main" onclick="openComp('${x.id}',${b})"><span class="st-name">${esc(x.name)}</span><span class="mk-b ${x.problem ? 'bad' : ''}">${head}</span><span class="st-sub">${sub}</span></button>
-      <label class="mk-have"><span>In stock</span><div class="st-in"><input type="text" inputmode="decimal" aria-label="${esc(x.name)} in stock" value="${x.have == null ? '' : +x.have}" placeholder="0" onfocus="this.select()" onchange="mkStock('${x.id}',this)"><span>${esc(u || '')}</span></div></label></div>`;
+      ${plain ? '' : `<label class="mk-have"><span>In stock</span><div class="st-in"><input type="text" inputmode="decimal" aria-label="${esc(x.name)} in stock" value="${x.have == null ? '' : +x.have}" placeholder="0" onfocus="this.select()" onchange="mkStock('${x.id}',this)"><span>${esc(u || '')}</span></div></label>`}</div>`;
   };
   const whole = x => ['piece', 'bunch', 'can', 'pack'].includes(x.unit);
   const buyRow = x => { const n = whole(x) ? Math.ceil(+x.need - 1e-6) : +x.need; return `<div class="mk-buy"><span>${esc(x.name)}</span><b>${x.problem ? esc(x.problem) : qty(n, x.unit)}${x.note ? `<small>${esc(x.note)}</small>` : ''}</b></div>`; };
@@ -3275,7 +3307,7 @@ function mkPlates(d, el) {
 async function mkStock(id, el) {
   const v = num(el.value); if (Number.isNaN(v)) { toast('Please type a number.', true); return; }
   try { await must(db.from('kos_stock').upsert({ recipe_id: id, in_stock: v, counted_at: v == null ? null : new Date().toISOString() }, { onConflict: 'recipe_id' })); } catch (e) { return; }
-  if (S.section === 'portions') await loadNeeds(); else await loadMake();
+  await loadMake();
 }
 
 // changing one line
@@ -3345,28 +3377,35 @@ async function hideRec(id, on) {
 // ═══════════════════════════════════════════
 // PORTIONS: plan what you'll sell, write down what you sold
 // ═══════════════════════════════════════════
-Object.assign(S, { open: [4, 5, 6, 7], por: [], pDay: null, pWeek: null, pView: 'day', pSpan: 'week', pRows: [], pGap: [] });
+Object.assign(S, { open: [4, 5, 6, 7], por: [], pDay: null, pWeek: null, pView: 'day', pSpan: 'week', pRows: [], pGap: [], season: {}, needOpen: false });
 const DN = ['', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], dow = iso => new Date(iso + 'T12:00').getDay() || 7;
 const porOf = (rid, d) => S.por.find(x => x.recipe_id === rid && x.day === d) || {};
 const menuDishes = () => S.recipes.filter(r => r.on_menu && !r.hidden).sort((a, b) => (a.category === 'Extras') - (b.category === 'Extras') || a.name.localeCompare(b.name, 'lt'));
-const onDay = (r, d) => (r.menu_days?.length ? r.menu_days : S.open).includes(dow(d));
+const inSeason = d => (!S.season?.from || d >= S.season.from) && (!S.season?.to || d <= S.season.to);
+const onDay = (r, d) => r.on_menu && !r.hidden && inSeason(d) && S.open.includes(dow(d)) && (!r.menu_days?.length || r.menu_days.includes(dow(d)));
+// the usual week: one number per weekday, the same every week until it is changed
+const usual = (r, d) => onDay(r, d) ? r.menu_plan?.[dow(d)] ?? null : null;
+const rowOn = (id, d) => { const p = porOf(id, d); return p.planned != null || p.sold != null; };
+const specials = d => S.recipes.filter(r => !onDay(r, d) && rowOn(r.id, d)).sort((a, b) => a.name.localeCompare(b.name, 'lt'));
+const dishesOn = d => [...menuDishes().filter(r => onDay(r, d)), ...specials(d)];
 const weekIso = () => [0, 1, 2, 3, 4, 5, 6].map(n => addD(S.pWeek, n));
 const evOn = d => S.events.filter(e => e.date === d && e.status !== 'cancelled').flatMap(e => evOf(e.id).map(i => ({ ...i, ev: e.name }))).filter(i => +i.qty > 0);
-const pDays = () => weekIso().filter(d => S.open.includes(dow(d)) || evOn(d).length || S.por.some(p => p.day === d && (p.planned || p.sold)));
+const pDays = () => weekIso().filter(d => (S.open.includes(dow(d)) && inSeason(d)) || evOn(d).length || S.por.some(p => p.day === d && (p.planned || p.sold)));
 const mean = a => a.reduce((s, x) => s + x, 0) / a.length;
 // the guess: the last four times you wrote down sales on the same weekday
 function guess(rid, d) {
   const l = S.por.filter(p => p.recipe_id === rid && p.day < d && p.sold != null && dow(p.day) === dow(d)).sort((a, b) => b.day.localeCompare(a.day)).slice(0, 4);
   return l.length ? { n: Math.ceil(mean(l.map(p => p.sold))), of: l.length, out: l.some(p => p.sold_out) } : null;
 }
-const willSell = (r, d) => { if (!onDay(r, d) && porOf(r.id, d).planned == null) return 0; return porOf(r.id, d).planned ?? guess(r.id, d)?.n ?? 0; };
+const willSell = (r, d) => porOf(r.id, d).planned ?? (onDay(r, d) ? usual(r, d) ?? guess(r.id, d)?.n ?? 0 : 0);
+function readSettings(rows) { const c = Object.fromEntries((rows || []).map(x => [x.key, x.value])); if (c.open_days) S.open = c.open_days; S.season = c.season || {}; return c; }
 
 async function loadPortions() {
   if (!S.pWeek) S.pWeek = toDateStr(monday(new Date()));
   if (!$id('prep-por').innerHTML) $id('prep-por').innerHTML = '<div class="loading">Loading…</div>';
   try {
-    const [set, por, recs] = await Promise.all([must(db.from('kos_settings').select('*').eq('key', 'open_days')), must(db.from('kos_portions').select('*').gte('day', addD(S.pWeek, -70)).lte('day', addD(S.pWeek, 6)), "Couldn't load portions"), must(db.from('recipes').select('*').order('name')), fetchEvents()]);
-    if (set?.[0]) S.open = set[0].value; S.por = (por || []).map(p => ({ ...p, day: String(p.day).slice(0, 10) })); S.recipes = recs || [];
+    const [set, por, recs] = await Promise.all([must(db.from('kos_settings').select('*')), must(db.from('kos_portions').select('*').gte('day', addD(S.pWeek, -70)).lte('day', addD(S.pWeek, 6)), "Couldn't load portions"), must(db.from('recipes').select('*').order('name')), fetchEvents()]);
+    readSettings(set); S.por = (por || []).map(p => ({ ...p, day: String(p.day).slice(0, 10) })); S.recipes = recs || [];
   } catch (e) { return; }
   const ds = pDays(), t = dayISO(); if (!ds.includes(S.pDay)) S.pDay = ds.includes(t) ? t : ds.find(d => d > t) || ds[0] || null;
   drawPortions(); loadNeeds();
@@ -3376,24 +3415,28 @@ function drawPortions() {
   const ds = pDays(), all = menuDishes(), end = addD(S.pWeek, 6), f = (iso, o) => new Date(iso + 'T12:00').toLocaleDateString('en-GB', o);
   const head = `<div class="week-nav"><button class="week-nav-btn" aria-label="Week before" onclick="porWeek(-1)"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg></button><span class="week-nav-label">${f(S.pWeek, { day: 'numeric', month: 'short' })} – ${f(end, { day: 'numeric', month: 'short' })}</span><button class="week-nav-btn" aria-label="Week after" onclick="porWeek(1)"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></button></div>
     <div class="chip-row por-days">${ds.map(d => `<button class="chip ${S.pView === 'day' && d === S.pDay ? 'active' : ''}" onclick="S.pView='day';S.pDay='${d}';drawPortions();loadNeeds()">${DN[dow(d)]} ${+d.slice(8)}</button>`).join('')}<button class="chip ${S.pView === 'week' ? 'active' : ''}" onclick="S.pView='week';drawPortions()">Week</button></div>`;
-  const none = '<div class="empty"><p>No dishes on the plan yet.</p></div>';
-  $id('prep-por').innerHTML = `${head}<div class="pad">${!all.length ? none : S.pView === 'week' ? weekTable(ds, all) : S.pDay ? dayList(all) : '<div class="empty"><p>No open days this week.</p></div>'}
-    <button class="btn btn-ghost" style="margin:14px 0 4px" onclick="openMenu()">Choose dishes and open days</button><div id="por-need"></div></div>`;
+  const closed = !inSeason(S.pWeek) && !inSeason(end) ? `<p>Closed this week.<br>${seasonTxt()}</p>` : '<p>No open days this week.</p>';
+  $id('prep-por').innerHTML = `${head}<div class="pad">${!ds.length ? `<div class="empty">${closed}</div>` : S.pView === 'week' ? weekTable(ds) : dayList()}
+    <div class="btn-row" style="margin:14px 0 4px">${S.pDay && S.pView === 'day' ? `<button class="btn btn-ghost" onclick="openSpecial()">Add special</button>` : ''}<button class="btn btn-ghost" onclick="openMenu()">Usual week</button></div><div id="por-need"></div></div>`;
   drawNeeds();
 }
-function dayList(all) {
-  const d = S.pDay, past = d <= dayISO(), ev = evOn(d), l = all.filter(r => onDay(r, d) || porOf(r.id, d).planned != null || porOf(r.id, d).sold != null);
-  const rows = l.map((r, k) => {
-    const p = porOf(r.id, d), g = guess(r.id, d), e = ev.filter(i => i.recipe_id === r.id).reduce((s, i) => s + +i.qty, 0), n = esc(r.name);
-    const sub = [g ? `Usually ${g.n} on a ${DN[dow(d)]}${g.out ? ', sold out before' : ''}` : 'No sales written down yet', e ? `+ ${e} for an event` : ''].filter(Boolean).join(' · ');
-    return `${r.category === 'Extras' && l[k - 1]?.category !== 'Extras' ? '<h3 class="ev-c">Extras</h3>' : ''}<div class="por"><div class="por-t"><button class="st-main" aria-label="Recipe for ${n}" onclick="openPeek('${r.id}',${r.per_plate ? willSell(r, d) || 1 : 1})"><span class="st-name">${n}</span></button><span class="st-sub">${sub}</span></div>
-      <div class="por-b"><div class="por-f"><span>Plan</span><div class="st-in"><button class="qty-btn" aria-label="Plan fewer ${n}" onclick="porStep('${r.id}',-1)">−</button><input type="text" inputmode="numeric" aria-label="Plan ${n}" value="${p.planned ?? ''}" placeholder="${g?.n ?? 0}" onfocus="this.select()" onchange="porSet('${r.id}','planned',this)"><button class="qty-btn" aria-label="Plan more ${n}" onclick="porStep('${r.id}',1)">+</button></div></div>
-      ${past ? `<div class="por-f"><span>Sold</span><input type="text" inputmode="numeric" aria-label="Sold ${n}" value="${p.sold ?? ''}" placeholder="–" onfocus="this.select()" onchange="porSet('${r.id}','sold',this)"></div><button class="chip ${p.sold_out ? 'active' : ''}" aria-pressed="${!!p.sold_out}" aria-label="${n} sold out" onclick="porOut('${r.id}')">Sold out</button>` : ''}</div></div>`;
-  }).join('');
-  const only = ev.filter(i => !l.some(r => r.id === i.recipe_id));
-  return (rows || '<div class="empty"><p>No dishes on this day.</p></div>') + (only.length ? `<h3 class="ev-c">Only for events</h3><p class="hint">${only.map(i => `${esc(i.title)} ${+i.qty}`).join(', ')}</p>` : '');
+const dMon = iso => iso ? new Date(iso + 'T12:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long' }) : '';
+const seasonTxt = () => { const { from, to } = S.season || {}; return from && to ? `Season: ${dMon(from)} – ${dMon(to)}` : from ? `Season starts ${dMon(from)}` : to ? `Season ended ${dMon(to)}` : ''; };
+function dayList() {
+  const d = S.pDay, past = d <= dayISO(), ev = evOn(d), l = dishesOn(d), day = new Date(d + 'T12:00').toLocaleDateString('en-GB', { weekday: 'long' });
+  const row = r => {
+    const p = porOf(r.id, d), g = guess(r.id, d), u = usual(r, d), sp = !onDay(r, d), e = ev.filter(i => i.recipe_id === r.id).reduce((s, i) => s + +i.qty, 0), n = esc(r.name), moved = u != null && p.planned != null && p.planned !== u;
+    const sub = [u != null ? (moved ? `Usual week says ${u}` : 'Usual week') : '', g ? (u != null ? `sells about ${g.n}${g.out ? ', sold out before' : ''}` : `Usually ${g.n} on a ${DN[dow(d)]}${g.out ? ', sold out before' : ''}`) : u != null || sp ? '' : 'No usual number yet', e ? `+ ${e} for an event` : ''].filter(Boolean).join(' · ');
+    const tip = u != null && g?.of >= 3 && Math.abs(g.n - u) >= Math.max(2, u * 0.15) ? `<div class="por-tip"><span>You plan ${u} on ${day}s but sell about ${g.n}.</span><button class="link" onclick="setUsual('${r.id}',${dow(d)},${g.n})">Change to ${g.n}</button></div>` : '';
+    return `<div class="por ${moved ? 'moved' : ''} ${past ? '' : 'slim'}"><div class="por-t"><button class="st-main" aria-label="Recipe for ${n}" onclick="openPeek('${r.id}',${r.per_plate ? willSell(r, d) || 1 : 1})"><span class="st-name">${n}</span></button><span class="st-sub">${sub}</span>${moved ? `<button class="link por-x" aria-label="Back to the usual ${n}" onclick="porPut('${r.id}','${d}',{planned:null})">Back to ${u}</button>` : sp && p.sold == null ? `<button class="link por-x" aria-label="Remove ${n}" onclick="porPut('${r.id}','${d}',{planned:null})">Remove</button>` : ''}</div>
+      <div class="por-b"><div class="por-f"><span>Plan</span><div class="st-in"><button class="qty-btn" aria-label="Plan fewer ${n}" onclick="porStep('${r.id}',-1)">−</button><input type="text" inputmode="numeric" aria-label="Plan ${n}" value="${p.planned ?? u ?? ''}" placeholder="${g?.n ?? 0}" onfocus="this.select()" onchange="porSet('${r.id}','planned',this)"><button class="qty-btn" aria-label="Plan more ${n}" onclick="porStep('${r.id}',1)">+</button></div></div>
+      ${past ? `<div class="por-f"><span>Sold</span><input type="text" inputmode="numeric" aria-label="Sold ${n}" value="${p.sold ?? ''}" placeholder="–" onfocus="this.select()" onchange="porSet('${r.id}','sold',this)"></div><button class="chip ${p.sold_out ? 'active' : ''}" aria-pressed="${!!p.sold_out}" aria-label="${n} sold out" onclick="porOut('${r.id}')">Sold out</button>` : ''}</div>${tip}</div>`;
+  };
+  const sp = l.filter(r => !onDay(r, d)), ex = l.filter(r => onDay(r, d) && r.category === 'Extras'), main = l.filter(r => onDay(r, d) && r.category !== 'Extras'), only = ev.filter(i => !l.some(r => r.id === i.recipe_id)), grp = (h, a) => a.length ? `${h ? `<h3 class="ev-c">${h}</h3>` : ''}${a.map(row).join('')}` : '';
+  return (l.length ? grp('Specials', sp) + grp(sp.length ? 'Menu' : '', main) + grp('Extras', ex) : '<div class="empty"><p>No dishes on this day.<br>Add them under <b>Usual week</b>.</p></div>') + (only.length ? `<h3 class="ev-c">Only for events</h3><p class="hint">${only.map(i => `${esc(i.title)} ${+i.qty}`).join(', ')}</p>` : '');
 }
-function weekTable(ds, all) {
+function weekTable(ds) {
+  const all = [...new Set([...menuDishes().filter(r => ds.some(d => onDay(r, d))), ...ds.flatMap(specials)])];
   const cell = (r, d) => { const p = porOf(r.id, d), w = willSell(r, d); return p.sold != null ? `<b>${p.sold}</b>${p.sold_out ? '<i>out</i>' : ''}` : w ? `<span>${w}</span>` : '<span>–</span>'; };
   const tot = r => ds.reduce((s, d) => s + (porOf(r.id, d).sold ?? willSell(r, d)), 0);
   return `<div class="por-w"><table><thead><tr><th>Dish</th>${ds.map(d => `<th>${DN[dow(d)]}</th>`).join('')}<th>Total</th></tr></thead><tbody>${all.map(r => `<tr><td>${esc(r.name)}</td>${ds.map(d => `<td>${cell(r, d)}</td>`).join('')}<td><b>${tot(r)}</b></td></tr>`).join('')}</tbody></table></div><p class="hint" style="margin-top:8px"><b>Bold</b> is sold, grey is planned. Events are not in these numbers.</p>`;
@@ -3402,11 +3445,12 @@ function weekTable(ds, all) {
 // saving: one row per dish and day
 const porWait = {};
 function porPut(rid, d, v) {
+  const r0 = S.recipes.find(x => x.id === rid); if (v.planned != null && usual(r0, d) === v.planned) v.planned = null; // same as usual: keep following the usual week
   let p = S.por.find(x => x.recipe_id === rid && x.day === d); if (!p) S.por.push(p = { recipe_id: rid, day: d, planned: null, sold: null, sold_out: false });
   Object.assign(p, v); keepIn('prep-por', drawPortions); const k = rid + d; clearTimeout(porWait[k]);
   porWait[k] = setTimeout(async () => { try { await must(db.from('kos_portions').upsert({ recipe_id: rid, day: d, planned: p.planned, sold: p.sold, sold_out: p.sold_out, updated_at: new Date().toISOString() }, { onConflict: 'recipe_id,day' })); } catch (e) { loadPortions(); return; } loadNeeds(); }, 400);
 }
-function porStep(rid, by) { const p = porOf(rid, S.pDay); porPut(rid, S.pDay, { planned: Math.max(0, (p.planned ?? guess(rid, S.pDay)?.n ?? 0) + by) }); }
+function porStep(rid, by) { const p = porOf(rid, S.pDay); porPut(rid, S.pDay, { planned: Math.max(0, (p.planned ?? usual(S.recipes.find(x => x.id === rid), S.pDay) ?? guess(rid, S.pDay)?.n ?? 0) + by) }); }
 function porSet(rid, f, el) {
   const t = el.value.trim(), v = t === '' ? null : whole(t, 5000); if (t !== '' && v == null) { toast('Write a whole number.', true); el.value = porOf(rid, S.pDay)[f] ?? ''; return; }
   porPut(rid, S.pDay, { [f]: v });
@@ -3418,30 +3462,90 @@ function spanDays() { const t = dayISO(); return S.pSpan === 'day' && S.pDay ? [
 async function loadNeeds() {
   const q = {}, gap = {}; let n = 0, ne = 0;
   const put = (rid, name, c) => { const r = S.recipes.find(x => x.id === rid); if (r?.per_plate) q[rid] = (q[rid] || 0) + c; else gap[name] = (gap[name] || 0) + c; };
-  spanDays().forEach(d => { menuDishes().forEach(r => { const c = porOf(r.id, d).sold ?? willSell(r, d); if (c) { n += c; put(r.id, r.name, c); } }); evOn(d).forEach(i => { ne += +i.qty; put(i.recipe_id, i.title, +i.qty); }); });
+  spanDays().forEach(d => { dishesOn(d).forEach(r => { const c = porOf(r.id, d).sold ?? willSell(r, d); if (c) { n += c; put(r.id, r.name, c); } }); evOn(d).forEach(i => { ne += +i.qty; put(i.recipe_id, i.title, +i.qty); }); });
   const key = S.pKey = JSON.stringify([q, gap, S.pSpan]); let rows = [];
   if (Object.keys(q).length) { try { rows = await must(db.rpc('kos_make', { p: [{ no_aside: true }, ...Object.entries(q).map(([recipe, c]) => ({ recipe, qty: c }))] }), "Couldn't count") || []; } catch (e) { return; } }
   if (key !== S.pKey) return; S.pRows = rows; S.pGap = Object.entries(gap); S.pSum = [n, ne]; keepIn('por-need', drawNeeds);
 }
 function drawNeeds() {
-  const el = $id('por-need'); if (!el || !S.pSum) return; const [n, ne] = S.pSum, full = spanDays().length > 1 && S.pWeek <= dayISO() && addD(S.pWeek, 6) >= dayISO();
-  el.innerHTML = `<h3 class="por-h">What to prepare</h3><div class="inner-tabs" style="margin:0 0 8px"><button class="inner-tab ${S.pSpan === 'day' ? 'active' : ''}" onclick="S.pSpan='day';loadNeeds()">This day</button><button class="inner-tab ${S.pSpan === 'week' ? 'active' : ''}" onclick="S.pSpan='week';loadNeeds()">${full ? 'Rest of the week' : 'Whole week'}</button></div>
-    <p class="hint">${n || ne ? `${plural(n, 'portion')}${ne ? ` and ${ne} for events` : ''}` : 'Plan some portions and the batches show up here.'}</p>${makeRows(S.pRows)}
-    ${S.pGap.length ? `<h3 class="ev-c">Not counted yet</h3><p class="hint">These dishes have no plate recipe: ${S.pGap.map(([k, c]) => `${esc(k)} ${c}`).join(', ')}</p>` : ''}`;
+  const el = $id('por-need'); if (!el || !S.pSum) return;
+  const [n, ne] = S.pSum, full = spanDays().length > 1 && S.pWeek <= dayISO() && addD(S.pWeek, 6) >= dayISO(), mk = S.pRows.filter(x => x.kind === 'make' && (+x.batches > 0 || x.problem)).length, near = S.pWeek <= viewEnd(2) && addD(S.pWeek, 6) >= dayISO();
+  el.innerHTML = n || ne ? `${near && mk ? `<button class="go-stock" onclick="stockFor()"><span><b>${mk} ${mk > 1 ? 'things' : 'thing'} to make</b><small>${plural(n, 'portion')}${ne ? ` and ${ne} for events` : ''}, ${S.pSpan === 'day' ? 'this day' : full ? 'rest of this week' : 'this week'}</small></span><i>Open in Stock ›</i></button>` : `<p class="hint" style="margin-top:16px">${plural(n, 'portion')}${ne ? ` and ${ne} for events` : ''}</p>`}
+    <details class="need-d" ${S.needOpen ? 'open' : ''} ontoggle="S.needOpen=this.open"><summary>What this plan uses</summary><div class="inner-tabs" style="margin:8px 0"><button class="inner-tab ${S.pSpan === 'day' ? 'active' : ''}" onclick="S.pSpan='day';loadNeeds()">This day</button><button class="inner-tab ${S.pSpan === 'week' ? 'active' : ''}" onclick="S.pSpan='week';loadNeeds()">${full ? 'Rest of week' : 'This week'}</button></div>${makeRows(S.pRows, true)}</details>
+    ${S.pGap.length ? `<h3 class="ev-c">Not counted yet</h3><p class="hint">These dishes have no plate recipe: ${S.pGap.map(([k, c]) => `${esc(k)} ${c}`).join(', ')}</p>` : ''}` : '<p class="hint" style="margin-top:16px">Plan some portions and the batches show up here.</p>';
+}
+function stockFor() { S.stockType = 'component'; S.stockView = 'act'; S.weeks = addD(S.pWeek, 6) <= viewEnd(1) ? 1 : 2; goTo('pantry'); }
+
+// a dish for one day or one week only
+function openSpecial() {
+  S.spAll = false; const d = S.pDay;
+  $id('special-body').innerHTML = `<div class="modal-title">Add special</div>
+    <div class="inner-tabs" style="margin:0 0 14px" id="sp-when"><button class="inner-tab active" onclick="spWhen(false)">Only ${dShort(d).replace(',', '')}</button><button class="inner-tab" onclick="spWhen(true)">The whole week</button></div>
+    <div class="field"><label for="sp-n">Portions a day</label><input id="sp-n" inputmode="numeric" autocomplete="off" value="10" onfocus="this.select()"></div>
+    <div class="field"><label for="sp-q">Dish</label><input type="search" id="sp-q" placeholder="Search or type a new name" oninput="drawSpecial()"></div><div id="sp-list"></div>
+    <button class="btn btn-ghost" style="margin-top:14px" onclick="closeModal('m-special')">Cancel</button>`;
+  drawSpecial(); showModal('m-special');
+}
+function spWhen(all) { S.spAll = all; document.querySelectorAll('#sp-when .inner-tab').forEach((b, i) => b.classList.toggle('active', !!i === all)); drawSpecial(); }
+const spDays = () => S.spAll ? weekIso().filter(d => S.open.includes(dow(d)) && (d >= dayISO() || d === S.pDay)) : [S.pDay];
+function drawSpecial() {
+  const t = $id('sp-q').value.trim(), q = normSearch(t), ds = spDays(), l = S.recipes.filter(r => r.type !== 'component' && !r.hidden && r.category !== 'Extras' && ds.some(d => !onDay(r, d) && !rowOn(r.id, d)) && normSearch(r.name).includes(q)).sort((a, b) => (b.type === 'dish') - (a.type === 'dish') || a.name.localeCompare(b.name, 'lt')), all = S.recipes.some(r => normSearch(r.name) === q);
+  $id('sp-list').innerHTML = l.slice(0, q ? 30 : 12).map(r => `<div class="ev-row"><div class="st-main"><span class="st-name">${esc(r.name)}</span></div><button class="pantry-act-btn order" aria-label="Add ${esc(r.name)}" onclick="addSpecial('${r.id}')">Add</button></div>`).join('') + (!q && l.length > 12 ? '<p class="hint" style="padding:8px 0">Search to see more dishes.</p>' : '') + (t && !all ? `<button class="link" onclick="addSpecial()">Add “${esc(t)}” as a new dish</button>` : t && !l.length ? '<p class="hint">Already on the plan then.</p>' : '');
+}
+async function addSpecial(id) {
+  const n = whole($id('sp-n').value, 5000); if (!n) { toast('How many portions?', true); $id('sp-n').focus(); return; }
+  try {
+    if (!id) { const r = await must(db.from('recipes').insert({ type: 'dish', name: $id('sp-q').value.trim(), on_menu: false }).select().single()); S.recipes.push(r); id = r.id; }
+    const r = S.recipes.find(x => x.id === id), rows = spDays().filter(d => !onDay(r, d) && !rowOn(id, d)).map(d => ({ recipe_id: id, day: d, planned: n, updated_at: new Date().toISOString() }));
+    await must(db.from('kos_portions').upsert(rows, { onConflict: 'recipe_id,day' })); closeModal('m-special'); toast(`${r.name} added`); await loadPortions();
+  } catch (e) {}
 }
 
-// which dishes, which days
+// which dishes, which days, how many: the usual week
 async function openMenu() {
-  S.mq = ''; const tog = (d, on, act, lab) => `<label><input type="checkbox" aria-label="${lab} ${DN[d]}" ${on ? 'checked' : ''} onchange="${act}"><span>${DN[d]}</span></label>`;
-  $id('menu-body').innerHTML = `<div class="modal-title">Dishes on the plan</div><div class="field"><label>Open days</label><div class="days">${[1, 2, 3, 4, 5, 6, 7].map(d => tog(d, S.open.includes(d), `setOpen(${d},this.checked)`, 'Open on')).join('')}</div></div>
-    <div class="field"><input type="search" id="mn-q" aria-label="Search dishes" placeholder="Search…" oninput="drawMenu()"></div><div id="mn-list"></div><button class="btn btn-primary" style="margin-top:14px" onclick="closeModal('m-menu')">Done</button>`;
+  S.mq = ''; const tog = (d, on) => `<label><input type="checkbox" aria-label="Open on ${DN[d]}" ${on ? 'checked' : ''} onchange="setOpen(${d},this.checked)"><span>${DN[d]}</span></label>`;
+  $id('menu-body').innerHTML = `<div class="modal-title" style="margin-bottom:4px">Usual week</div><p class="hint" style="margin-bottom:14px">These portions repeat every week. Change a single day in Portions.</p>
+    <div class="field"><input type="search" id="mn-q" aria-label="Search dishes" placeholder="Search dishes…" oninput="drawMenu()"></div><div id="mn-list"></div>
+    <details class="need-d"><summary>Open days and season</summary><div class="field" style="margin-top:10px"><label>Open days</label><div class="days">${[1, 2, 3, 4, 5, 6, 7].map(d => tog(d, S.open.includes(d))).join('')}</div></div>
+      <div class="field-row"><div class="field"><label for="se-from">Season starts</label><input type="date" id="se-from" value="${S.season.from || ''}" onchange="setSeason()"></div><div class="field"><label for="se-to">Season ends</label><input type="date" id="se-to" value="${S.season.to || ''}" onchange="setSeason()"></div></div><p class="hint">Outside the season nothing is planned or counted. Leave empty to count all year.</p></details>
+    <button class="btn btn-primary" style="margin-top:14px" onclick="closeModal('m-menu')">Done</button>`;
   drawMenu(); showModal('m-menu');
 }
+const planSum = r => S.open.reduce((s, d) => s + (!r.menu_days?.length || r.menu_days.includes(d) ? +r.menu_plan?.[d] || 0 : 0), 0);
+const weekPlan = () => weekIso().filter(d => S.open.includes(dow(d))).flatMap(d => menuDishes().filter(r => onDay(r, d) && porOf(r.id, d).planned != null).map(r => [r, d, porOf(r.id, d).planned]));
 function drawMenu() {
-  const q = normSearch($id('mn-q').value), typed = $id('mn-q').value.trim(), l = S.recipes.filter(r => r.type !== 'component' && !r.hidden && (r.type === 'dish' || r.on_menu) && normSearch(r.name).includes(q)).sort((a, b) => b.on_menu - a.on_menu || a.name.localeCompare(b.name, 'lt'));
-  $id('mn-list').innerHTML = l.map(r => `<div class="acc"><div class="st-row"><span class="st-name" style="flex:1">${esc(r.name)}</span>${sw(r.on_menu, r.name + ' on the plan', `setMenu('${r.id}',{on_menu:this.checked})`)}</div>
-    ${r.on_menu ? `<div class="acc-c">${S.open.map(d => { const on = !r.menu_days?.length || r.menu_days.includes(d); return `<button class="chip ${on ? 'active' : ''}" aria-pressed="${on}" aria-label="${esc(r.name)} on ${DN[d]}" onclick="menuDay('${r.id}',${d})">${DN[d]}</button>`; }).join('')}</div>` : ''}</div>`).join('')
+  const q = normSearch($id('mn-q').value), typed = $id('mn-q').value.trim(), l = S.recipes.filter(r => r.type !== 'component' && !r.hidden && (r.type === 'dish' || r.on_menu) && normSearch(r.name).includes(q)).sort((a, b) => b.on_menu - a.on_menu || (a.category === 'Extras') - (b.category === 'Extras') || a.name.localeCompare(b.name, 'lt'));
+  const wp = weekPlan(), f = iso => new Date(iso + 'T12:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+  const cell = (r, d) => { const on = !r.menu_days?.length || r.menu_days.includes(d); return `<div class="uw ${on ? 'on' : ''}" data-d="${d}"><button aria-pressed="${on}" aria-label="${esc(r.name)} on ${DN[d]}" onclick="menuDay('${r.id}',${d})">${DN[d]}</button><input type="text" inputmode="numeric" autocomplete="off" aria-label="${esc(r.name)} usual ${DN[d]}" placeholder="–" value="${on ? r.menu_plan?.[d] ?? '' : ''}" onfocus="this.select()" onchange="typeUsual('${r.id}',${d},this)"></div>`; };
+  $id('mn-list').innerHTML = (!q && wp.length ? `<button class="note" onclick="copyWeek()">Use the numbers you planned for ${f(S.pWeek)} – ${f(addD(S.pWeek, 6))} as the usual week</button>` : '') + l.map((r, k) => `${k && !r.on_menu && l[k - 1].on_menu ? '<h3 class="ev-c">Not on the plan</h3>' : ''}<div class="acc" data-mn="${r.id}"><div class="st-row"><span class="st-name" style="flex:1">${esc(r.name)}<small class="uw-s">${r.on_menu && planSum(r) ? planSum(r) + ' a week' : ''}</small></span>${sw(r.on_menu, r.name + ' on the plan', `setMenu('${r.id}',{on_menu:this.checked})`)}</div>
+    ${r.on_menu ? `<div class="uw-r">${S.open.map(d => cell(r, d)).join('')}</div>` : ''}</div>`).join('')
     + (typed && !l.some(r => normSearch(r.name) === q) ? `<button class="link" onclick="newMenuDish()">Add “${esc(typed)}” as a new dish</button>` : '');
+}
+async function setUsual(id, d, n) {
+  const r = S.recipes.find(x => x.id === id), m = { ...(r.menu_plan || {}) }, v = {}; if (n == null) delete m[d]; else m[d] = n; v.menu_plan = m;
+  if (n != null && r.menu_days?.length && !r.menu_days.includes(d)) { const to = [...r.menu_days, d].sort(); v.menu_days = S.open.every(x => to.includes(x)) ? null : to; }
+  const was = { menu_plan: r.menu_plan, menu_days: r.menu_days }; Object.assign(r, v); // shown at once, so typing along the row is never lost
+  try { await must(db.from('recipes').update(v).eq('id', id)); } catch (e) { Object.assign(r, was); drawMenu(); return false; }
+  drawPortions(); loadNeeds(); return true;
+}
+async function typeUsual(id, d, el) {
+  const t = el.value.trim(), n = t === '' ? null : whole(t, 5000), r = S.recipes.find(x => x.id === id); if (t !== '' && n == null) { toast('Write a whole number.', true); el.value = r.menu_plan?.[d] ?? ''; return; }
+  const ok = setUsual(id, d, n), box = el.closest('.acc'); if (n != null) { el.parentNode.classList.add('on'); el.parentNode.firstElementChild.setAttribute('aria-pressed', 'true'); } box.querySelector('.uw-s').textContent = planSum(r) ? planSum(r) + ' a week' : ''; await ok;
+}
+async function copyWeek() {
+  const wp = weekPlan(), by = new Map(); wp.forEach(([r, d, n]) => { if (!by.has(r)) by.set(r, { ...(r.menu_plan || {}) }); by.get(r)[dow(d)] = n; });
+  if (wp.some(([r, d, n]) => r.menu_plan?.[dow(d)] != null && r.menu_plan[dow(d)] !== n) && !confirm('Replace the usual numbers for these days?')) return;
+  try {
+    for (const [r, m] of by) { await must(db.from('recipes').update({ menu_plan: m }).eq('id', r.id)); r.menu_plan = m; }
+    const follow = wp.filter(([, d]) => d >= dayISO()); // these days follow the usual week from now on
+    if (follow.length) await must(db.from('kos_portions').upsert(follow.map(([r, d]) => ({ recipe_id: r.id, day: d, planned: null })), { onConflict: 'recipe_id,day' })); follow.forEach(([r, d]) => { porOf(r.id, d).planned = null; });
+  } catch (e) { await loadPortions(); drawMenu(); return; }
+  drawMenu(); drawPortions(); loadNeeds(); toast('Saved as your usual week');
+}
+async function setSeason() {
+  const from = $id('se-from').value || null, to = $id('se-to').value || null; if (from && to && to < from) { toast('The season ends before it starts.', true); return; }
+  try { await must(db.from('kos_settings').upsert({ key: 'season', value: { from, to } }, { onConflict: 'key' })); } catch (e) { return; }
+  S.season = { from, to }; if (!pDays().includes(S.pDay)) S.pDay = pDays()[0] || null; drawPortions(); loadNeeds(); toast(from || to ? seasonTxt() : 'Counted all year');
 }
 async function setMenu(id, v) { const r = S.recipes.find(x => x.id === id); try { await must(db.from('recipes').update(v).eq('id', id)); } catch (e) { drawMenu(); return; } Object.assign(r, v); drawMenu(); drawPortions(); loadNeeds(); }
 function menuDay(id, d) {
@@ -3459,16 +3563,17 @@ async function newMenuDish() { const name = $id('mn-q').value.trim(); try { S.re
 // ═══════════════════════════════════════════
 // LAYOUT: five daily tabs, the rest in Setup
 // ═══════════════════════════════════════════
-const NAVOF = { pantry: 'orders', recipes: 'setup', ingredients: 'setup', suppliers: 'setup', money: 'setup', chefs: 'setup' };
-const SETUP = [['recipes', 'Recipes and menu', 'Dishes, components, event menu'], ['ingredients', 'Ingredients', 'What you buy, and allergens'], ['suppliers', 'Suppliers', 'Contacts, order days, minimums'], ['money', 'Dish costs', 'Cost per plate and selling price'], ['chefs', 'Team', 'Chef logins and who sees which recipe']];
+const NAVOF = { orders: 'pantry', prices: 'setup', history: 'setup', recipes: 'setup', ingredients: 'setup', suppliers: 'setup', money: 'setup', chefs: 'setup' };
+const SETUP = [['recipes', 'Recipes and menu', 'Dishes, components, event menu'], ['ingredients', 'Ingredients', 'What you buy, and allergens'], ['suppliers', 'Suppliers', 'Contacts, order days, minimums'], ['prices', 'Prices', 'What each supplier asks, who is cheaper'], ['history', 'Order history', 'Deliveries you received'], ['money', 'Dish costs', 'Cost per plate and selling price'], ['chefs', 'Team', 'Chef logins and who sees which recipe']];
 function headerFor(name) {
   const inSetup = NAVOF[name] === 'setup'; $id('setup-back').style.display = inSetup ? '' : 'none'; $id('setup-btn').classList.toggle('on', name === 'setup');
 }
 function drawSetup() {
   const row = (act, t, s) => `<button class="set-row" onclick="${act}"><span><b>${t}</b><small>${s}</small></span><i aria-hidden="true">›</i></button>`;
-  $id('setup-list').innerHTML = SETUP.map(([k, t, s]) => row(`goTo('${k}')`, t, s)).join('') + row('setupDays()', 'Open days and dishes on the plan', 'What you can plan portions for');
+  $id('setup-list').innerHTML = SETUP.map(([k, t, s]) => row(`goTo('${k}')`, t, s)).join('') + row('setupDays()', 'Usual week', 'Portions for each day, open days, season');
 }
-async function setupDays() { await loadPortions(); openMenu(); }
+async function setupDays() { S.pWeek = null; await loadPortions(); openMenu(); }
+async function loadPrices() { await Promise.all([loadOffers(), must(db.from('ingredients').select('*').order('name')).then(d => { S.ingredients = d || []; })]); renderPrices(); }
 function orderGo(t) { if (t === 'stock') { goTo('pantry'); return; } S.orderTabActive = t; if (S.section !== 'orders') goTo('orders'); orderTab(t); }
 function renderPrices() {
   const q = normSearch($id('price-q').value), by = {}; S.offers.forEach(o => (by[o.ingredient_id] ||= []).push(o));
@@ -3491,14 +3596,14 @@ async function loadToday() {
       must(db.from('kos_settings').select('*')), must(db.from('kos_portions').select('*').gte('day', addD(t, -70)).lte('day', addD(t, 7))), must(db.from('recipes').select('*').order('name')),
       must(db.from('kos_notes').select('*').eq('dismissed', false).order('created_at', { ascending: false }).limit(1)), must(db.from('chefs').select('*').order('name')), fetchEvents(), fetchStatus(), loadComps()]);
   } catch (e) { return; }
-  const cfg = Object.fromEntries((set || []).map(x => [x.key, x.value])); if (cfg.open_days) S.open = cfg.open_days;
+  const cfg = readSettings(set);
   S.me = cfg.my_chef || null; S.por = (por || []).map(p => ({ ...p, day: String(p.day).slice(0, 10) })); S.recipes = recs || []; S.chefs = chefs || []; S.tdTasks = a || []; S.tdOrders = (b || []).length; S.tdNote = (notes || [])[0];
   drawToday(); todayMake(); loadWeather();
 }
 // what the next 7 days of portions and events ask you to make
 async function todayMake() {
   const t = dayISO(), q = {}, put = (id, c) => { if (c && S.recipes.find(r => r.id === id)?.per_plate) q[id] = (q[id] || 0) + c; };
-  for (let i = 0; i < 7; i++) { const d = addD(t, i); menuDishes().forEach(r => put(r.id, porOf(r.id, d).sold != null ? 0 : willSell(r, d))); evOn(d).forEach(x => put(x.recipe_id, +x.qty)); }
+  for (let i = 0; i < 7; i++) { const d = addD(t, i); dishesOn(d).forEach(r => put(r.id, porOf(r.id, d).sold != null ? 0 : willSell(r, d))); evOn(d).forEach(x => put(x.recipe_id, +x.qty)); }
   let rows = []; if (Object.keys(q).length) { try { rows = await must(db.rpc('kos_make', { p: [{ no_aside: true }, ...Object.entries(q).map(([recipe, c]) => ({ recipe, qty: c }))] })) || []; } catch (e) { return; } }
   S.tdMake = rows.filter(x => x.kind === 'make' && (+x.batches > 0 || x.problem)); if (S.section === 'today') drawToday();
 }
@@ -3525,7 +3630,7 @@ function weekSales() {
 }
 function drawToday() {
   if (!S.tdTasks) return;
-  const t = dayISO(), w = dow(t), open = S.open.includes(w), card = (h, body, act, lab) => `<section class="td"><div class="td-h"><h2>${h}</h2>${act ? `<button class="link" onclick="${act}">${lab}</button>` : ''}</div>${body}</section>`, C = {};
+  const t = dayISO(), w = dow(t), open = S.open.includes(w) && inSeason(t), card = (h, body, act, lab) => `<section class="td"><div class="td-h"><h2>${h}</h2>${act ? `<button class="link" onclick="${act}">${lab}</button>` : ''}</div>${body}</section>`, C = {};
   const day = d => `S.pDay='${d}';S.pWeek='${toDateStr(monday(new Date(d + 'T12:00')))}';S.pView='day';goTo('portions')`;
   // nearest event
   const e = S.events.find(x => x.status !== 'cancelled' && x.date && x.date >= t);
@@ -3540,7 +3645,7 @@ function drawToday() {
   const out = S.status.filter(x => x.state === 'out' || x.state === 'order').sort((x, y) => ORDER[x.state] - ORDER[y.state]), cnt = S.status.filter(x => x.state === 'count').length, mk = S.tdMake || [], low = S.comps.filter(c => ['out', 'order'].includes(compState(c)) && !mk.some(x => x.id === c.id));
   const at = [...mk.map(x => [x.name, x.problem || `Make ${batchTxt(x.batches)}${x.have ? `, ${wq(x.have, x.unit)} left` : ''}`, `openPeek('${x.id}',${+x.batches || 1})`, 1]), ...low.map(c => [c.name, +c.in_stock > 0 ? `${wq(c.in_stock, c.yield_unit)} left` : 'None left', `openPeek('${c.id}')`, 1]), ...out.map(x => [x.name, x.state === 'out' ? 'Out of stock' : `${qty(x.in_stock, x.unit)} left`, `openStock('${x.ingredient_id}')`, 0])];
   const sunday = w === 7 ? 'Plan next week today, orders go out tomorrow.' : w === 1 ? 'Orders go out today.' : '';
-  if (at.length || cnt || S.tdOrders || sunday) C.at = card('Needs attention', `${sunday ? `<p>${sunday}</p>` : ''}${at.slice(0, 6).map(([n, s, f, c]) => `<button class="td-a" onclick="${f}"><span>${esc(n)}<small>${c ? 'Prep' : 'Ingredient'}</small></span><b>${esc(s)}</b></button>`).join('')}${at.length > 6 ? `<p class="hint">and ${at.length - 6} more</p>` : ''}<div class="offer-b">${cnt ? `<button class="link" onclick="goTo('pantry')">${cnt} to count</button>` : ''}${S.tdOrders ? `<button class="link" onclick="orderGo('orders')">${S.tdOrders} on the order list</button>` : ''}${out.length || sunday ? `<button class="link" onclick="orderGo('suggest')">Suggested orders</button>` : ''}</div>`);
+  if (at.length || cnt || S.tdOrders || sunday) C.at = card('Needs attention', `${sunday ? `<p>${sunday}</p>` : ''}${at.slice(0, 6).map(([n, s, f, c]) => `<button class="td-a" onclick="${f}"><span>${esc(n)}<small>${c ? 'Prep' : 'Ingredient'}</small></span><b>${esc(s)}</b></button>`).join('')}${at.length > 6 ? `<p class="hint">and ${at.length - 6} more</p>` : ''}<div class="offer-b">${cnt ? `<button class="link" onclick="S.stockType='ingredient';S.stockView='act';goTo('pantry')">${cnt} to count</button>` : ''}${S.tdOrders ? `<button class="link" onclick="orderGo('orders')">${S.tdOrders} on the order list</button>` : ''}${out.length || sunday ? `<button class="link" onclick="orderGo('suggest')">Suggested orders</button>` : ''}</div>`);
   // my tasks, then everyone
   const mine = S.tdTasks.filter(x => x.chef_id && x.chef_id === S.me), left = mine.filter(x => x.status !== 'done'), T = x => `<div class="td-t"><button class="task-check" role="checkbox" aria-checked="false" aria-label="${esc(x.title)} done" onclick="todayTick('${x.id}')"></button><span>${esc(x.title)}${x.scale > 1 ? ` × ${x.scale}` : ''}</span>${x.recipe_id ? `<button class="pantry-act-btn" aria-label="Recipe for ${esc(x.title)}" onclick="openPeek('${x.recipe_id}',${taskF(x)})">Recipe</button>` : ''}</div>`;
   const who = S.chefs.length > 1 || !S.me ? `<label class="td-me">I am <select aria-label="I am" onchange="setMe(this.value)"><option value="">choose</option>${S.chefs.map(c => `<option value="${c.id}" ${c.id === S.me ? 'selected' : ''}>${esc(c.name)}</option>`).join('')}</select></label>` : '';
@@ -3550,7 +3655,8 @@ function drawToday() {
     C.team = card('Kitchen today', `<p class="td-sum"><b>${dn} of ${all}</b> tasks done</p>${Object.entries(g).sort((x, y) => !x[0] - !y[0] || nm(x[0]).localeCompare(nm(y[0]))).map(([k, [d, n]]) => `<div class="td-p"><span>${esc(nm(k))}</span><div class="progress-bar" role="img" aria-label="${d} of ${n} done"><div class="progress-fill" style="width:${Math.round(d / n * 100)}%"></div></div><b>${d}/${n}</b></div>`).join('')}`);
   }
   // portions and sales
-  const plan = menuDishes().map(r => [r, willSell(r, t)]).filter(x => x[1]), miss = [...new Set(S.por.filter(p => p.planned != null && p.day < t && p.day >= addD(t, -14)).map(p => p.day))].filter(d => !S.por.some(p => p.day === d && p.sold != null)).sort(), s = weekSales();
+  const plan = dishesOn(t).map(r => [r, willSell(r, t)]).filter(x => x[1]), first = S.por.filter(p => p.sold != null).map(p => p.day).sort()[0], last14 = Array.from({ length: 14 }, (_, i) => addD(t, -1 - i));
+  const miss = last14.filter(d => S.por.some(p => p.day === d && p.planned != null) || (first && d > first && menuDishes().some(r => usual(r, d)))).filter(d => !S.por.some(p => p.day === d && p.sold != null)).sort(), s = weekSales();
   const ins = s ? [`<p class="td-sum"><b>${s.a}</b> portions, ${s.when.toLowerCase()}${s.pc != null ? `, ${s.pc === 0 ? 'the same as' : `${Math.abs(s.pc)}% ${s.pc > 0 ? 'more' : 'less'} than`} the week before` : ''}</p>`, s.top ? `<p class="hint">Best seller: ${esc(s.top[0])}, ${s.top[1]}</p>` : '', s.move ? `<p class="hint">Biggest change: ${esc(s.move[0])}, ${s.move[1] > 0 ? '+' : '−'}${Math.abs(s.move[1])}</p>` : '', s.out.length ? `<p class="hint">Sold out: ${s.out.map(esc).join(', ')}</p>` : ''].join('') : '';
   if (ins || miss.length || (open && plan.length)) C.por = card('Sales', `${open && plan.length ? `<p class="hint">Planned for today: ${plan.map(([r, n]) => `${esc(r.name)} ${n}`).join(', ')}</p>` : ''}${ins}${miss.length ? `<p class="hint" style="margin-top:8px">Sales not written down yet:</p><div class="acc-c">${miss.map(d => `<button class="chip" onclick="${day(d)}">${dShort(d)}</button>`).join('')}</div>` : ''}`, day(t), 'Portions');
   const order = open ? ['ev', 'at', 'me', 'team', 'note', 'por', 'wx'] : ['ev', 'at', 'note', 'me', 'team', 'por', 'wx'], had = document.activeElement?.id === 'td-q', q = $id('td-q')?.value || '';
