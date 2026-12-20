@@ -43,9 +43,13 @@ form button{min-height:50px;border:none;border-radius:12px;background:var(--gree
 .err{color:var(--red);font-size:14px;min-height:20px}
 #q{width:100%;min-height:48px;padding:0 16px;border:1px solid var(--line);border-radius:12px;background:var(--card);margin-bottom:10px}
 #bar{position:fixed;inset:auto 16px calc(16px + env(safe-area-inset-bottom));max-width:608px;margin:auto;background:var(--red);color:#fff;border-radius:12px;padding:12px 16px;font-size:15px}
+#pop{border:none;padding:0;margin:auto auto 0;width:100%;max-width:640px;max-height:92dvh;border-radius:18px 18px 0 0;background:var(--card);color:var(--text)}#pop::backdrop{background:rgba(0,0,0,.45)}#pop .in{padding:18px 18px 0}#pop h2{font-size:22px;font-weight:600;line-height:1.25;overflow-wrap:anywhere}
+.pb{display:flex;align-items:center;gap:12px;margin:10px 0 4px;color:var(--dim);font-size:15px}.pb button{width:46px;height:46px;border:1px solid var(--line);border-radius:10px;background:var(--soft);font-size:20px;color:var(--text)}.pb b{color:var(--text);min-width:80px;text-align:center;font-weight:600}
+.pf{position:sticky;bottom:0;background:var(--card);padding:12px 18px calc(14px + env(safe-area-inset-bottom));margin:8px -18px 0}.pf button,.rb{width:100%;min-height:48px;border:none;border-radius:12px;background:var(--green);color:#fff;font-weight:600}
+.rb{background:var(--soft);color:var(--text);border-radius:0;border-top:1px solid var(--line);min-height:44px;font-size:15px}.cl{background:none;border:none;padding:6px 0;text-align:left;color:var(--green);text-decoration:underline;text-underline-offset:3px}
 </style>
 </head>
-<body><div class="wrap" id="app"></div><div id="bar" role="alert" hidden></div>
+<body><div class="wrap" id="app"></div><div id="bar" role="alert" hidden></div><dialog id="pop" aria-label="Recipe"></dialog>
 <script>
 const db = supabase.createClient('https://qoawsxutvxwzdgerzunw.supabase.co', 'sb_publishable_6CxO-uSs9sAsFUQL5rrj-w_RWlsJc3t', { auth: { storageKey: 'kitchen-prep-login' } });
 const $ = s => document.querySelector(s), esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -82,7 +86,7 @@ async function load(quiet) {
 }
 async function start() { $('#app').innerHTML = '<div class="empty">Loading…</div>'; await load(); clearInterval(timer); timer = setInterval(() => { if (!document.hidden) load(true); }, 60000); }
 document.addEventListener('visibilitychange', () => { if (!document.hidden && timer && $('.tabs')) load(true); });
-const stepsHtml = ss => ss.map((s, i) => `<div class="step"><h3>${i + 1}. ${esc(s.title)}${s.off ? ` <small style="font-weight:400;color:var(--dim)">then ${mins(s.off)} waiting</small>` : ''}</h3>${s.highlight ? `<p class="hi">${esc(s.highlight)}</p>` : ''}${s.items.map(x => `<div class="it"><span>${esc(x.name)}</span><b>${esc(x.say ? scaleSay(x.say, +x.f || 1) : amt(x.amount, x.unit))}${x.say && +x.amount ? ` <small style="font-weight:400;color:var(--dim)">${esc(amt(x.amount, x.unit))}</small>` : ''}</b></div>`).join('')}${s.text ? `<p>${esc(s.text)}</p>` : ''}</div>`).join('');
+const stepsHtml = ss => ss.map((s, i) => `<div class="step"><h3>${i + 1}. ${esc(s.title)}${s.off ? ` <small style="font-weight:400;color:var(--dim)">then ${mins(s.off)} waiting</small>` : ''}</h3>${s.highlight ? `<p class="hi">${esc(s.highlight)}</p>` : ''}${s.items.map(x => `<div class="it">${x.rid ? `<button class="cl" data-rec="${x.rid}" data-f="${x.rf || 1}">${esc(x.name)}</button>` : `<span>${esc(x.name)}</span>`}<b>${esc(x.say ? scaleSay(x.say, +x.f || 1) : amt(x.amount, x.unit))}${x.say && +x.amount ? ` <small style="font-weight:400;color:var(--dim)">${esc(amt(x.amount, x.unit))}</small>` : ''}</b></div>`).join('')}${s.text ? `<p>${esc(s.text)}</p>` : ''}</div>`).join('');
 const tabs = n => `<header><h1>${esc(me?.name ? `Hi, ${me.name}` : 'Prep list')}</h1><button class="quiet" id="out">Sign out</button></header><div class="tabs">${['Today', 'Tomorrow', 'Recipes'].map((l, i) => `<button data-day="${i}" aria-pressed="${i === day}">${l}${n[i] ? ` · ${n[i]}` : ''}</button>`).join('')}</div>`;
 const fold = s => String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 async function loadRecs() { const { data, error } = await db.rpc('kos_recipes'); if (error) return bar("Couldn't load the recipes. Check the Wi-Fi."); recs = data; if (day === 2) render(); }
@@ -97,10 +101,28 @@ function render() {
     ${list.map(t => { const on = t.steps.reduce((a, s) => a + (s.on || 0), 0), o = open.has(t.id);
       return `<div class="task ${t.done ? 'done' : ''}"><div class="top"><button class="tick" data-tick="${t.id}" role="checkbox" aria-checked="${t.done}" aria-label="${esc(t.title)} done"><i></i></button>
         <button class="main" ${t.steps.length ? `data-open="${t.id}" aria-expanded="${o}"` : 'disabled style="color:inherit"'}><b>${esc(t.title)}${t.scale > 1 ? ` × ${t.scale}` : ''}</b><small>${t.done && t.done_by ? `Done by ${esc(t.done_by)}` : [(t.priority === 'asap' || t.priority === 'high') ? '<span class="urgent">First</span>' : '', t.chef ? esc(t.chef) : 'Anyone', on ? mins(on) : '', t.steps.length ? (o ? 'Hide steps' : `${t.steps.length} step${t.steps.length > 1 ? 's' : ''}`) : '', t.hidden ? 'ask for the recipe' : ''].filter(Boolean).join(' · ')}</small>${t.notes ? `<small>${esc(t.notes)}</small>` : ''}</button></div>
-        ${o ? `<div class="steps">${stepsHtml(t.steps)}</div>` : ''}</div>`; }).join('') || `<div class="empty">${mine ? 'Nothing here for you.' : 'Nothing planned.'}</div>`}`;
+        ${o ? `<div class="steps">${stepsHtml(t.steps)}</div>` : ''}${t.rid ? `<button class="rb" data-rec="${t.rid}" data-f="${t.f}" aria-label="Full recipe for ${esc(t.title)}">Full recipe</button>` : ''}</div>`; }).join('') || `<div class="empty">${mine ? 'Nothing here for you.' : 'Nothing planned.'}</div>`}`;
 }
+// the whole recipe in a popup; components inside open on top, with a way back
+const pop = []; const yieldTxt = (n, u) => u === 'g' && n >= 1000 ? `${+(n / 1000).toFixed(2)} kg` : u === 'ml' && n >= 1000 ? `${+(n / 1000).toFixed(2)} l` : `${+(+n).toFixed(2)} ${u || 'portions'}`;
+async function popGo(id, f, swap) {
+  const { data, error } = await db.rpc('kos_recipe', { p_id: id, p_f: f }); if (error || !data) return bar(error ? "Couldn't open the recipe. Check the Wi-Fi." : 'This recipe is not shared with you.');
+  if (swap) pop.pop(); pop.push(data); drawPop(!swap);
+}
+function drawPop(top) {
+  const r = pop.at(-1), f = +r.f, d = $('#pop'), keep = [r.keep_fridge ? `${r.keep_fridge} days in the fridge` : '', r.keep_freezer ? `${r.keep_freezer} days in the freezer` : ''].filter(Boolean).join(' · ');
+  d.innerHTML = `<div class="in">${pop.length > 1 ? `<button class="quiet" data-p="back">‹ ${esc(pop.at(-2).name)}</button>` : ''}<h2>${esc(r.name)}</h2><div class="pb"><button data-p="-1" aria-label="Smaller amount">−</button><b>${nice(f)} ${r.per_plate ? (f === 1 ? 'plate' : 'plates') : f > 1 ? 'batches' : 'batch'}</b><button data-p="1" aria-label="Bigger amount">+</button>${r.portions && !r.per_plate ? `<span>makes ${esc(yieldTxt(r.portions * f, r.yield_unit))}</span>` : ''}</div>
+    ${keep ? `<p style="font-size:14px;color:var(--dim)">${keep}</p>` : ''}${r.notes ? `<p style="margin-top:6px;white-space:pre-line">${esc(r.notes)}</p>` : ''}${stepsHtml(r.steps) || '<p style="padding:14px 0;color:var(--dim)">No steps written yet.</p>'}<div class="pf"><button data-p="close">Close</button></div></div>`;
+  if (!d.open) d.showModal(); if (top) d.scrollTop = 0;
+}
+$('#pop').addEventListener('click', e => {
+  if (e.target.id === 'pop') return $('#pop').close(); const b = e.target.closest('button'); if (!b) return; const r = pop.at(-1), p = b.dataset.p;
+  if (b.dataset.rec) popGo(b.dataset.rec, +b.dataset.f); else if (p === 'close') $('#pop').close(); else if (p === 'back') { pop.pop(); drawPop(true); }
+  else { const s = r.per_plate || r.type !== 'component' ? 1 : +r.batch_step || 1, f = Math.max(s, +(+r.f + p * s).toFixed(3)); if (f !== +r.f) popGo(r.id, f, true); }
+});
 $('#app').addEventListener('click', async e => {
   const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.rec) { pop.length = 0; return popGo(b.dataset.rec, +b.dataset.f || 1); }
   if (b.id === 'out') { await db.auth.signOut({ scope: 'local' }); login(); }
   else if (b.dataset.day) { day = +b.dataset.day; render(); if (day === 2) loadRecs(); }
   else if (b.dataset.open) { open.has(b.dataset.open) ? open.delete(b.dataset.open) : open.add(b.dataset.open); render(); }

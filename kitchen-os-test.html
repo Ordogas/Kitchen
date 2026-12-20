@@ -312,7 +312,7 @@ main { flex: 1; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling
 .supplier-confirm-btn:active { background: var(--green); color: white; }
 /* Nav badge */
 .nav-badge { position: absolute; top: 6px; right: 50%; transform: translateX(calc(50% + 8px)); background: var(--red); color: white; font-size: 9px; font-weight: 700; min-width: 16px; height: 16px; border-radius: 8px; display: flex; align-items: center; justify-content: center; padding: 0 4px; line-height: 1; pointer-events: none; }
-.nav-tab { position: relative; } .bottom-nav { overflow-x: auto; scrollbar-width: none; } .bottom-nav::-webkit-scrollbar { display: none; } .bottom-nav .nav-tab { flex: 1 0 48px; font-size: 9px; letter-spacing: 0; }
+.nav-tab { position: relative; } .bottom-nav { overflow-x: auto; scrollbar-width: none; } .bottom-nav::-webkit-scrollbar { display: none; } .bottom-nav .nav-tab { flex: 1 0 48px; font-size: 11px; letter-spacing: 0; }
 /* Delivery confirm modal checklist */
 .delivery-item { display: flex; align-items: center; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--surface-2); cursor: pointer; }
 .delivery-item:last-child { border-bottom: none; }
@@ -367,6 +367,17 @@ main { flex: 1; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling
 .mk-buy { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; padding: 5px 0; } .mk-buy b { font-weight: 500; text-align: right; white-space: nowrap; } .mk-buy small { display: block; font-weight: 400; font-size: 11.5px; color: var(--text-2); }
 .por { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); padding: 11px 13px; margin-bottom: 8px; } .por-b { display: flex; align-items: flex-end; gap: 10px; flex-wrap: wrap; padding-top: 8px; } .por-f > span { display: block; font-size: 11.5px; color: var(--text-2); padding-bottom: 3px; } .por-f input { width: 50px; height: 38px; padding: 0; text-align: center; border: 1px solid var(--border); border-radius: var(--r-sm); background: var(--bg); font: 600 16px 'DM Sans',sans-serif; color: var(--text); } .por-f .qty-btn { width: 38px; height: 38px; border: 1px solid var(--border); background: var(--surface-2); } .por-b .chip { min-height: 38px; margin-left: auto; } .por-days { padding-bottom: 10px; } .por-h { font: 600 17px 'DM Sans',sans-serif; margin: 22px 0 10px; }
 .por-w { overflow-x: auto; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); } .por-w table { width: 100%; border-collapse: collapse; font-size: 13.5px; } .por-w th { font-weight: 500; font-size: 12px; color: var(--text-2); } .por-w th, .por-w td { padding: 9px 6px; text-align: center; border-bottom: 1px solid var(--surface-2); } .por-w tr:last-child td { border-bottom: none; } .por-w th:first-child, .por-w td:first-child { text-align: left; padding-left: 12px; overflow-wrap: anywhere; } .por-w td span { color: var(--text-2); } .por-w b { font-weight: 600; } .por-w i { display: block; font-style: normal; font-size: 10.5px; color: var(--red); }
+.hd { min-width: 0; } .hd .link { display: block; padding: 2px 8px 2px 0; font-size: 12.5px; line-height: 1.2; } .hd .link + h1 { line-height: 1.1; } .hd-r { display: flex; align-items: center; gap: 10px; } .set-btn { height: 36px; padding: 0 13px; border: 1px solid var(--border); border-radius: 18px; background: var(--surface); color: var(--text); font: 500 13.5px 'DM Sans',sans-serif; cursor: pointer; } .set-btn.on { background: var(--green); border-color: var(--green); color: #fff; }
+.g-tabs { display: flex; gap: 2px; padding: 4px 10px 0; border-bottom: 1px solid var(--border); margin-bottom: 10px; overflow-x: auto; scrollbar-width: none; } .g-tab { flex: 1 0 auto; min-height: 42px; padding: 0 9px; border: none; border-bottom: 2px solid transparent; background: none; font: 400 14px 'DM Sans',sans-serif; color: var(--text-2); cursor: pointer; white-space: nowrap; } .g-tab.active { color: var(--green); border-color: var(--green); font-weight: 600; }
+.set-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; width: 100%; min-height: 62px; padding: 11px 15px; margin-bottom: 8px; text-align: left; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); font-family: inherit; color: inherit; cursor: pointer; } .set-row b, .td-e b { display: block; font-size: 15.5px; font-weight: 600; } .set-row small, .td-e small { display: block; font-size: 12.5px; color: var(--text-2); line-height: 1.45; } .set-row i { font-style: normal; font-size: 20px; color: var(--text-2); }
+.td { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); padding: 12px 14px; margin-bottom: 10px; } .td-h { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 4px; } .td-h h2 { font-size: 16px; font-weight: 600; } .td p { font-size: 14px; line-height: 1.5; } .td p.hint { font-size: 13px; } .td-date { margin-bottom: 8px; } .td-q { width: 100%; min-height: 44px; padding: 0 14px; border: 1px solid var(--border); border-radius: var(--r); background: var(--surface); font: 400 16px 'DM Sans',sans-serif; color: var(--text); margin-bottom: 10px; }
+.td-t { display: flex; align-items: center; gap: 11px; padding: 7px 0; font-size: 14.5px; } .td-t > span { flex: 1; min-width: 0; line-height: 1.35; overflow-wrap: anywhere; } .td-t .task-check { width: 28px; height: 28px; flex-shrink: 0; background: none; padding: 0; } .td-t .pantry-act-btn { min-height: 36px; } .td-e { display: block; width: 100%; text-align: left; background: none; border: none; border-top: 1px solid var(--surface-2); padding: 9px 2px; font-family: inherit; color: inherit; cursor: pointer; }
+.td-hero { display: flex; align-items: center; gap: 16px; width: 100%; text-align: left; background: var(--green); color: #fff; border: none; border-radius: var(--r); padding: 16px; margin-bottom: 10px; font-family: inherit; cursor: pointer; } .td-hero small { display: block; font-size: 13px; line-height: 1.45; color: #fff; } .td-hero > span:last-child { min-width: 0; } .td-hero > span:last-child > b { display: block; font-size: 18px; font-weight: 600; line-height: 1.3; overflow-wrap: anywhere; } .td-big { flex-shrink: 0; min-width: 68px; text-align: center; } .td-big b { display: block; font: 400 42px/1 'Instrument Serif',serif; }
+.td-a { display: flex; justify-content: space-between; align-items: center; gap: 12px; width: 100%; min-height: 44px; padding: 7px 0; background: none; border: none; border-top: 1px solid var(--surface-2); text-align: left; font: 400 14.5px/1.35 'DM Sans',sans-serif; color: var(--text); cursor: pointer; } .td-a span { min-width: 0; overflow-wrap: anywhere; } .td-a small { display: block; font-size: 12px; color: var(--text-2); } .td-a b { font-weight: 500; font-size: 13.5px; color: var(--red); text-align: right; flex-shrink: 0; max-width: 55%; }
+.td-p { display: flex; align-items: center; gap: 10px; padding: 6px 0; font-size: 14px; } .td-p > span { width: 32%; overflow-wrap: anywhere; } .td-p .progress-bar { flex: 1; margin: 0; height: 8px; } .td-p b { font-weight: 500; min-width: 34px; text-align: right; } .td-sum b { font-size: 19px; font-weight: 600; } .td-me { display: block; margin-top: 8px; font-size: 13px; color: var(--text-2); } .td-me select { height: 36px; padding: 0 8px; border: 1px solid var(--border); border-radius: var(--r-sm); background: var(--bg); color: var(--text); font: 400 14px 'DM Sans',sans-serif; } .td-note { background: var(--green-light); }
+.wx { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; margin: 4px 0 8px; } .wx > div { flex: 1 0 46px; text-align: center; padding: 7px 2px; border-radius: var(--r-sm); } .wx > .op { background: var(--green-light); } .wx b { display: block; font-size: 17px; font-weight: 600; } .wx small { display: block; font-size: 11.5px; line-height: 1.35; color: var(--text-2); } .wx .mm { color: var(--blue); } .td a { color: inherit; white-space: nowrap; }
+.pk-top { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; } .pk-top b { font-size: 15px; font-weight: 600; min-width: 70px; text-align: center; } .pk-top .qty-btn { width: 38px; height: 38px; border: 1px solid var(--border); background: var(--surface-2); } .pk-s { padding: 12px 0; border-top: 1px solid var(--border); } .pk-s h4 { font-size: 15.5px; font-weight: 600; margin-bottom: 4px; } .pk-h { background: var(--amber-light); color: var(--amber); border-radius: var(--r-sm); padding: 7px 10px; font-size: 14px; font-weight: 600; margin: 5px 0; } .pk-d { font-size: 14.5px; line-height: 1.5; white-space: pre-line; margin-top: 6px; }
+.pk-i { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 6px 0; font-size: 15px; border-bottom: 1px solid var(--surface-2); } .pk-i > span, .pk-i .link { min-width: 0; text-align: left; font-size: 15px; overflow-wrap: anywhere; } .pk-i .link { padding: 4px 0; } .pk-i b { font-weight: 600; text-align: right; max-width: 55%; } .pk-i small { display: block; font-weight: 400; font-size: 12px; color: var(--text-2); } #m-peek .modal { padding-bottom: 0; } .pk-f { position: sticky; bottom: 0; background: var(--surface); padding: 12px 0 calc(16px + env(safe-area-inset-bottom, 0px)); margin-top: 0; }
 .ev-card { display: block; width: 100%; text-align: left; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); padding: 13px 14px; margin-bottom: 10px; font-family: inherit; color: inherit; cursor: pointer; } .ev-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding-bottom: 3px; } .ev-top b { font-size: 16px; font-weight: 600; overflow-wrap: anywhere; } .ev-top em { font-style: normal; font-size: 12.5px; color: var(--green); white-space: nowrap; } .ev-top .off { color: var(--red); }
 .ev-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; } .ev-head h2 { font-size: 22px; font-weight: 600; line-height: 1.25; margin: 2px 0; overflow-wrap: anywhere; } .ev-note { font-size: 13.5px; line-height: 1.5; margin-top: 8px; white-space: pre-line; }
 .ev-counts { display: flex; gap: 10px; margin: 14px 0 4px; } .ev-n { flex: 1; min-width: 0; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); padding: 9px 10px; } .ev-n > span { display: block; font-size: 12px; color: var(--text-2); padding-bottom: 5px; } .ev-n .st-in { justify-content: space-between; }
@@ -450,14 +461,13 @@ main { flex: 1; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling
 
   <header class="app-header">
     <div id="header-normal" style="display:contents">
-      <h1 id="sec-title">Ingredients</h1>
-      <button class="header-btn" id="add-btn" onclick="openAdd()">
-        <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-      </button>
+      <div class="hd"><button class="link" id="setup-back" style="display:none" onclick="goTo('setup')">‹ Setup</button><h1 id="sec-title">Today</h1></div>
+      <div class="hd-r"><button class="header-btn" id="add-btn" aria-label="Add" onclick="openAdd()"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button>
+      <button class="set-btn" id="setup-btn" onclick="goTo('setup')">Setup</button></div>
     </div>
     <div id="header-detail" style="display:none;width:100%;align-items:center;justify-content:space-between;gap:8px">
       <button class="back-btn" onclick="closeRecDetail()">
-        <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>Recipes
+        <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>Back
       </button>
       <span class="header-detail-title" id="detail-title"></span>
       <button class="header-icon-btn" onclick="editCurrentRec()">
@@ -495,11 +505,17 @@ main { flex: 1; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling
       <div class="list" id="rec-list"><div class="loading">Loading…</div></div>
     </section>
 
+    <section class="section" id="sec-today"><div class="pad" id="today-body" style="padding-top:12px"></div></section>
+    <section class="section" id="sec-setup"><div class="pad" id="setup-list" style="padding-top:12px"></div></section>
+    <section class="section" id="sec-portions"><div id="prep-por"></div></section>
+    <section class="section" id="sec-suppliers"><div class="pad" style="padding-top:12px"><div id="sup-cards"></div><button class="btn btn-ghost" onclick="openSupplier()">Add supplier</button></div></section>
+
     <!-- EVENTS -->
     <section class="section" id="sec-events"><div class="pad" id="ev-body" style="padding-top:12px"></div></section>
 
     <!-- PANTRY -->
     <section class="section" id="sec-pantry">
+      <div class="g-tabs"><button class="g-tab" data-o="suggest" onclick="orderGo('suggest')">Suggested</button><button class="g-tab" data-o="orders" onclick="orderGo('orders')">Orders</button><button class="g-tab active" data-o="stock" onclick="orderGo('stock')">Stock</button><button class="g-tab" data-o="prices" onclick="orderGo('prices')">Prices</button><button class="g-tab" data-o="history" onclick="orderGo('history')">History</button></div>
       <div class="inner-tabs">
         <button class="inner-tab active" onclick="pantryTab('ingredients')">Ingredients</button>
         <button class="inner-tab" onclick="pantryTab('components')">Components</button>
@@ -523,24 +539,20 @@ main { flex: 1; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling
 
     <!-- PREP -->
     <section class="section" id="sec-prep">
-      <div class="inner-tabs"><button class="inner-tab active" data-pt="tasks" onclick="prepTab('tasks')">Prep list</button><button class="inner-tab" data-pt="portions" onclick="prepTab('portions')">Portions</button></div>
-      <div id="prep-tasks">
       <div class="week-nav">
         <button class="week-nav-btn" onclick="shiftWeek(-1)"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg></button>
         <span class="week-nav-label" id="week-label"></span>
         <button class="week-nav-btn" onclick="shiftWeek(1)"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></button>
       </div>
       <div id="prep-days"></div>
-      </div>
-      <div id="prep-por" style="display:none"></div>
     </section>
 
     <!-- ORDERS -->
     <section class="section" id="sec-orders">
-      <div class="inner-tabs"><button class="inner-tab active" data-t="suggest" onclick="orderTab('suggest')">Suggested</button><button class="inner-tab" data-t="orders" onclick="orderTab('orders')">Orders<span id="orders-n"></span></button><button class="inner-tab" data-t="suppliers" onclick="orderTab('suppliers')">Suppliers</button><button class="inner-tab" data-t="history" onclick="orderTab('history')">History</button></div>
+      <div class="g-tabs"><button class="g-tab active" data-t="suggest" onclick="orderGo('suggest')">Suggested</button><button class="g-tab" data-t="orders" onclick="orderGo('orders')">Orders<span id="orders-n"></span></button><button class="g-tab" data-t="stock" onclick="orderGo('stock')">Stock</button><button class="g-tab" data-t="prices" onclick="orderGo('prices')">Prices</button><button class="g-tab" data-t="history" onclick="orderGo('history')">History</button></div>
       <div id="ot-suggest"><div class="inner-tabs week"><button data-week="1" onclick="setWeek(1)">1 week</button><button data-week="2" class="active" onclick="setWeek(2)">2 weeks</button></div><div class="pad" id="ot-suggest-list"><div class="loading">Loading…</div></div></div>
       <div id="ot-orders" style="display:none"><div class="pad" id="ot-orders-list"></div></div>
-      <div id="ot-suppliers" style="display:none"><div class="pad"><div id="sup-cards"></div><button class="btn btn-ghost" onclick="openSupplier()">Add supplier</button></div></div>
+      <div id="ot-prices" style="display:none"><div class="search-wrap"><span class="search-icon"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg></span><input type="search" id="price-q" aria-label="Search prices" placeholder="Search ingredients…" oninput="renderPrices()"></div><div class="pad" id="price-list"></div></div>
       <div id="ot-history" style="display:none"><div class="pad" id="ot-history-list"></div></div>
     </section>
 
@@ -593,31 +605,11 @@ main { flex: 1; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling
   </main>
 
   <nav class="bottom-nav">
-    <button class="nav-tab active" data-s="ingredients" onclick="goTo('ingredients')">
-      <svg viewBox="0 0 24 24"><path d="M7 22V11M12 22V4M17 22V14" stroke-linecap="round"/></svg>Ingredients
-    </button>
-    <button class="nav-tab" data-s="recipes" onclick="goTo('recipes')">
-      <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>Recipes
-    </button>
-    <button class="nav-tab" data-s="pantry" onclick="goTo('pantry')">
-      <svg viewBox="0 0 24 24"><path d="M2 3h20v4H2zM4 7v14h16V7"/><path d="M9 12h6M9 16h6"/></svg>Stock
-      <span class="nav-badge" id="pantry-badge" style="display:none"></span>
-    </button>
-    <button class="nav-tab" data-s="prep" onclick="goTo('prep')">
-      <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>Prep
-    </button>
-    <button class="nav-tab" data-s="orders" onclick="goTo('orders')">
-      <svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>Orders
-    </button>
-    <button class="nav-tab" data-s="money" onclick="goTo('money')">
-      <svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>Money
-    </button>
-    <button class="nav-tab" data-s="events" onclick="goTo('events')">
-      <svg viewBox="0 0 24 24"><path d="M3 18h18M5 18a7 7 0 0 1 14 0M12 11V8M10 8h4"/></svg>Events
-    </button>
-    <button class="nav-tab" data-s="chefs" onclick="goTo('chefs')">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Team
-    </button>
+    <button class="nav-tab" data-s="today" onclick="goTo('today')"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4M9 15l2 2 4-4"/></svg>Today</button>
+    <button class="nav-tab" data-s="prep" onclick="goTo('prep')"><svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>Prep</button>
+    <button class="nav-tab" data-s="portions" onclick="goTo('portions')"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/></svg>Portions</button>
+    <button class="nav-tab" data-s="orders" onclick="goTo('orders')"><svg viewBox="0 0 24 24"><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/><path d="M2 3h3l2.6 12h10.8L21 7H6"/></svg>Orders<span class="nav-badge" id="pantry-badge" style="display:none"></span></button>
+    <button class="nav-tab" data-s="events" onclick="goTo('events')"><svg viewBox="0 0 24 24"><path d="M3 18h18M5 18a7 7 0 0 1 14 0M12 11V8M10 8h4"/></svg>Events</button>
   </nav>
 </div>
 
@@ -651,6 +643,7 @@ main { flex: 1; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling
 <div class="overlay" id="m-evrec"><div class="modal"><div class="modal-handle"></div><div id="evrec-body"></div></div></div>
 <div class="overlay" id="m-line"><div class="modal"><div class="modal-handle"></div><div id="line-body"></div></div></div>
 <div class="overlay" id="m-menu"><div class="modal"><div class="modal-handle"></div><div id="menu-body"></div></div></div>
+<div class="overlay" id="m-peek"><div class="modal"><div class="modal-handle"></div><div id="peek-body"></div></div></div>
 <div id="toast" role="status"></div>
 
 <!-- ADD / EDIT CHEF -->
@@ -973,27 +966,28 @@ const D = {
 };
 
 // ── NAVIGATION ───────────────────────────
-const titles = { events:'Events', ingredients:'Ingredients', recipes:'Recipes', pantry:'Stock', prep:'Prep', orders:'Orders', money:'Costing', chefs:'Team' };
-const hasAdd  = { events:true, ingredients:true, recipes:true, pantry:false, prep:true, orders:true, money:false, chefs:true };
+const titles = { today:'Today', setup:'Setup', portions:'Portions', suppliers:'Suppliers', events:'Events', ingredients:'Ingredients', recipes:'Recipes', pantry:'Orders', prep:'Prep', orders:'Orders', money:'Dish costs', chefs:'Team' };
+const hasAdd  = { suppliers:true, events:true, ingredients:true, recipes:true, pantry:false, prep:true, orders:true, money:false, chefs:true };
 
-function goTo(name) {
+function goTo(name, then) {
   S.section = name;
   // Always hide recipe detail view and restore normal header
   document.getElementById('recipe-detail-view').style.display = 'none';
   document.getElementById('header-detail').style.display      = 'none';
   document.getElementById('header-normal').style.display      = 'contents';
   document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
-  document.querySelectorAll('.nav-tab').forEach(t => t.classList.toggle('active', t.dataset.s === name));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.toggle('active', t.dataset.s === (NAVOF[name] || name)));
+  headerFor(name);
   document.getElementById(`sec-${name}`).classList.add('active');
   document.getElementById('sec-title').textContent = titles[name];
   document.getElementById('add-btn').style.display = hasAdd[name] ? 'flex' : 'none';
   document.getElementById('main').scrollTop = 0;
-  load(name);
+  const p = load(name); if (then) p.then(then);
 }
 
 async function openAdd() {
   if (S.section === 'events') { editEvent(); return; }
-  if (S.section === 'prep' && S.prepTab === 'portions') { openMenu(); return; }
+  if (S.section === 'suppliers') { openSupplier(); return; }
   if (S.section === 'recipes') { if (S.recType === 'events') openEvRec(); else openRecModal(recKind()); return; }
   if (S.section === 'chefs') { openChefModal(); return; }
   // Ensure ingredients + recipes are loaded for search in order/prep modals
@@ -1042,11 +1036,15 @@ async function load(name) {
     if (name === 'ingredients') await loadIng();
     if (name === 'recipes')     await loadRec();
     if (name === 'pantry')      await loadPantry();
-    if (name === 'prep')        prepTab(S.prepTab);
+    if (name === 'prep')        await loadPrep();
     if (name === 'orders')      await loadOrders();
     if (name === 'money')       await loadMoney();
     if (name === 'chefs')       await loadChefs();
     if (name === 'events')      { S.ev = null; await loadEvents(); }
+    if (name === 'today')       await loadToday();
+    if (name === 'setup')       drawSetup();
+    if (name === 'portions')    await loadPortions();
+    if (name === 'suppliers')   { await loadOffers(); renderSuppliers(); }
   } catch(e) { console.error(e); }
 }
 function showSetup() {
@@ -2250,7 +2248,7 @@ async function makeMain(ingId, offId) {
 async function afterOffer(ingId) {
   await loadOffers(); S.ingredients = await must(db.from('ingredients').select('*').order('name')) || [];
   if ($id('m-offers').classList.contains('open')) await openOffers(ingId);
-  if (S.section === 'ingredients') renderIng();
+  if (S.section === 'ingredients') renderIng(); if (S.section === 'orders') renderPrices();
   if (['pantry', 'orders'].includes(S.section)) { await fetchStatus(); renderStock(); renderSuggest(); }
 }
 function openOffer(ingId, offId) {
@@ -2342,13 +2340,13 @@ async function hideSupplier(id) {
 async function loadOrders() {
   const [o] = await Promise.all([must(db.from('orders').select('*').neq('status', 'received').order('created_at', { ascending: false })), loadOffers(), fetchStatus(),
     S.ingredients.length ? null : must(db.from('ingredients').select('*').order('name')).then(d => { S.ingredients = d || []; })]);
-  S.orders = o || []; renderWeekBtns(); renderSuggest(); renderOrders(); renderSuppliers();
+  S.orders = o || []; renderWeekBtns(); renderSuggest(); renderOrders(); renderSuppliers(); renderPrices();
   if (S.orderTabActive === 'history') loadHistory();
 }
 function orderTab(tab) {
   S.orderTabActive = tab;
-  document.querySelectorAll('#sec-orders .inner-tab').forEach(t => t.classList.toggle('active', t.dataset.t === tab));
-  for (const k of ['suggest', 'orders', 'suppliers', 'history']) $id('ot-' + k).style.display = k === tab ? '' : 'none';
+  document.querySelectorAll('#sec-orders .g-tab').forEach(t => t.classList.toggle('active', t.dataset.t === tab));
+  for (const k of ['suggest', 'orders', 'prices', 'history']) $id('ot-' + k).style.display = k === tab ? '' : 'none';
   if (tab === 'history') loadHistory();
 }
 const orderRow = (x, o, packs, amt) => ({ ingredient_id: x.ingredient_id, ingredient_name: x.name, unit: x.unit, amount: packs && o?.pack_size ? +(packs * o.pack_size).toFixed(3) : amt ?? roundUp(x.short, x.unit), packs: packs && o?.pack_size ? packs : null, pack_size: o?.pack_size ?? null, unit_price: o?.unit_price ?? null, supplier_id: o?.supplier_id ?? null, priority: 'asap', status: 'pending' });
@@ -2499,7 +2497,7 @@ async function loadPrep() {
   document.getElementById('week-label').textContent = weekLabel(S.weekStart);
   document.getElementById('prep-days').innerHTML = '<div class="loading">Loading…</div>';
   const { start, end } = weekRange(S.weekStart);
-  const { data } = await db.from('prep_list').select('*, recipes(id,name,total_prep_days,hands_on_minutes,chef_access), chefs(id,name)').gte('scheduled_date', start).lte('scheduled_date', end).order('scheduled_date');
+  const { data } = await db.from('prep_list').select('*, recipes(id,name,total_prep_days,hands_on_minutes,chef_access,per_plate), chefs(id,name), kos_event_items(qty)').gte('scheduled_date', start).lte('scheduled_date', end).order('scheduled_date');
   S.prepTasks = data || [];
   // Load full step data for all recipes in this week
   const recIds = [...new Set((data||[]).map(t => t.recipe_id).filter(Boolean))];
@@ -2654,6 +2652,7 @@ function renderPrep() {
               </div>
               ${steps.length ? `<div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div><div class="progress-label">${pct}% done${done?'':' · tap to expand'}</div>` : ''}
               ${timeLine}
+              ${t.recipe_id ? `<button class="link" style="padding:7px 0 2px" aria-label="Recipe for ${esc(t.title)}" onclick="event.stopPropagation();openPeek('${t.recipe_id}',${taskF(t)})">Full recipe</button>` : ''}
               ${t.notes?`<div class="task-sub" style="margin-top:3px">${esc(t.notes)}</div>`:''}
               ${t.recipe_id && S.staff.length && t.recipes && !(t.chef_id ? mayOpen(t.recipes, t.chef_id) : t.recipes.chef_access === 'all') ? '<div class="task-sub" style="margin-top:3px">Chefs see the task, not the recipe</div>' : ''}
             </div>
@@ -3159,7 +3158,7 @@ async function openDish(id) {
     <div class="field"><label for="di-before">Prep task</label><select id="di-before">${opts([['', 'No prep task'], ['0', 'On the day'], ['1', 'The day before'], ...[2, 3, 4, 5, 6, 7].map(n => [String(n), n + ' days before'])], i.prep_before == null ? '' : String(i.prep_before))}</select></div>
     <div class="field"><label for="di-note">Note</label><input type="text" id="di-note" value="${esc(i.note || '')}" placeholder="2 without nuts"></div>
     <button class="btn btn-primary" onclick="saveDish('${id}')">Save</button>
-    <div class="offer-b" style="justify-content:space-between;margin-top:8px">${r ? `<button class="link" onclick="closeModal('m-dish');openRecDetail('${r.id}')">Open recipe</button>` : '<span></span>'}<button class="link danger" onclick="removeDish('${id}')">Remove from event</button></div>`;
+    <div class="offer-b" style="justify-content:space-between;margin-top:8px">${r ? `<button class="link" onclick="openPeek('${r.id}',${r.per_plate ? +i.qty || 1 : 1})">Open recipe</button>` : '<span></span>'}<button class="link danger" onclick="removeDish('${id}')">Remove from event</button></div>`;
   showModal('m-dish');
 }
 function readServe(p) {
@@ -3250,7 +3249,7 @@ function makeRows(rows) {
     const b = +x.batches, u = x.unit, left = +x.have + +x.makes - +x.need, aside = +x.aside || 0;
     const head = b > 0 ? `Make ${batchTxt(b)}, ${wq(x.makes, u)}` : x.problem ? 'Not counted yet' : 'Enough in stock';
     const sub = x.problem ? esc(x.problem) : [`Uses ${wq(x.need, u)}`, left > 0.001 ? `${wq(left, u)} left${aside > 0 && x.aside_for ? (left - aside < 0.5 ? ` for ${esc(x.aside_for)}` : `, ${wq(aside, u)} of it for ${esc(x.aside_for)}`) : ''}` : '', b > 0 ? `start ${x.lead === 1 ? '1 day' : x.lead + ' days'} before` : ''].filter(Boolean).join(' · ');
-    return `<div class="ev-row"><button class="st-main" onclick="openRecDetail('${x.id}')"><span class="st-name">${esc(x.name)}</span><span class="mk-b ${x.problem ? 'bad' : ''}">${head}</span><span class="st-sub">${sub}</span></button>
+    return `<div class="ev-row"><button class="st-main" onclick="openComp('${x.id}',${b})"><span class="st-name">${esc(x.name)}</span><span class="mk-b ${x.problem ? 'bad' : ''}">${head}</span><span class="st-sub">${sub}</span></button>
       <label class="mk-have"><span>In stock</span><div class="st-in"><input type="text" inputmode="decimal" aria-label="${esc(x.name)} in stock" value="${x.have == null ? '' : +x.have}" placeholder="0" onfocus="this.select()" onchange="mkStock('${x.id}',this)"><span>${esc(u || '')}</span></div></label></div>`;
   };
   const whole = x => ['piece', 'bunch', 'can', 'pack'].includes(x.unit);
@@ -3276,7 +3275,7 @@ function mkPlates(d, el) {
 async function mkStock(id, el) {
   const v = num(el.value); if (Number.isNaN(v)) { toast('Please type a number.', true); return; }
   try { await must(db.from('kos_stock').upsert({ recipe_id: id, in_stock: v, counted_at: v == null ? null : new Date().toISOString() }, { onConflict: 'recipe_id' })); } catch (e) { return; }
-  if (S.section === 'prep') await loadNeeds(); else await loadMake();
+  if (S.section === 'portions') await loadNeeds(); else await loadMake();
 }
 
 // changing one line
@@ -3346,7 +3345,7 @@ async function hideRec(id, on) {
 // ═══════════════════════════════════════════
 // PORTIONS: plan what you'll sell, write down what you sold
 // ═══════════════════════════════════════════
-Object.assign(S, { prepTab: 'tasks', open: [4, 5, 6, 7], por: [], pDay: null, pWeek: null, pView: 'day', pSpan: 'week', pRows: [], pGap: [] });
+Object.assign(S, { open: [4, 5, 6, 7], por: [], pDay: null, pWeek: null, pView: 'day', pSpan: 'week', pRows: [], pGap: [] });
 const DN = ['', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], dow = iso => new Date(iso + 'T12:00').getDay() || 7;
 const porOf = (rid, d) => S.por.find(x => x.recipe_id === rid && x.day === d) || {};
 const menuDishes = () => S.recipes.filter(r => r.on_menu && !r.hidden).sort((a, b) => a.name.localeCompare(b.name, 'lt'));
@@ -3362,11 +3361,6 @@ function guess(rid, d) {
 }
 const willSell = (r, d) => { if (!onDay(r, d) && porOf(r.id, d).planned == null) return 0; return porOf(r.id, d).planned ?? guess(r.id, d)?.n ?? 0; };
 
-function prepTab(t) {
-  S.prepTab = t; document.querySelectorAll('#sec-prep [data-pt]').forEach(b => b.classList.toggle('active', b.dataset.pt === t));
-  $id('prep-tasks').style.display = t === 'tasks' ? '' : 'none'; $id('prep-por').style.display = t === 'portions' ? '' : 'none';
-  if (t === 'portions') loadPortions(); else loadPrep();
-}
 async function loadPortions() {
   if (!S.pWeek) S.pWeek = toDateStr(monday(new Date()));
   if (!$id('prep-por').innerHTML) $id('prep-por').innerHTML = '<div class="loading">Loading…</div>';
@@ -3392,7 +3386,7 @@ function dayList(all) {
   const rows = l.map(r => {
     const p = porOf(r.id, d), g = guess(r.id, d), e = ev.filter(i => i.recipe_id === r.id).reduce((s, i) => s + +i.qty, 0), n = esc(r.name);
     const sub = [g ? `Usually ${g.n} on a ${DN[dow(d)]}${g.out ? ', sold out before' : ''}` : 'No sales written down yet', e ? `+ ${e} for an event` : ''].filter(Boolean).join(' · ');
-    return `<div class="por"><div class="por-t"><span class="st-name">${n}</span><span class="st-sub">${sub}</span></div>
+    return `<div class="por"><div class="por-t"><button class="st-main" aria-label="Recipe for ${n}" onclick="openPeek('${r.id}',${r.per_plate ? willSell(r, d) || 1 : 1})"><span class="st-name">${n}</span></button><span class="st-sub">${sub}</span></div>
       <div class="por-b"><div class="por-f"><span>Plan</span><div class="st-in"><button class="qty-btn" aria-label="Plan fewer ${n}" onclick="porStep('${r.id}',-1)">−</button><input type="text" inputmode="numeric" aria-label="Plan ${n}" value="${p.planned ?? ''}" placeholder="${g?.n ?? 0}" onfocus="this.select()" onchange="porSet('${r.id}','planned',this)"><button class="qty-btn" aria-label="Plan more ${n}" onclick="porStep('${r.id}',1)">+</button></div></div>
       ${past ? `<div class="por-f"><span>Sold</span><input type="text" inputmode="numeric" aria-label="Sold ${n}" value="${p.sold ?? ''}" placeholder="–" onfocus="this.select()" onchange="porSet('${r.id}','sold',this)"></div><button class="chip ${p.sold_out ? 'active' : ''}" aria-pressed="${!!p.sold_out}" aria-label="${n} sold out" onclick="porOut('${r.id}')">Sold out</button>` : ''}</div></div>`;
   }).join('');
@@ -3461,6 +3455,147 @@ async function setOpen(d, on) {
   S.open = to; drawMenu(); if (!pDays().includes(S.pDay)) S.pDay = pDays()[0] || null; drawPortions(); loadNeeds();
 }
 async function newMenuDish() { const name = $id('mn-q').value.trim(); try { S.recipes.push(await must(db.from('recipes').insert({ type: 'dish', name, on_menu: true }).select().single())); } catch (e) { return; } $id('mn-q').value = ''; drawMenu(); drawPortions(); }
+
+// ═══════════════════════════════════════════
+// LAYOUT: five daily tabs, the rest in Setup
+// ═══════════════════════════════════════════
+const NAVOF = { pantry: 'orders', recipes: 'setup', ingredients: 'setup', suppliers: 'setup', money: 'setup', chefs: 'setup' };
+const SETUP = [['recipes', 'Recipes and menu', 'Dishes, components, event menu'], ['ingredients', 'Ingredients', 'What you buy, and allergens'], ['suppliers', 'Suppliers', 'Contacts, order days, minimums'], ['money', 'Dish costs', 'Cost per plate and selling price'], ['chefs', 'Team', 'Chef logins and who sees which recipe']];
+function headerFor(name) {
+  const inSetup = NAVOF[name] === 'setup'; $id('setup-back').style.display = inSetup ? '' : 'none'; $id('setup-btn').classList.toggle('on', name === 'setup');
+}
+function drawSetup() {
+  const row = (act, t, s) => `<button class="set-row" onclick="${act}"><span><b>${t}</b><small>${s}</small></span><i aria-hidden="true">›</i></button>`;
+  $id('setup-list').innerHTML = SETUP.map(([k, t, s]) => row(`goTo('${k}')`, t, s)).join('') + row('setupDays()', 'Open days and dishes on the plan', 'What you can plan portions for');
+}
+async function setupDays() { await loadPortions(); openMenu(); }
+function orderGo(t) { if (t === 'stock') { goTo('pantry'); return; } S.orderTabActive = t; if (S.section !== 'orders') goTo('orders'); orderTab(t); }
+function renderPrices() {
+  const q = normSearch($id('price-q').value), by = {}; S.offers.forEach(o => (by[o.ingredient_id] ||= []).push(o));
+  const l = S.ingredients.filter(i => normSearch(i.name).includes(q) && (q || by[i.id])), none = S.ingredients.filter(i => !by[i.id]).length;
+  $id('price-list').innerHTML = l.map(i => {
+    const os = by[i.id] || [], m = os.find(o => o.preferred) || os[0], low = os.filter(o => +o.unit_price > 0).sort((a, b) => a.unit_price - b.unit_price)[0];
+    const cheap = m && low && low !== m && +m.unit_price > 0 && low.unit_price < m.unit_price * 0.97 ? `${sup(low.supplier_id)?.name} is ${Math.round((1 - low.unit_price / m.unit_price) * 100)}% cheaper` : '';
+    return `<div class="ev-row"><button class="st-main" onclick="openOffers('${i.id}')"><span class="st-name">${esc(i.name)}</span><span class="st-sub">${esc(m ? sup(m.supplier_id)?.name || '' : 'No supplier yet')}${cheap ? ` · <b style="color:var(--green)">${esc(cheap)}</b>` : ''}</span></button><div class="offer-p"><b>${m?.unit_price != null ? eur(m.unit_price) : '—'}</b><small>per ${esc(i.unit)}</small></div></div>`;
+  }).join('') + (!q && none ? `<p class="hint" style="padding:12px 0">${none} ingredients have no supplier price yet. Search to find one.</p>` : '') || '<div class="empty"><p>No ingredient with that name.</p></div>';
+}
+
+// ── TODAY ──
+const PLACE = { lat: 55.92, lon: 21.07, name: 'Palanga' };
+async function loadToday() {
+  if (!$id('today-body').innerHTML) $id('today-body').innerHTML = '<div class="loading">Loading…</div>';
+  const t = dayISO(); let a, b, set, por, recs, notes, chefs;
+  try {
+    [a, b, set, por, recs, notes, chefs] = await Promise.all([
+      must(db.from('prep_list').select('*, recipes(id,name,per_plate), kos_event_items(qty)').eq('scheduled_date', t).order('created_at'), "Couldn't load prep"), must(db.from('orders').select('id,status').neq('status', 'received')),
+      must(db.from('kos_settings').select('*')), must(db.from('kos_portions').select('*').gte('day', addD(t, -70)).lte('day', addD(t, 7))), must(db.from('recipes').select('*').order('name')),
+      must(db.from('kos_notes').select('*').eq('dismissed', false).order('created_at', { ascending: false }).limit(1)), must(db.from('chefs').select('*').order('name')), fetchEvents(), fetchStatus(), loadComps()]);
+  } catch (e) { return; }
+  const cfg = Object.fromEntries((set || []).map(x => [x.key, x.value])); if (cfg.open_days) S.open = cfg.open_days;
+  S.me = cfg.my_chef || null; S.por = (por || []).map(p => ({ ...p, day: String(p.day).slice(0, 10) })); S.recipes = recs || []; S.chefs = chefs || []; S.tdTasks = a || []; S.tdOrders = (b || []).length; S.tdNote = (notes || [])[0];
+  drawToday(); todayMake(); loadWeather();
+}
+// what the next 7 days of portions and events ask you to make
+async function todayMake() {
+  const t = dayISO(), q = {}, put = (id, c) => { if (c && S.recipes.find(r => r.id === id)?.per_plate) q[id] = (q[id] || 0) + c; };
+  for (let i = 0; i < 7; i++) { const d = addD(t, i); menuDishes().forEach(r => put(r.id, porOf(r.id, d).sold != null ? 0 : willSell(r, d))); evOn(d).forEach(x => put(x.recipe_id, +x.qty)); }
+  let rows = []; if (Object.keys(q).length) { try { rows = await must(db.rpc('kos_make', { p: [{ no_aside: true }, ...Object.entries(q).map(([recipe, c]) => ({ recipe, qty: c }))] })) || []; } catch (e) { return; } }
+  S.tdMake = rows.filter(x => x.kind === 'make' && (+x.batches > 0 || x.problem)); if (S.section === 'today') drawToday();
+}
+async function loadWeather() {
+  try { const c = JSON.parse(localStorage.getItem('kos-wx') || 'null'); if (c && Date.now() - c.at < 36e5) { S.wx = c.days; drawToday(); return; } } catch {}
+  try {
+    const r = await fetch(`https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=${PLACE.lat}&lon=${PLACE.lon}`); if (!r.ok) return;
+    const by = {}; (await r.json()).properties.timeseries.forEach(x => { const d = new Date(x.time), k = toDateStr(d), o = by[k] ||= { d: k, t: [], mm: 0, w: 0, cl: [] }, i = x.data.instant.details, h = d.getHours();
+      o.mm += (x.data.next_1_hours || x.data.next_6_hours)?.details?.precipitation_amount || 0; if (h >= 9 && h <= 22) { o.t.push(i.air_temperature); o.w = Math.max(o.w, i.wind_speed); o.cl.push(i.cloud_area_fraction); } });
+    S.wx = Object.values(by).filter(o => o.t.length).map(o => ({ d: o.d, t: Math.round(Math.max(...o.t)), mm: Math.round(o.mm), w: Math.round(o.w), cl: mean(o.cl) }));
+    try { localStorage.setItem('kos-wx', JSON.stringify({ at: Date.now(), days: S.wx })); } catch {}
+    if (S.section === 'today') drawToday();
+  } catch (e) { /* no forecast is fine */ }
+}
+const wxWord = x => x.mm >= 5 ? 'Rain' : x.mm >= 1 ? 'Some rain' : x.cl > 75 ? 'Cloudy' : x.cl > 35 ? 'Part sun' : 'Sunny';
+function weekSales() {
+  const sum = f => S.por.filter(p => p.sold != null && f(p.day)).reduce((m, p) => (m[p.recipe_id] = (m[p.recipe_id] || 0) + p.sold, m), {}), tot = m => Object.values(m).reduce((a, b) => a + b, 0), name = id => S.recipes.find(r => r.id === id)?.name || '?';
+  const wk = toDateStr(monday(new Date())), last = S.por.filter(p => p.sold != null && p.day <= dayISO()).map(p => p.day).sort().at(-1); if (!last) return null;
+  const m = toDateStr(monday(new Date(last + 'T12:00'))), days = new Set(S.por.filter(p => p.sold != null && p.day >= m).map(p => dow(p.day)));
+  // the same weekdays a week earlier, so half a week is never compared with a full one
+  const now = sum(d => d >= m && d <= last), was = sum(d => d >= addD(m, -7) && d < m && days.has(dow(d))), a = tot(now), b = tot(was), out = [...new Set(S.por.filter(p => p.sold_out && p.day >= m).map(p => name(p.recipe_id)))];
+  const top = Object.entries(now).sort((x, y) => y[1] - x[1])[0], move = b ? Object.keys(now).map(id => [id, now[id] - (was[id] || 0)]).sort((x, y) => Math.abs(y[1]) - Math.abs(x[1]))[0] : null;
+  return { when: m === wk ? 'This week' : `Week of ${dShort(m).replace(/^\w+,? /, '')}`, a, pc: b ? Math.round((a / b - 1) * 100) : null, top: top && [name(top[0]), top[1]], move: move && move[1] ? [name(move[0]), move[1]] : null, out };
+}
+function drawToday() {
+  if (!S.tdTasks) return;
+  const t = dayISO(), w = dow(t), open = S.open.includes(w), card = (h, body, act, lab) => `<section class="td"><div class="td-h"><h2>${h}</h2>${act ? `<button class="link" onclick="${act}">${lab}</button>` : ''}</div>${body}</section>`, C = {};
+  const day = d => `S.pDay='${d}';S.pWeek='${toDateStr(monday(new Date(d + 'T12:00')))}';S.pView='day';goTo('portions')`;
+  // nearest event
+  const e = S.events.find(x => x.status !== 'cancelled' && x.date && x.date >= t);
+  if (e) {
+    const n = daysTo(e.date), hm = /^(\d{1,2})[:.](\d{2})/.exec(e.time_text || ''), hrs = n < 2 && hm ? Math.round((new Date(`${e.date}T${hm[1].padStart(2, '0')}:${hm[2]}`) - new Date()) / 36e5) : null, it = evOf(e.id);
+    C.ev = `<button class="td-hero" onclick="goTo('events',()=>openEvent('${e.id}'))"><span class="td-big"><b>${hrs > 0 ? hrs : n}</b><small>${hrs > 0 ? (hrs === 1 ? 'hour' : 'hours') : n === 0 ? 'today' : n === 1 ? 'day' : 'days'}</small></span><span><small>Next event</small><b>${esc(e.name)}</b><small>${dLong(e.date)}${e.time_text ? ', ' + esc(e.time_text) : ''}</small><small>${plural(e.guests, 'guest')}, ${it.length ? plural(it.length, 'dish').replace('dishs', 'dishes') : 'no menu yet'}</small></span></button>`;
+  }
+  if (S.wx?.length) { const l = S.wx.filter(x => x.d >= t).slice(0, 7), od = l.filter(x => S.open.includes(dow(x.d)) && x.d !== t), bad = od.filter(x => x.mm >= 5 || x.w >= 12), good = od.filter(x => x.mm < 1 && x.t >= 20);
+    C.wx = card(`Weather in ${PLACE.name}`, `<div class="wx">${l.map(x => `<div class="${S.open.includes(dow(x.d)) ? 'op' : ''}"><small>${x.d === t ? 'Today' : DN[dow(x.d)]}</small><b>${x.t}°</b><small>${wxWord(x)}</small>${x.mm >= 1 ? `<small class="mm">${x.mm} mm</small>` : ''}${x.w >= 10 ? `<small>${x.w} m/s</small>` : ''}</div>`).join('')}</div><p class="hint">${bad.length ? `Rain or wind on ${bad.map(x => DN[dow(x.d)]).join(', ')}: the terrace may be quieter.` : good.length ? `Warm and dry on ${good.map(x => DN[dow(x.d)]).join(', ')}: expect a full terrace.` : ''} <a href="https://www.met.no/en" target="_blank" rel="noopener">Forecast: MET Norway</a></p>`); }
+  if (S.tdNote) C.note = `<section class="td td-note"><div class="td-h"><h2>Claude's comment</h2><button class="link" aria-label="Hide this comment" onclick="noteOff()">Hide</button></div><p>${esc(S.tdNote.text)}</p><p class="hint">${dShort(toDateStr(new Date(S.tdNote.created_at)))}</p></section>`;
+  // needs attention
+  const out = S.status.filter(x => x.state === 'out' || x.state === 'order').sort((x, y) => ORDER[x.state] - ORDER[y.state]), cnt = S.status.filter(x => x.state === 'count').length, mk = S.tdMake || [], low = S.comps.filter(c => ['out', 'order'].includes(compState(c)) && !mk.some(x => x.id === c.id));
+  const at = [...mk.map(x => [x.name, x.problem || `Make ${batchTxt(x.batches)}${x.have ? `, ${wq(x.have, x.unit)} left` : ''}`, `openPeek('${x.id}',${+x.batches || 1})`, 1]), ...low.map(c => [c.name, +c.in_stock > 0 ? `${wq(c.in_stock, c.yield_unit)} left` : 'None left', `openPeek('${c.id}')`, 1]), ...out.map(x => [x.name, x.state === 'out' ? 'Out of stock' : `${qty(x.in_stock, x.unit)} left`, `openStock('${x.ingredient_id}')`, 0])];
+  const sunday = w === 7 ? 'Plan next week today, orders go out tomorrow.' : w === 1 ? 'Orders go out today.' : '';
+  if (at.length || cnt || S.tdOrders || sunday) C.at = card('Needs attention', `${sunday ? `<p>${sunday}</p>` : ''}${at.slice(0, 6).map(([n, s, f, c]) => `<button class="td-a" onclick="${f}"><span>${esc(n)}<small>${c ? 'Prep' : 'Ingredient'}</small></span><b>${esc(s)}</b></button>`).join('')}${at.length > 6 ? `<p class="hint">and ${at.length - 6} more</p>` : ''}<div class="offer-b">${cnt ? `<button class="link" onclick="goTo('pantry')">${cnt} to count</button>` : ''}${S.tdOrders ? `<button class="link" onclick="orderGo('orders')">${S.tdOrders} on the order list</button>` : ''}${out.length || sunday ? `<button class="link" onclick="orderGo('suggest')">Suggested orders</button>` : ''}</div>`);
+  // my tasks, then everyone
+  const mine = S.tdTasks.filter(x => x.chef_id && x.chef_id === S.me), left = mine.filter(x => x.status !== 'done'), T = x => `<div class="td-t"><button class="task-check" role="checkbox" aria-checked="false" aria-label="${esc(x.title)} done" onclick="todayTick('${x.id}')"></button><span>${esc(x.title)}${x.scale > 1 ? ` × ${x.scale}` : ''}</span>${x.recipe_id ? `<button class="pantry-act-btn" aria-label="Recipe for ${esc(x.title)}" onclick="openPeek('${x.recipe_id}',${taskF(x)})">Recipe</button>` : ''}</div>`;
+  const who = S.chefs.length > 1 || !S.me ? `<label class="td-me">I am <select aria-label="I am" onchange="setMe(this.value)"><option value="">choose</option>${S.chefs.map(c => `<option value="${c.id}" ${c.id === S.me ? 'selected' : ''}>${esc(c.name)}</option>`).join('')}</select></label>` : '';
+  C.me = card('My prep today', (left.map(T).join('') || `<p class="hint">${mine.length ? 'All done.' : 'No tasks with your name today.'}</p>`) + who, "goTo('prep')", 'Prep list');
+  if (S.tdTasks.length) {
+    const g = {}; S.tdTasks.forEach(x => { const k = x.chef_id || ''; (g[k] ||= [0, 0])[1]++; if (x.status === 'done') g[k][0]++; }); const all = S.tdTasks.length, dn = S.tdTasks.filter(x => x.status === 'done').length, nm = k => k ? S.chefs.find(c => c.id === k)?.name || 'Chef' : 'No one yet';
+    C.team = card('Kitchen today', `<p class="td-sum"><b>${dn} of ${all}</b> tasks done</p>${Object.entries(g).sort((x, y) => !x[0] - !y[0] || nm(x[0]).localeCompare(nm(y[0]))).map(([k, [d, n]]) => `<div class="td-p"><span>${esc(nm(k))}</span><div class="progress-bar" role="img" aria-label="${d} of ${n} done"><div class="progress-fill" style="width:${Math.round(d / n * 100)}%"></div></div><b>${d}/${n}</b></div>`).join('')}`);
+  }
+  // portions and sales
+  const plan = menuDishes().map(r => [r, willSell(r, t)]).filter(x => x[1]), miss = [...new Set(S.por.filter(p => p.planned != null && p.day < t && p.day >= addD(t, -14)).map(p => p.day))].filter(d => !S.por.some(p => p.day === d && p.sold != null)).sort(), s = weekSales();
+  const ins = s ? [`<p class="td-sum"><b>${s.a}</b> portions, ${s.when.toLowerCase()}${s.pc != null ? `, ${s.pc === 0 ? 'the same as' : `${Math.abs(s.pc)}% ${s.pc > 0 ? 'more' : 'less'} than`} the week before` : ''}</p>`, s.top ? `<p class="hint">Best seller: ${esc(s.top[0])}, ${s.top[1]}</p>` : '', s.move ? `<p class="hint">Biggest change: ${esc(s.move[0])}, ${s.move[1] > 0 ? '+' : '−'}${Math.abs(s.move[1])}</p>` : '', s.out.length ? `<p class="hint">Sold out: ${s.out.map(esc).join(', ')}</p>` : ''].join('') : '';
+  if (ins || miss.length || (open && plan.length)) C.por = card('Sales', `${open && plan.length ? `<p class="hint">Planned for today: ${plan.map(([r, n]) => `${esc(r.name)} ${n}`).join(', ')}</p>` : ''}${ins}${miss.length ? `<p class="hint" style="margin-top:8px">Sales not written down yet:</p><div class="acc-c">${miss.map(d => `<button class="chip" onclick="${day(d)}">${dShort(d)}</button>`).join('')}</div>` : ''}`, day(t), 'Portions');
+  const order = open ? ['ev', 'at', 'me', 'team', 'note', 'por', 'wx'] : ['ev', 'at', 'note', 'me', 'team', 'por', 'wx'], had = document.activeElement?.id === 'td-q', q = $id('td-q')?.value || '';
+  $id('today-body').innerHTML = `<p class="hint td-date">${new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })}${open ? '' : ' · closed'}</p>${order.map(k => C[k] || '').join('')}<input type="search" id="td-q" class="td-q" aria-label="Find a recipe" placeholder="Find a recipe…" value="${esc(q)}" oninput="todayFind()"><div id="td-r"></div>`;
+  if (q) todayFind(); if (had) $id('td-q').focus();
+}
+async function noteOff() { try { await must(db.from('kos_notes').update({ dismissed: true }).eq('id', S.tdNote.id)); } catch (e) { return; } S.tdNote = null; drawToday(); }
+async function setMe(id) { try { await must(db.from('kos_settings').upsert({ key: 'my_chef', value: id || null }, { onConflict: 'key' })); } catch (e) { return; } S.me = id || null; drawToday(); }
+function todayFind() {
+  const q = normSearch($id('td-q').value), l = q ? S.recipes.filter(r => !r.hidden && normSearch(r.name).includes(q)).slice(0, 6) : [];
+  $id('td-r').innerHTML = !q ? '' : l.map(r => `<button class="td-e" onclick="openPeek('${r.id}')"><b>${esc(r.name)}</b><small>${{ component: 'Component', event: 'Event dish' }[r.type] || 'Dish'}</small></button>`).join('') || '<p class="hint" style="padding:8px 2px">No recipe with that name.</p>';
+}
+async function todayTick(id) { const x = S.tdTasks.find(k => k.id === id); try { await must(db.from('prep_list').update({ status: 'done', done_at: new Date().toISOString() }).eq('id', id)); } catch (e) { return; } x.status = 'done'; drawToday(); fetchStatus().catch(() => {}); toast(`${x.title} done`); }
+
+// ── RECIPE POPUP ──
+// event tasks for a plate recipe are counted in plates, other tasks in batches
+const taskF = t => (t.recipes?.per_plate && +t.kos_event_items?.qty) || +t.scale || 1;
+const peekStack = [];
+function openPeek(id, f = 1) { peekStack.length = 0; peekGo(id, f); }
+async function peekGo(id, f) {
+  let r, steps, ings;
+  try {
+    [r, steps, ings] = await Promise.all([must(db.from('recipes').select('*').eq('id', id).single(), "Couldn't open the recipe"), must(db.from('recipe_steps').select('*').eq('recipe_id', id).order('day_number').order('step_order')),
+      must(db.from('recipe_ingredients').select('*, ingredients(id,name,unit,density), comp_recipe:recipes!recipe_ingredients_component_id_fkey(id,name,type,yield_unit,portions,batch_step)').eq('recipe_id', id)), loadCuts()]);
+  } catch (e) { return; }
+  peekStack.push({ r, steps: steps || [], ings: ings || [], f: f > 0 ? f : 1 }); drawPeek(); showModal('m-peek', true); $id('m-peek').querySelector('.modal').scrollTop = 0;
+}
+function peekBack() { peekStack.pop(); if (peekStack.length) drawPeek(); else closeModal('m-peek'); }
+function peekScale(d) { const p = peekStack.at(-1), s = p.r.per_plate || p.r.type !== 'component' ? 1 : +p.r.batch_step || 1; p.f = Math.max(s, +(p.f + d * s).toFixed(3)); drawPeek(); }
+function compBatches(ri, f) { const c = ri.comp_recipe, u = { kg: 1000, g: 1, liter: 1000, ml: 1 }; if (!c?.portions || ri.rough || ri.amount == null) return 1; const k = ri.unit === c.yield_unit ? 1 : u[ri.unit] && u[c.yield_unit] ? u[ri.unit] / u[c.yield_unit] : 0, s = +c.batch_step || 1; return k ? Math.max(s, Math.ceil(+(ri.amount * k * f / c.portions / s).toFixed(6)) * s) : 1; }
+function drawPeek() {
+  const { r, steps, ings, f } = peekStack.at(-1), days = Math.max(1, ...steps.map(s => s.day_number || 1)), unit = r.per_plate ? (f === 1 ? 'plate' : 'plates') : f > 1 ? 'batches' : 'batch';
+  const line = ri => { const isC = !!ri.component_id, name = esc((isC ? ri.comp_recipe?.name : ri.ingredients?.name) || ''), c = cutOf(ri.cut_id), say = ri.say ? scaleSay(ri.say, f) : c ? `${+(ri.cut_qty * f).toFixed(1)} ${c.name}` : '', am = +ri.amount ? wq(ri.amount * f, ri.unit) : '';
+    return `<div class="pk-i">${isC ? `<button class="link" onclick="peekGo('${ri.component_id}',${compBatches(ri, f)})">${name}</button>` : `<span>${name}</span>`}<b>${esc(say || am || 'to taste')}${say && am && !ri.rough && !c ? `<small>${esc(am)}</small>` : ''}</b></div>`; };
+  const loose = ings.filter(i => !steps.some(s => s.id === i.step_id));
+  $id('peek-body').innerHTML = `${peekStack.length > 1 ? `<button class="link" onclick="peekBack()">‹ ${esc(peekStack.at(-2).r.name)}</button>` : ''}<div class="modal-title" style="margin-bottom:8px">${esc(r.name)}</div>
+    <div class="pk-top"><div class="st-in"><button class="qty-btn" aria-label="Smaller amount" onclick="peekScale(-1)">−</button><b>${nice(f)} ${unit}</b><button class="qty-btn" aria-label="Bigger amount" onclick="peekScale(1)">+</button></div>${r.portions && !r.per_plate ? `<span class="hint">makes ${wq(r.portions * f, r.yield_unit || 'portions')}</span>` : ''}</div>
+    <div class="rec-meta-pills">${recPills({ ...r, per_plate: false, batch_step: 1 })}</div>${r.notes ? `<p class="ev-note">${esc(r.notes)}</p>` : ''}
+    ${loose.length ? `<div class="pk-s">${loose.map(line).join('')}</div>` : ''}
+    ${steps.map((s, i) => `${days > 1 && (i === 0 || steps[i - 1].day_number !== s.day_number) ? `<h3 class="ev-c">Day ${s.day_number}</h3>` : ''}<div class="pk-s"><h4>${i + 1}. ${esc(s.title)}</h4>${s.highlight ? `<p class="pk-h">${esc(s.highlight)}</p>` : ''}${ings.filter(x => x.step_id === s.id).map(line).join('')}${s.description ? `<p class="pk-d">${esc(s.description)}</p>` : ''}${s.hands_on_minutes || s.hands_off_minutes ? `<p class="hint">${[s.hands_on_minutes ? fmtTime(s.hands_on_minutes) + ' hands-on' : '', s.hands_off_minutes ? fmtTime(s.hands_off_minutes) + ' waiting' : ''].filter(Boolean).join(' · ')}</p>` : ''}</div>`).join('') || (loose.length ? '' : '<p class="hint" style="padding:14px 0">This recipe is still empty.</p>')}
+    <div class="btn-row pk-f"><button class="btn btn-ghost" onclick="peekEdit()">Edit recipe</button><button class="btn btn-primary" onclick="closeModal('m-peek')">Close</button></div>`;
+}
+function peekEdit() { const id = peekStack.at(-1).r.id; document.querySelectorAll('.overlay.open').forEach(o => closeModal(o.id)); openRecDetail(id); }
+// on a recipe's own page its components open as pages, everywhere else as a popup
+function openComp(id, f) { if ($id('recipe-detail-view').style.display === 'block') openRecDetail(id); else openPeek(id, f || 1); }
 
 // ═══════════════════════════════════════════
 // TEAM LOGINS — names and passwords for the prep app
@@ -3550,7 +3685,7 @@ async function enterApp() {
   db.from('chefs').select('*').order('name').then(({ data }) => { if (data) S.chefs = data; populateChefSelect(); });
   db.from('chef_recipes').select('chef_id,recipe_id,recipes(id,name,type)').then(({ data }) => { if (data) S.chefRecipes = data; });
   db.from('recipes').select('*').order('name').then(({ data }) => { if (data && !S.recipes.length) S.recipes = data; });
-  const to = location.hash.slice(1); goTo(titles[to] ? to : to === 'stock' ? 'pantry' : 'ingredients');
+  const to = location.hash.slice(1); goTo(titles[to] ? to : to === 'stock' ? 'pantry' : 'today');
   fetchStatus().catch(() => {}); loadStaff().catch(() => {}); initRealtime();
 }
 function showLogin(msg) { $id('login-screen').style.display = 'flex'; $id('app').style.display = 'none'; $id('login-error').textContent = msg || ''; }
@@ -3584,6 +3719,7 @@ function initRealtime() {
   db.channel('prep-changes')
     .on('postgres_changes', { event: '*', schema: 'public', table: 'prep_list' }, payload => {
       if (S.section === 'prep') loadPrep();
+      if (S.section === 'today') loadToday();
     })
     .subscribe();
   // Pantry: ingredient stock changes → update badge
