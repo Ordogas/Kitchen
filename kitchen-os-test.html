@@ -946,7 +946,7 @@ const configured = !SUPABASE_URL.startsWith('YOUR');
 const db = configured ? supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
 
 const COMPONENT_CATS = ['Stocks & sauces','Dressings & emulsions','Pickles & ferments','Confits & slow-cooked','Pastry & dough','Confectionery','Cured & marinated','Infusions & oils','Other'];
-const DISH_CATS      = ['Brunch','Cold snacks','Warm snacks','Hot dishes','Desserts'];
+const DISH_CATS      = ['Brunch','Cold snacks','Warm snacks','Hot dishes','Desserts','Extras'];
 
 // ── GLOBAL STATE ─────────────────────────
 const S = {
@@ -3348,7 +3348,7 @@ async function hideRec(id, on) {
 Object.assign(S, { open: [4, 5, 6, 7], por: [], pDay: null, pWeek: null, pView: 'day', pSpan: 'week', pRows: [], pGap: [] });
 const DN = ['', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], dow = iso => new Date(iso + 'T12:00').getDay() || 7;
 const porOf = (rid, d) => S.por.find(x => x.recipe_id === rid && x.day === d) || {};
-const menuDishes = () => S.recipes.filter(r => r.on_menu && !r.hidden).sort((a, b) => a.name.localeCompare(b.name, 'lt'));
+const menuDishes = () => S.recipes.filter(r => r.on_menu && !r.hidden).sort((a, b) => (a.category === 'Extras') - (b.category === 'Extras') || a.name.localeCompare(b.name, 'lt'));
 const onDay = (r, d) => (r.menu_days?.length ? r.menu_days : S.open).includes(dow(d));
 const weekIso = () => [0, 1, 2, 3, 4, 5, 6].map(n => addD(S.pWeek, n));
 const evOn = d => S.events.filter(e => e.date === d && e.status !== 'cancelled').flatMap(e => evOf(e.id).map(i => ({ ...i, ev: e.name }))).filter(i => +i.qty > 0);
@@ -3383,10 +3383,10 @@ function drawPortions() {
 }
 function dayList(all) {
   const d = S.pDay, past = d <= dayISO(), ev = evOn(d), l = all.filter(r => onDay(r, d) || porOf(r.id, d).planned != null || porOf(r.id, d).sold != null);
-  const rows = l.map(r => {
+  const rows = l.map((r, k) => {
     const p = porOf(r.id, d), g = guess(r.id, d), e = ev.filter(i => i.recipe_id === r.id).reduce((s, i) => s + +i.qty, 0), n = esc(r.name);
     const sub = [g ? `Usually ${g.n} on a ${DN[dow(d)]}${g.out ? ', sold out before' : ''}` : 'No sales written down yet', e ? `+ ${e} for an event` : ''].filter(Boolean).join(' · ');
-    return `<div class="por"><div class="por-t"><button class="st-main" aria-label="Recipe for ${n}" onclick="openPeek('${r.id}',${r.per_plate ? willSell(r, d) || 1 : 1})"><span class="st-name">${n}</span></button><span class="st-sub">${sub}</span></div>
+    return `${r.category === 'Extras' && l[k - 1]?.category !== 'Extras' ? '<h3 class="ev-c">Extras</h3>' : ''}<div class="por"><div class="por-t"><button class="st-main" aria-label="Recipe for ${n}" onclick="openPeek('${r.id}',${r.per_plate ? willSell(r, d) || 1 : 1})"><span class="st-name">${n}</span></button><span class="st-sub">${sub}</span></div>
       <div class="por-b"><div class="por-f"><span>Plan</span><div class="st-in"><button class="qty-btn" aria-label="Plan fewer ${n}" onclick="porStep('${r.id}',-1)">−</button><input type="text" inputmode="numeric" aria-label="Plan ${n}" value="${p.planned ?? ''}" placeholder="${g?.n ?? 0}" onfocus="this.select()" onchange="porSet('${r.id}','planned',this)"><button class="qty-btn" aria-label="Plan more ${n}" onclick="porStep('${r.id}',1)">+</button></div></div>
       ${past ? `<div class="por-f"><span>Sold</span><input type="text" inputmode="numeric" aria-label="Sold ${n}" value="${p.sold ?? ''}" placeholder="–" onfocus="this.select()" onchange="porSet('${r.id}','sold',this)"></div><button class="chip ${p.sold_out ? 'active' : ''}" aria-pressed="${!!p.sold_out}" aria-label="${n} sold out" onclick="porOut('${r.id}')">Sold out</button>` : ''}</div></div>`;
   }).join('');
