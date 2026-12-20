@@ -53,6 +53,15 @@ const iso = add => { const d = new Date(); d.setDate(d.getDate() + add); return 
 let me = null, tasks = [], recs = null, q = '', day = 0, mine = false, open = new Set(), timer;
 try { mine = localStorage.getItem('prep-mine') === '1'; } catch {}
 const mins = m => m >= 60 ? `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60} min` : ''}` : `${m} min`;
+const FR = [[0.25, '¼'], [0.333, '⅓'], [0.5, '½'], [0.667, '⅔'], [0.75, '¾']];
+function nice(x) {
+  if (x >= 10) return String(Math.round(x));
+  const w = Math.floor(x + 0.04), r = x - w, f = FR.find(([v]) => Math.abs(r - v) < 0.04);
+  return Math.abs(r) < 0.045 ? String(w) : f ? (w ? w : '') + f[1] : String(+x.toFixed(1));
+}
+const ONE = /(^|[^\d–.,])([1¼⅓½⅔¾] (?:cup|bundle|clove|bag|stick|handful|piece|portion))s\b/g;
+// "7 tsp" for half a batch is "3½ tsp"; words without a number stay as they are
+const scaleSay = (say, f) => Math.abs(f - 1) < 0.001 ? say : say.replace(/(\d+(?:[.,]\d+)?)(?:\/(\d+))?/g, (_, a, b) => nice(+a.replace(',', '.') / (b || 1) * f)).replace(ONE, '$1$2');
 const amt = (n, u) => { if (n == null) return ''; n = +n; const s = { kg: 'g', liter: 'ml' }[u]; if (s && n < 1) return `${+(n * 1000).toFixed(n < 0.01 ? 1 : 0)} ${s}`; return `${+n.toFixed(3)} ${{ liter: 'l', piece: 'pcs' }[u] || u || ''}`; };
 let barT; const bar = m => { $('#bar').textContent = m; $('#bar').hidden = false; clearTimeout(barT); barT = setTimeout(() => $('#bar').hidden = true, 5000); };
 
@@ -73,7 +82,7 @@ async function load(quiet) {
 }
 async function start() { $('#app').innerHTML = '<div class="empty">Loading…</div>'; await load(); clearInterval(timer); timer = setInterval(() => { if (!document.hidden) load(true); }, 60000); }
 document.addEventListener('visibilitychange', () => { if (!document.hidden && timer && $('.tabs')) load(true); });
-const stepsHtml = ss => ss.map((s, i) => `<div class="step"><h3>${i + 1}. ${esc(s.title)}${s.off ? ` <small style="font-weight:400;color:var(--dim)">then ${mins(s.off)} waiting</small>` : ''}</h3>${s.highlight ? `<p class="hi">${esc(s.highlight)}</p>` : ''}${s.items.map(x => `<div class="it"><span>${esc(x.name)}</span><b>${esc(amt(x.amount, x.unit))}</b></div>`).join('')}${s.text ? `<p>${esc(s.text)}</p>` : ''}</div>`).join('');
+const stepsHtml = ss => ss.map((s, i) => `<div class="step"><h3>${i + 1}. ${esc(s.title)}${s.off ? ` <small style="font-weight:400;color:var(--dim)">then ${mins(s.off)} waiting</small>` : ''}</h3>${s.highlight ? `<p class="hi">${esc(s.highlight)}</p>` : ''}${s.items.map(x => `<div class="it"><span>${esc(x.name)}</span><b>${esc(x.say ? scaleSay(x.say, +x.f || 1) : amt(x.amount, x.unit))}${x.say && +x.amount ? ` <small style="font-weight:400;color:var(--dim)">${esc(amt(x.amount, x.unit))}</small>` : ''}</b></div>`).join('')}${s.text ? `<p>${esc(s.text)}</p>` : ''}</div>`).join('');
 const tabs = n => `<header><h1>${esc(me?.name ? `Hi, ${me.name}` : 'Prep list')}</h1><button class="quiet" id="out">Sign out</button></header><div class="tabs">${['Today', 'Tomorrow', 'Recipes'].map((l, i) => `<button data-day="${i}" aria-pressed="${i === day}">${l}${n[i] ? ` · ${n[i]}` : ''}</button>`).join('')}</div>`;
 const fold = s => String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 async function loadRecs() { const { data, error } = await db.rpc('kos_recipes'); if (error) return bar("Couldn't load the recipes. Check the Wi-Fi."); recs = data; if (day === 2) render(); }

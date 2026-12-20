@@ -361,6 +361,10 @@ main { flex: 1; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling
 .task-check[role=checkbox] { width: 26px; height: 26px; }
 .inner-tab, .week button { min-height: 36px; white-space: nowrap; }
 :focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+.line-amt { background: none; border: none; padding: 5px 0 5px 10px; min-height: 34px; text-align: right; font: 500 13.5px/1.3 'DM Sans',sans-serif; color: var(--text); cursor: pointer; flex-shrink: 0; max-width: 52%; } .line-amt.scaled { color: var(--amber); } .line-amt small { display: block; font-weight: 400; font-size: 11.5px; color: var(--text-2); }
+#make-box:not(:empty) { margin: 12px 16px 4px; padding: 12px 14px 14px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); } .mk-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 15px; } .mk-top b { font-weight: 600; } .mk-top .qty-btn { width: 38px; height: 38px; border: 1px solid var(--border); background: var(--surface-2); } .mk-top input { width: 44px; height: 38px; padding: 0; text-align: center; border: none; background: none; font: 600 17px 'DM Sans',sans-serif; color: var(--text); } #make-box .ev-c { margin-top: 14px; }
+.mk-b { display: block; font-size: 14px; font-weight: 500; color: var(--green); margin: 1px 0; } .mk-b.bad { color: var(--red); } .mk-have { flex-shrink: 0; font-size: 11.5px; color: var(--text-2); } .mk-have > span { display: block; padding-bottom: 3px; } .mk-have input { width: 58px; height: 36px; text-align: center; border: 1px solid var(--border); border-radius: var(--r-sm); background: var(--bg); font: 500 15px 'DM Sans',sans-serif; color: var(--text); } .mk-have .st-in span { min-width: 0; }
+.mk-buy { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; padding: 5px 0; } .mk-buy b { font-weight: 500; text-align: right; white-space: nowrap; } .mk-buy small { display: block; font-weight: 400; font-size: 11.5px; color: var(--text-2); }
 .ev-card { display: block; width: 100%; text-align: left; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); padding: 13px 14px; margin-bottom: 10px; font-family: inherit; color: inherit; cursor: pointer; } .ev-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding-bottom: 3px; } .ev-top b { font-size: 16px; font-weight: 600; overflow-wrap: anywhere; } .ev-top em { font-style: normal; font-size: 12.5px; color: var(--green); white-space: nowrap; } .ev-top .off { color: var(--red); }
 .ev-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; } .ev-head h2 { font-size: 22px; font-weight: 600; line-height: 1.25; margin: 2px 0; overflow-wrap: anywhere; } .ev-note { font-size: 13.5px; line-height: 1.5; margin-top: 8px; white-space: pre-line; }
 .ev-counts { display: flex; gap: 10px; margin: 14px 0 4px; } .ev-n { flex: 1; min-width: 0; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); padding: 9px 10px; } .ev-n > span { display: block; font-size: 12px; color: var(--text-2); padding-bottom: 5px; } .ev-n .st-in { justify-content: space-between; }
@@ -573,6 +577,7 @@ main { flex: 1; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling
         </div>
       </div>
       <div class="rec-info-block" id="rec-info-block"></div>
+      <div id="make-box"></div>
       <div id="rec-detail-days"></div>
       <div class="add-day-wrap">
         <button class="btn btn-ghost" style="font-size:13px;color:var(--text-2)" onclick="addRecDay()">+ Add prep day</button>
@@ -638,6 +643,7 @@ main { flex: 1; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling
 <div class="overlay" id="m-dish"><div class="modal"><div class="modal-handle"></div><div id="dish-body"></div></div></div>
 <div class="overlay" id="m-add"><div class="modal"><div class="modal-handle"></div><div id="add-body"></div></div></div>
 <div class="overlay" id="m-evrec"><div class="modal"><div class="modal-handle"></div><div id="evrec-body"></div></div></div>
+<div class="overlay" id="m-line"><div class="modal"><div class="modal-handle"></div><div id="line-body"></div></div></div>
 <div id="toast" role="status"></div>
 
 <!-- ADD / EDIT CHEF -->
@@ -741,8 +747,9 @@ main { flex: 1; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling
     <div class="field"><label>Yield unit</label><select id="rec-yield-unit">
       <option value="portions">portions</option><option value="kg">kg</option><option value="g">g</option>
       <option value="liter">liter</option><option value="ml">ml</option>
-      <option value="pieces">pieces</option><option value="jars">jars</option>
+      <option value="pieces">pieces</option><option value="bags">bags</option><option value="jars">jars</option>
     </select></div>
+    <div id="rec-extra"></div>
     <div class="field-row">
       <div class="field"><label>Hands-on (min)</label><input type="number" id="rec-handson" placeholder="30" min="0"></div>
       <div class="field"><label>Prep days</label><input type="number" id="rec-days" placeholder="1" min="1"></div>
@@ -1119,7 +1126,7 @@ function searchChefRec() {
   const q   = document.getElementById('chef-rec-search').value.trim();
   const res = document.getElementById('chef-rec-results');
   if (!q) { res.style.display = 'none'; return; }
-  const matches = S.recipes.filter(r => normSearch(r.name).includes(normSearch(q)) && !_chefFavs.find(f => f.id === r.id)).slice(0, 8);
+  const matches = S.recipes.filter(r => !r.hidden && normSearch(r.name).includes(normSearch(q)) && !_chefFavs.find(f => f.id === r.id)).slice(0, 8);
   if (!matches.length) { res.style.display = 'none'; return; }
   res.innerHTML = matches.map(r => `<div class="sr-item" onclick="addChefFav('${r.id}','${esc(r.name)}','${r.type}')">
     ${esc(r.name)}<div class="sr-meta">${r.type==='component'?'Component':'Dish'} · ${r.category||''}</div>
@@ -1369,20 +1376,20 @@ function recTab(tab) {
   renderRecChips(); renderRec();
 }
 function renderRecChips() {
-  if (S.recType === 'events') { $id('rec-chips').innerHTML = [['all', 'All'], ...COURSES].map(([c, n]) => `<button class="chip ${c === S.recCat ? 'active' : ''}" onclick="setRecCat('${c}')">${n}</button>`).join(''); return; }
+  if (S.recType === 'events') { $id('rec-chips').innerHTML = [['all', 'All'], ...COURSES].map(([c, n]) => `<button class="chip ${c === S.recCat ? 'active' : ''}" onclick="setRecCat('${c}')">${n}</button>`).join('') + hiddenChip(); return; }
   const type = S.recType==='components' ? 'component' : 'dish';
-  const cats = ['all', ...new Set(S.recipes.filter(r=>r.type===type).map(r=>r.category).filter(Boolean).sort())];
+  const cats = ['all', ...new Set(S.recipes.filter(r=>r.type===type&&!r.hidden).map(r=>r.category).filter(Boolean).sort())];
   document.getElementById('rec-chips').innerHTML = cats.map(c =>
     `<button class="chip ${c===S.recCat?'active':''}" onclick="setRecCat('${c}')">${c==='all'?'All':c}</button>`
-  ).join('');
+  ).join('') + hiddenChip();
 }
 function setRecCat(c) { S.recCat = c; renderRecChips(); renderRec(); }
 function filterRec()  { S.recQ = document.getElementById('rec-search').value; renderRec(); }
 function renderRec() {
   if (S.recType === 'events') { renderEvMenu(); return; }
   const type = S.recType==='components' ? 'component' : 'dish';
-  let list = S.recipes.filter(r => r.type === type);
-  if (S.recCat !== 'all') list = list.filter(r => r.category === S.recCat);
+  let list = S.recipes.filter(r => r.type === type && !r.hidden === (S.recCat !== 'hidden'));
+  if (!['all', 'hidden'].includes(S.recCat)) list = list.filter(r => r.category === S.recCat);
   if (S.recQ) { const nq = normSearch(S.recQ); list = list.filter(r => normSearch(r.name).includes(nq) || normSearch(r.category).includes(nq)); }
   document.getElementById('rec-count').textContent = list.length;
   if (!list.length) {
@@ -1399,8 +1406,9 @@ function renderRec() {
       <div class="card-aside" style="align-items:flex-end;gap:5px">
         ${r.category?`<span class="badge ${type==='component'?'badge-blue':'badge-green'}">${esc(r.category)}</span>`:''}
         <div style="display:flex;gap:4px;margin-top:2px">
-          <button class="pantry-act-btn prep"
-            onclick="event.stopPropagation();quickAddPrep('${esc(r.name)}','${r.id}')">+ Prep</button>
+          ${r.hidden ? '' : `<button class="pantry-act-btn prep"
+            onclick="event.stopPropagation();quickAddPrep('${esc(r.name)}','${r.id}')">+ Prep</button>`}
+          ${hideBtn(r)}
           <button class="del-btn" style="width:24px;height:24px;font-size:14px"
             onclick="event.stopPropagation();deleteRec('${r.id}','${esc(r.name)}')">×</button>
         </div>
@@ -1412,7 +1420,7 @@ function openRecModal(type) {
   document.getElementById('m-rec-title').textContent = type==='component' ? 'New component' : 'New dish';
   const cats = type==='component' ? COMPONENT_CATS : DISH_CATS;
   document.getElementById('rec-cat').innerHTML = `<option value="">— select —</option>`+cats.map(c=>`<option>${c}</option>`).join('');
-  clearRecForm(); showModal('m-recipe');
+  clearRecForm(); recExtra({ type }); showModal('m-recipe');
 }
 function editCurrentRec() { if (D.recipe) editRec(D.recipe.id); }
 function editRec(id) {
@@ -1428,9 +1436,10 @@ function editRec(id) {
   document.getElementById('rec-handson').value = r.hands_on_minutes||'';
   document.getElementById('rec-days').value    = r.total_prep_days||1;
   document.getElementById('rec-notes').value   = r.notes||'';
-  showModal('m-recipe', true);
+  recExtra(r); showModal('m-recipe', true);
 }
 async function saveRec() {
+  const extra = readRecExtra(); if (!extra) return;
   const id = document.getElementById('rec-id').value;
   const payload = {
     type:             document.getElementById('rec-type').value,
@@ -1441,6 +1450,7 @@ async function saveRec() {
     hands_on_minutes: parseInt(document.getElementById('rec-handson').value)||null,
     total_prep_days:  parseInt(document.getElementById('rec-days').value)||1,
     notes:            document.getElementById('rec-notes').value.trim()||null,
+    ...extra,
   };
   if (!payload.name) return;
   if (id) {
@@ -1451,7 +1461,7 @@ async function saveRec() {
     if (D.recipe?.id === id) {
       Object.assign(D.recipe, payload);
       document.getElementById('detail-title').textContent = payload.name;
-      renderRecInfoBlock();
+      D.scaledPortions = D.recipe.portions || 1; renderRecDetail(); loadMake();
     }
   } else {
     const { data, error } = await db.from('recipes').insert(payload).select().single();
@@ -1513,7 +1523,8 @@ async function openRecDetail(id) {
   document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
   document.getElementById('recipe-detail-view').style.display = 'block';
   document.getElementById('main').scrollTop = 0;
-  renderRecDetail();
+  S.mk.rows = []; $id('make-box').innerHTML = '';
+  await loadCuts(); renderRecDetail(); loadMake();
 }
 
 function closeRecDetail() {
@@ -1548,7 +1559,7 @@ function renderRecInfoBlock() {
       ${r.category?`<span class="badge badge-neutral">${esc(r.category)}</span>`:''}
     </div>
     <div class="rec-meta-pills">
-      ${r.portions?`<span class="rec-meta-pill">Yield: ${r.portions} ${r.yield_unit||'portions'}</span>`:''}
+      ${r.portions&&!r.per_plate?`<span class="rec-meta-pill">Makes ${wq(r.portions, r.yield_unit||'portions')}</span>`:''}${recPills(r)}
       ${r.hands_on_minutes?`<span class="rec-meta-pill">${fmtTime(r.hands_on_minutes)} hands-on</span>`:''}
       ${r.total_prep_days>1?`<span class="rec-meta-pill">${r.total_prep_days}-day prep</span>`:''}
     </div>
@@ -1601,7 +1612,7 @@ function renderStepCard(step, num) {
             ${isComp ? `onclick="openRecDetail('${ri.component_id}')"` : ''}>
             ${isComp ? '⬡ ' : ''}${esc(name)}
           </span>
-          <span class="step-ing-amt ${isScaled?'scaled':''}" title="${isScaled?'Base: '+baseStr:''}">${amtStr}</span>
+          ${lineAmt(ri, factor, ri.amount == null ? '' : isComp ? wq(ri.amount * factor, ri.unit) : amtStr)}
           <button class="step-ing-del" onclick="deleteRecIng('${ri.id}')">×</button>
         </div>`;
     });
@@ -1663,7 +1674,7 @@ function updateScaleBar() {
   const base = D.recipe?.portions || 1;
   const unit = D.recipe?.yield_unit || 'portions';
   const cur  = D.scaledPortions;
-  const mults = [1, 2, 4, 8];
+  const mults = D.recipe?.type === 'component' && +D.recipe.batch_step < 1 ? [+D.recipe.batch_step, 1, 2, 4] : [1, 2, 4, 8];
   const container = document.getElementById('scale-multiplier-btns');
   if (!container) return;
   container.innerHTML = mults.map(m => {
@@ -1676,7 +1687,7 @@ function updateScaleBar() {
       color:${active?'var(--green)':'var(--text-2)'};
       font-family:'DM Sans',sans-serif; font-size:12px; font-weight:${active?'700':'500'};
       cursor:pointer; white-space:nowrap; transition:all .15s">
-      ${m}× <span style="opacity:.7;font-size:11px">${fmtNum(qty)} ${unit}</span>
+      ${nice(m)}× <span style="opacity:.7;font-size:11px">${D.recipe?.per_plate ? (qty === 1 ? '1 plate' : qty + ' plates') : wq(qty, unit)}</span>
     </button>`;
   }).join('');
 }
@@ -1920,6 +1931,7 @@ async function saveStepIng() {
   }).select('*, ingredients(id,name,unit,price_per_unit,density)').single();
   if (riErr) { console.error('saveStepIng:', riErr); alert('Could not add ingredient: ' + riErr.message); return; }
   if (newRI) D.ingredients.push(newRI);
+  loadMake();
   closeModal('m-step-ing');
   renderRecDetail();
 }
@@ -1941,7 +1953,7 @@ function searchCompForStep() {
   const qLo = q.toLowerCase();
   const res = document.getElementById('sc-results');
   if (!q) { res.style.display = 'none'; return; }
-  const matches = S.recipes.filter(r => r.type === 'component' && r.name.toLowerCase().includes(qLo)).slice(0, 8);
+  const matches = S.recipes.filter(r => r.type === 'component' && !r.hidden && r.name.toLowerCase().includes(qLo)).slice(0, 8);
   if (!matches.length) {
     res.innerHTML = `<div class="sr-item" style="color:var(--text-3)">No components found</div>`;
     res.style.display = 'block'; return;
@@ -1974,6 +1986,7 @@ async function saveStepComp() {
   }).select('*, comp_recipe:recipes!recipe_ingredients_component_id_fkey(id,name,type,yield_unit,portions)').single();
   if (scErr) { console.error('saveStepComp:', scErr); alert('Could not add component: ' + scErr.message); return; }
   if (newRI) D.ingredients.push(newRI);
+  loadMake();
   closeModal('m-step-comp');
   renderRecDetail();
 }
@@ -2168,7 +2181,7 @@ function updatePantryBadge() {
 
 // ── components (sauces, doughs, pickles made in house) ──
 async function loadComps() {
-  const [recs, rows] = await Promise.all([must(db.from('recipes').select('id,name,yield_unit').eq('type', 'component').order('name')), must(db.from('kos_stock').select('*').not('recipe_id', 'is', null))]);
+  const [recs, rows] = await Promise.all([must(db.from('recipes').select('id,name,yield_unit').eq('type', 'component').eq('hidden', false).order('name')), must(db.from('kos_stock').select('*').not('recipe_id', 'is', null))]);
   S.comps = (recs || []).map(r => ({ ...r, ...(() => { const k = (rows || []).find(x => x.recipe_id === r.id) || {}; return { in_stock: k.in_stock ?? null, week_min: k.week_min ?? null, planned: k.planned ?? null }; })() }));
 }
 const compState = c => { const need = Math.max(+c.week_min || 0, +c.planned || 0); return c.in_stock == null ? (need ? 'count' : 'idle') : need > +c.in_stock ? (+c.in_stock <= 0 ? 'out' : 'order') : 'ok'; };
@@ -2777,7 +2790,7 @@ function searchPrepRec() {
   const q   = document.getElementById('prep-title').value.trim(); document.getElementById('prep-title').dataset.recId = '';
   const res = document.getElementById('prep-results');
   if (!q) { res.style.display = 'none'; return; }
-  const matches = S.recipes.filter(r => normSearch(r.name).includes(normSearch(q))).slice(0, 8);
+  const matches = S.recipes.filter(r => !r.hidden && normSearch(r.name).includes(normSearch(q))).slice(0, 8);
   if (!matches.length) { res.style.display = 'none'; return; }
   res.innerHTML = matches.map(r => `
     <div class="sr-item" onclick="selectPrepRec('${r.id}')">
@@ -2874,7 +2887,7 @@ function recipeCost(rid, recs, costs) {
   }, 0);
 }
 function renderMoneyDishes(recs, costs) {
-  const dishes = recs.filter(r => r.type === 'dish');
+  const dishes = recs.filter(r => r.type === 'dish' && !r.hidden);
   if (!dishes.length) { document.getElementById('money-dishes-list').innerHTML = `<div class="empty"><div class="empty-icon">🍽</div><p>No dishes yet.</p></div>`; return; }
   document.getElementById('money-dishes-list').innerHTML = dishes.map(r => {
     const total = recipeCost(r.id, recs, costs);
@@ -2910,7 +2923,7 @@ function renderMoneyDishes(recs, costs) {
   });
 }
 function renderMoneyComps(recs, costs) {
-  const comps = recs.filter(r => r.type === 'component');
+  const comps = recs.filter(r => r.type === 'component' && !r.hidden);
   if (!comps.length) { document.getElementById('money-comp-list').innerHTML = `<div class="empty"><div class="empty-icon">🫙</div><p>No components yet.</p></div>`; return; }
   document.getElementById('money-comp-list').innerHTML = comps.map(r => {
     const total = recipeCost(r.id, recs, costs);
@@ -3157,11 +3170,11 @@ async function openAddDish() {
   $id('add-body').innerHTML = `<div class="modal-title">Add dishes</div><div class="field"><input type="search" id="ad-q" aria-label="Search dishes" placeholder="Search all dishes…" oninput="renderAddDish()"></div><div class="chip-row" id="ad-chips" style="padding:0 0 8px"></div><div id="ad-list"></div><button class="btn btn-primary" style="margin-top:14px" onclick="closeModal('m-add')">Done</button>`;
   renderAddDish(); showModal('m-add');
 }
-const evMenu = () => S.recipes.filter(r => r.event_course).sort((a, b) => COURSES.findIndex(c => c[0] === a.event_course) - COURSES.findIndex(c => c[0] === b.event_course) || a.event_pos - b.event_pos || a.name.localeCompare(b.name));
+const evMenu = hid => S.recipes.filter(r => r.event_course && !r.hidden === !hid).sort((a, b) => COURSES.findIndex(c => c[0] === a.event_course) - COURSES.findIndex(c => c[0] === b.event_course) || a.event_pos - b.event_pos || a.name.localeCompare(b.name));
 function renderAddDish() {
   const q = normSearch($id('ad-q').value), have = new Set(evOf(S.ev).map(i => i.recipe_id)), hit = r => normSearch(r.name).includes(q);
   $id('ad-chips').innerHTML = [['all', 'All'], ...COURSES].map(([c, n]) => `<button class="chip ${S.addC === c ? 'active' : ''}" onclick="S.addC='${c}';renderAddDish()">${n}</button>`).join('');
-  const menu = evMenu().filter(r => hit(r) && (S.addC === 'all' || r.event_course === S.addC)), other = q ? S.recipes.filter(r => r.type === 'dish' && !r.event_course && hit(r)) : [];
+  const menu = evMenu().filter(r => hit(r) && (S.addC === 'all' || r.event_course === S.addC)), other = q ? S.recipes.filter(r => r.type === 'dish' && !r.hidden && !r.event_course && hit(r)) : [];
   const row = r => `<div class="ev-row"><div class="st-main"><span class="st-name">${esc(r.name)}</span><span class="st-sub">${r.event_course ? courseName(r.event_course) : 'Restaurant dish'}</span></div>${have.has(r.id) ? '<span class="hint">Added</span>' : `<button class="pantry-act-btn" aria-label="Add ${esc(r.name)}" onclick="addDish('${r.id}',this)">Add</button>`}</div>`;
   const typed = $id('ad-q').value.trim();
   $id('ad-list').innerHTML = [...menu, ...other].map(row).join('') + (typed && ![...menu, ...other].some(r => normSearch(r.name) === q) ? `<button class="link" onclick="addDish(null,this)">Add “${esc(typed)}” to this event only</button>` : '');
@@ -3176,19 +3189,19 @@ async function addDish(rid, b) {
 // Recipes > Events: how each dish is served
 const recKind = () => ({ components: 'component', events: 'event' }[S.recType] || 'dish');
 function renderEvMenu() {
-  let l = evMenu().filter(r => S.recCat === 'all' || r.event_course === S.recCat); if (S.recQ) { const q = normSearch(S.recQ); l = l.filter(r => normSearch(r.name).includes(q)); }
+  let l = evMenu(S.recCat === 'hidden').filter(r => ['all', 'hidden'].includes(S.recCat) || r.event_course === S.recCat); if (S.recQ) { const q = normSearch(S.recQ); l = l.filter(r => normSearch(r.name).includes(q)); }
   $id('rec-count').textContent = l.length; let c = '';
-  $id('rec-list').innerHTML = l.map(r => `${c !== r.event_course && (c = r.event_course) ? `<h3 class="ev-c">${courseName(c)}</h3>` : ''}<div class="ev-row"><button class="st-main" onclick="openRecDetail('${r.id}')"><span class="st-name">${esc(r.name)}</span>${r.type === 'event' ? '' : `<span class="st-sub">Same recipe as in ${r.type === 'component' ? 'Components' : 'Dishes'}</span>`}</button><button class="pantry-act-btn" aria-label="How ${esc(r.name)} is served" onclick="openEvRec('${r.id}')">${r.event_serve === 'shared' ? `Shared by ${+r.event_per}` : r.event_serve === 'platter' ? 'Platter' : +r.event_each > 1 ? `${+r.event_each} per guest` : 'One each'}</button></div>`).join('') || '<div class="empty"><p>No event dishes here.</p></div>';
+  $id('rec-list').innerHTML = l.map(r => `${c !== r.event_course && (c = r.event_course) ? `<h3 class="ev-c">${courseName(c)}</h3>` : ''}<div class="ev-row"><button class="st-main" onclick="openRecDetail('${r.id}')"><span class="st-name">${esc(r.name)}</span>${r.type === 'event' ? '' : `<span class="st-sub">Same recipe as in ${r.type === 'component' ? 'Components' : 'Dishes'}</span>`}</button><button class="pantry-act-btn" aria-label="How ${esc(r.name)} is served" onclick="openEvRec('${r.id}')">${r.event_serve === 'shared' ? `Shared by ${+r.event_per}` : r.event_serve === 'platter' ? 'Platter' : +r.event_each > 1 ? `${+r.event_each} per guest` : 'One each'}</button>${hideBtn(r)}</div>`).join('') || '<div class="empty"><p>No event dishes here.</p></div>';
 }
 function openEvRec(id) {
   const r = id ? S.recipes.find(x => x.id === id) : null;
   $id('evrec-body').innerHTML = `<div class="modal-title">${r ? esc(r.name) : 'New event dish'}</div>${r ? '' : '<div class="field"><label for="er-name">Name</label><input type="text" id="er-name" oninput="evRecHits()"><div id="er-hits"></div></div>'}
-    ${serveFields('er', { course: r?.event_course || (S.recCat === 'all' ? 'cold' : S.recCat), serve: r?.event_serve || 'shared', per: r?.event_per, per_guest: r?.event_each })}
+    ${serveFields('er', { course: r?.event_course || (COURSES.some(c => c[0] === S.recCat) ? S.recCat : 'cold'), serve: r?.event_serve || 'shared', per: r?.event_per, per_guest: r?.event_each })}
     <p class="hint" style="margin-bottom:12px">Used when you add the dish to an event. Events you already made don't change.</p>
     <button class="btn btn-primary" onclick="saveEvRec('${id || ''}')">Save</button>${r && r.type !== 'event' ? `<div class="offer-b"><button class="link" onclick="offEvRec('${id}')">Take off the event menu</button></div>` : r ? `<div class="offer-b"><button class="link danger" onclick="closeModal('m-evrec');deleteRec('${id}',S.recipes.find(x=>x.id==='${id}').name)">Delete dish</button></div>` : ''}`;
   showModal('m-evrec');
 }
-function evRecHits() { const q = normSearch($id('er-name').value); $id('er-hits').innerHTML = q.length < 3 ? '' : S.recipes.filter(r => !r.event_course && normSearch(r.name).includes(q)).slice(0, 4).map(r => `<button class="link" onclick="openEvRec('${r.id}')">Use your recipe “${esc(r.name)}”</button>`).join('<br>'); }
+function evRecHits() { const q = normSearch($id('er-name').value); $id('er-hits').innerHTML = q.length < 3 ? '' : S.recipes.filter(r => !r.event_course && !r.hidden && normSearch(r.name).includes(q)).slice(0, 4).map(r => `<button class="link" onclick="openEvRec('${r.id}')">Use your recipe “${esc(r.name)}”</button>`).join('<br>'); }
 async function saveEvRec(id) {
   const s = readServe('er'); if (!s) return; const v = { event_course: s.course, event_serve: s.serve }; if (s.per) v.event_per = s.per; if (s.per_guest) v.event_each = s.per_guest;
   if (!id) { v.name = $id('er-name').value.trim(); if (!v.name) { toast('Give the dish a name.', true); return; } v.type = 'event'; v.event_pos = 99; }
@@ -3196,6 +3209,129 @@ async function saveEvRec(id) {
   closeModal('m-evrec'); await loadRec();
 }
 async function offEvRec(id) { try { await must(db.from('recipes').update({ event_course: null, event_serve: null, event_per: null }).eq('id', id)); } catch (e) { return; } closeModal('m-evrec'); await loadRec(); }
+
+// ═══════════════════════════════════════════
+// PLATES: what one plate needs, counted back to batches and packs
+// ═══════════════════════════════════════════
+Object.assign(S, { cuts: [], mk: { n: 8, rows: [], t: null } });
+const FR = [[0.25, '¼'], [0.333, '⅓'], [0.5, '½'], [0.667, '⅔'], [0.75, '¾']];
+function nice(x) {
+  if (x >= 10) return String(Math.round(x));
+  const w = Math.floor(x + 0.04), r = x - w, f = FR.find(([v]) => Math.abs(r - v) < 0.04);
+  return Math.abs(r) < 0.045 ? String(w) : f ? (w ? w : '') + f[1] : String(+x.toFixed(1));
+}
+const ONE = /(^|[^\d–.,])([1¼⅓½⅔¾] (?:cup|bundle|clove|bag|stick|handful|piece|portion))s\b/g;
+// "7 tsp" for half a batch is "3½ tsp"; words without a number stay as they are
+const scaleSay = (say, f) => Math.abs(f - 1) < 0.001 ? say : say.replace(/(\d+(?:[.,]\d+)?)(?:\/(\d+))?/g, (_, a, b) => nice(+a.replace(',', '.') / (b || 1) * f)).replace(ONE, '$1$2');
+const wq = (n, u) => { n = +n; return u === 'g' && n >= 1000 ? `${+(n / 1000).toFixed(2)} kg` : u === 'ml' && n >= 1000 ? `${+(n / 1000).toFixed(2)} l` : qty(n, { pieces: 'piece' }[u] || u).replace(ONE, '$1$2'); };
+const batchTxt = b => `${nice(+b)} batch${+b > 1 ? 'es' : ''}`;
+const cutOf = id => S.cuts.find(c => c.id === id);
+async function loadCuts() { try { S.cuts = await must(db.from('kos_cuts').select('*').order('name'), "Couldn't load counts") || []; } catch (e) {} }
+
+// a line in a recipe: your words first, the counted amount after
+function lineAmt(ri, factor, plain) {
+  const c = cutOf(ri.cut_id), say = ri.say ? scaleSay(ri.say, factor) : c ? `${+(ri.cut_qty * factor).toFixed(1)} ${c.name}` : '';
+  const isC = !!ri.component_id, small = !say || ri.rough ? '' : c ? '' : plain;
+  return `<button class="line-amt ${Math.abs(factor - 1) > 0.001 ? 'scaled' : ''}" aria-label="Change amount of ${esc((isC ? ri.comp_recipe?.name : ri.ingredients?.name) || '')}" onclick="openLine('${ri.id}')">${esc(say || plain || 'Set amount')}${small ? `<small>${esc(small)}</small>` : ''}</button>`;
+}
+
+// how far the plates go
+function drawMake() {
+  const el = $id('make-box'), r = D.recipe; if (!el) return;
+  if (!r?.per_plate) { el.innerHTML = ''; return; }
+  const rows = S.mk.rows, mk = rows.filter(x => x.kind === 'make'), buy = rows.filter(x => x.kind === 'buy'), chk = rows.filter(x => x.kind === 'check');
+  const make = x => {
+    const b = +x.batches, u = x.unit, left = +x.have + +x.makes - +x.need, aside = +x.aside || 0;
+    const head = b > 0 ? `Make ${batchTxt(b)}, ${wq(x.makes, u)}` : x.problem ? 'Not counted yet' : 'Enough in stock';
+    const sub = x.problem ? esc(x.problem) : [`Uses ${wq(x.need, u)}`, left > 0.001 ? `${wq(left, u)} left${aside > 0 && x.aside_for ? (left - aside < 0.5 ? ` for ${esc(x.aside_for)}` : `, ${wq(aside, u)} of it for ${esc(x.aside_for)}`) : ''}` : '', b > 0 ? `start ${x.lead === 1 ? '1 day' : x.lead + ' days'} before` : ''].filter(Boolean).join(' · ');
+    return `<div class="ev-row"><button class="st-main" onclick="openRecDetail('${x.id}')"><span class="st-name">${esc(x.name)}</span><span class="mk-b ${x.problem ? 'bad' : ''}">${head}</span><span class="st-sub">${sub}</span></button>
+      <label class="mk-have"><span>In stock</span><div class="st-in"><input type="text" inputmode="decimal" aria-label="${esc(x.name)} in stock" value="${x.have == null ? '' : +x.have}" placeholder="0" onfocus="this.select()" onchange="mkStock('${x.id}',this)"><span>${esc(u || '')}</span></div></label></div>`;
+  };
+  const whole = x => ['piece', 'bunch', 'can', 'pack'].includes(x.unit);
+  const buyRow = x => { const n = whole(x) ? Math.ceil(+x.need - 1e-6) : +x.need; return `<div class="mk-buy"><span>${esc(x.name)}</span><b>${x.problem ? esc(x.problem) : qty(n, x.unit)}${x.note ? `<small>${esc(x.note)}</small>` : ''}</b></div>`; };
+  el.innerHTML = `<div class="mk-top"><b>What do I need?</b><div class="st-in"><button class="qty-btn" aria-label="Fewer plates" onclick="mkPlates(-1)">−</button><input type="text" inputmode="numeric" aria-label="Plates" value="${S.mk.n}" onfocus="this.select()" onchange="mkPlates(0,this)"><button class="qty-btn" aria-label="More plates" onclick="mkPlates(1)">+</button><span>plates</span></div></div>
+    ${mk.length ? `<h3 class="ev-c">Make</h3>${mk.map(make).join('')}` : ''}${buy.length ? `<h3 class="ev-c">Bought things it uses</h3>${buy.map(buyRow).join('')}` : ''}
+    ${chk.length ? `<h3 class="ev-c">Check that you have some</h3><p class="hint">${chk.map(x => esc(x.name)).join(', ')}</p>` : ''}`;
+}
+async function loadMake() {
+  const r = D.recipe; if (!r?.per_plate) { S.mk.rows = []; drawMake(); return; }
+  const n = S.mk.n; let rows; try { rows = await must(db.rpc('kos_make', { p: [{ recipe: r.id, qty: n }] }), "Couldn't count"); } catch (e) { return; }
+  if (D.recipe?.id === r.id && S.mk.n === n) { S.mk.rows = rows || []; keepIn('make-box', drawMake); }
+}
+function keepIn(box, draw) { const l = document.activeElement?.closest?.('#' + box) && document.activeElement.getAttribute('aria-label'); draw(); if (l) [...document.querySelectorAll(`#${box} button[aria-label]`)].find(x => x.getAttribute('aria-label') === l)?.focus(); }
+function mkPlates(d, el) {
+  const n = d ? Math.max(1, S.mk.n + d) : whole(el.value, 5000); if (!n) { toast('Write a whole number of plates.', true); el.value = S.mk.n; return; }
+  S.mk.n = n; const i = document.querySelector('#make-box [aria-label="Plates"]'); if (i) i.value = n; clearTimeout(S.mk.t); S.mk.t = setTimeout(loadMake, d ? 250 : 0);
+}
+async function mkStock(id, el) {
+  const v = num(el.value); if (Number.isNaN(v)) { toast('Please type a number.', true); return; }
+  try { await must(db.from('kos_stock').upsert({ recipe_id: id, in_stock: v, counted_at: v == null ? null : new Date().toISOString() }, { onConflict: 'recipe_id' })); } catch (e) { return; }
+  await loadMake();
+}
+
+// changing one line
+const subUnit = { kg: ['g', 1000], liter: ['ml', 1000] };
+function openLine(id) {
+  const l = D.ingredients.find(x => x.id === id); if (!l) return; const isC = !!l.component_id, i = l.ingredients, c = cutOf(l.cut_id);
+  const name = isC ? (l.comp_recipe || S.recipes.find(r => r.id === l.component_id))?.name : i?.name, base = isC ? l.unit : i?.unit || l.unit, sub = !isC && subUnit[base];
+  let u = base, a = l.amount; if (c) { u = 'cut:' + c.id; a = l.cut_qty; } else if (l.unit !== base) u = l.unit; else if (sub && a != null && a < 1) { u = sub[0]; a = +(a * sub[1]).toFixed(3); }
+  const list = [[base, unitTxt(base)], ...(sub ? [[sub[0], sub[0]]] : []), ...(u !== base && u !== sub?.[0] && !c ? [[u, u]] : []), ...(isC ? [] : S.cuts.filter(x => x.ingredient_id === l.ingredient_id).map(x => ['cut:' + x.id, x.name])), ...(isC ? [] : [['new', 'Count another way…']])];
+  $id('line-body').innerHTML = `<div class="modal-title">${esc(name)}</div>
+    <div class="field-row"><div class="field"><label for="ln-a">${D.recipe.per_plate ? 'On one plate' : 'Amount'}</label><input type="text" inputmode="decimal" id="ln-a" value="${a == null ? '' : +a}"></div><div class="field"><label for="ln-u">Counted in</label><select id="ln-u" onchange="lineCut('${esc(base)}')">${opts(list.map(([v, t]) => [esc(v), esc(t)]), u)}</select></div></div>
+    <div id="ln-cut"></div>
+    <div class="field"><label for="ln-say">What cooks read</label><input type="text" id="ln-say" value="${esc(l.say || '')}" placeholder="7 tsp, a handful"><p class="hint" style="margin-top:5px">Leave it empty to show the amount. Numbers here grow with the batch.</p></div>
+    <label class="check"><input type="checkbox" id="ln-r" ${l.rough ? 'checked' : ''}><span>Only remind me. For garnishes, oils and seasoning that don't need counting.</span></label>
+    <button class="btn btn-primary" onclick="saveLine('${id}')">Save</button><div class="offer-b"><button class="link danger" onclick="closeModal('m-line');deleteRecIng('${id}').then(loadMake)">Remove from recipe</button></div>`;
+  lineCut(base); showModal('m-line');
+}
+function lineCut(base) {
+  const v = $id('ln-u').value, c = v.startsWith('cut:') ? cutOf(v.slice(4)) : null, one = { piece: 'One', bunch: 'One bunch', liter: 'One litre' }[base] || 'One ' + base;
+  $id('ln-cut').innerHTML = c || v === 'new' ? `<div class="field-row"><div class="field"><label for="ln-per">${one} gives</label><input type="text" inputmode="decimal" id="ln-per" value="${c ? +c.per : ''}" placeholder="36"></div><div class="field"><label for="ln-name">Of what</label><input type="text" id="ln-name" value="${c ? esc(c.name) : ''}" placeholder="sticks"></div></div>${c ? '<p class="hint" style="margin:-6px 0 12px">Changing this updates every dish that uses it.</p>' : ''}` : '';
+}
+async function saveLine(id) {
+  const l = D.ingredients.find(x => x.id === id), v = $id('ln-u').value, rough = $id('ln-r').checked, a = num($id('ln-a').value), say = $id('ln-say').value.trim() || null;
+  if (Number.isNaN(a) || (a == null && !rough)) { toast('Write the amount as a number.', true); return; }
+  const row = { say, rough, cut_id: null, cut_qty: null, amount: a, unit: v };
+  try {
+    if (v === 'new' || v.startsWith('cut:')) {
+      const per = num($id('ln-per').value), name = $id('ln-name').value.trim(); if (!(per > 0) || !name) { toast('Write how many you get, and of what.', true); return; }
+      let cid = v.slice(4);
+      if (v === 'new') cid = (await must(db.from('kos_cuts').insert({ ingredient_id: l.ingredient_id, name, per }).select().single())).id;
+      else { const c = cutOf(cid); if (+c.per !== per || c.name !== name) await must(db.from('kos_cuts').update({ per, name }).eq('id', cid)); }
+      Object.assign(row, { cut_id: cid, cut_qty: a, unit: l.ingredients.unit, amount: a == null ? null : a / per });
+    } else if (!l.component_id) { const b = l.ingredients?.unit, s = subUnit[b]; if (s && v === s[0]) { row.unit = b; row.amount = a == null ? null : a / s[1]; } }
+    await must(db.from('recipe_ingredients').update(row).eq('id', id));
+  } catch (e) { return; }
+  closeModal('m-line'); await loadCuts(); Object.assign(l, row); renderRecDetail(); loadMake(); if (S.staff) fetchStatus().catch(() => {});
+}
+
+// extra fields when you edit a recipe
+function recExtra(r) {
+  const comp = r.type === 'component', v = k => r[k] == null ? '' : +r[k];
+  $id('rec-extra').innerHTML = comp ? `<div class="field-row"><div class="field"><label for="rx-step">Smallest batch</label><select id="rx-step">${opts([['1', 'Whole batch'], ['0.5', 'Half a batch'], ['0.25', 'A quarter']], String(+(r.batch_step || 1)))}</select></div><div class="field"><label for="rx-aside">Keep aside per batch</label><input type="text" inputmode="decimal" id="rx-aside" value="${v('keep_aside')}" placeholder="0"></div></div>
+    <div class="field"><label for="rx-for">Kept aside for</label><input type="text" id="rx-for" value="${esc(r.keep_aside_for || '')}" placeholder="avocado toast"></div>
+    <div class="field-row"><div class="field"><label for="rx-fr">Days in fridge</label><input type="text" inputmode="numeric" id="rx-fr" value="${v('keep_fridge')}"></div><div class="field"><label for="rx-fz">Days in freezer</label><input type="text" inputmode="numeric" id="rx-fz" value="${v('keep_freezer')}"></div></div>`
+    : `<label class="check"><input type="checkbox" id="rx-plate" ${r.per_plate ? 'checked' : ''}><span>The amounts are for one plate. Tick it only when every line is.</span></label>`;
+}
+// null when something is filled in wrong
+function readRecExtra() {
+  if ($id('rx-plate')) { const p = $id('rx-plate').checked; return p ? { per_plate: true, portions: 1, yield_unit: 'portions' } : { per_plate: false }; }
+  if (!$id('rx-step')) return {};
+  const day = k => { const t = $id(k).value.trim(); return t === '' ? null : whole(t, 3650) ?? NaN; }, o = { batch_step: +$id('rx-step').value, keep_aside: num($id('rx-aside').value), keep_aside_for: $id('rx-for').value.trim() || null, keep_fridge: day('rx-fr'), keep_freezer: day('rx-fz') };
+  if ([o.keep_aside, o.keep_fridge, o.keep_freezer].some(Number.isNaN)) { toast('Write amounts and days as numbers.', true); return null; }
+  return o;
+}
+const recPills = r => [r.per_plate ? 'For one plate' : '', r.type === 'component' && +r.batch_step < 1 ? `Can be made by the ${+r.batch_step === 0.5 ? 'half' : 'quarter'}` : '', +r.keep_aside ? `${wq(r.keep_aside, r.yield_unit)} kept aside${r.keep_aside_for ? ' for ' + esc(r.keep_aside_for) : ''}` : '', r.keep_fridge ? `${r.keep_fridge} days in the fridge` : '', r.keep_freezer ? `${r.keep_freezer} days in the freezer` : ''].filter(Boolean).map(t => `<span class="rec-meta-pill">${t}</span>`).join('');
+
+// recipes kept in the back
+const hiddenCount = () => S.recipes.filter(r => r.hidden && (S.recType === 'events' ? r.event_course : r.type === recKind())).length;
+const hiddenChip = () => { const n = hiddenCount(); return n || S.recCat === 'hidden' ? `<button class="chip ${S.recCat === 'hidden' ? 'active' : ''}" onclick="setRecCat('hidden')">Hidden ${n}</button>` : ''; };
+const hideBtn = r => `<button class="pantry-act-btn" aria-label="${r.hidden ? 'Show' : 'Hide'} ${esc(r.name)}" onclick="event.stopPropagation();hideRec('${r.id}',${!r.hidden})">${r.hidden ? 'Show again' : 'Hide'}</button>`;
+async function hideRec(id, on) {
+  const r = S.recipes.find(x => x.id === id); try { await must(db.from('recipes').update({ hidden: on }).eq('id', id)); } catch (e) { return; }
+  r.hidden = on; if (!hiddenCount() && S.recCat === 'hidden') S.recCat = 'all';
+  renderRecChips(); renderRec(); toast(on ? `${r.name} is hidden. Find it under Hidden.` : `${r.name} is back in your lists.`);
+}
 
 // ═══════════════════════════════════════════
 // TEAM LOGINS — names and passwords for the prep app
@@ -3219,7 +3355,7 @@ async function openAccess(chefId) {
     <button class="btn btn-ghost" style="margin-top:14px" onclick="closeModal('m-access')">Done</button>`;
   renderAccess(); showModal('m-access');
 }
-const accList = () => { const q = normSearch($id('acc-q').value); return S.recipes.filter(r => r.type === S.accType && normSearch(r.name).includes(q)); };
+const accList = () => { const q = normSearch($id('acc-q').value); return S.recipes.filter(r => r.type === S.accType && !r.hidden && normSearch(r.name).includes(q)); };
 const sw = (on, label, act) => `<label class="sw"><input type="checkbox" role="switch" aria-label="${esc(label)}" ${on ? 'checked' : ''} onchange="${act}"><span></span></label>`;
 function renderAccess() {
   document.querySelectorAll('[data-at]').forEach(b => b.classList.toggle('active', b.dataset.at === S.accType));
