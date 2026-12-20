@@ -365,7 +365,7 @@ main { flex: 1; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling
 .ev-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; } .ev-head h2 { font-size: 22px; font-weight: 600; line-height: 1.25; margin: 2px 0; overflow-wrap: anywhere; } .ev-note { font-size: 13.5px; line-height: 1.5; margin-top: 8px; white-space: pre-line; }
 .ev-counts { display: flex; gap: 10px; margin: 14px 0 4px; } .ev-n { flex: 1; min-width: 0; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); padding: 9px 10px; } .ev-n > span { display: block; font-size: 12px; color: var(--text-2); padding-bottom: 5px; } .ev-n .st-in { justify-content: space-between; }
 .ev-c { font-size: 13px; font-weight: 600; color: var(--green); margin: 20px 0 4px; } .ev-row { display: flex; align-items: center; gap: 10px; border-top: 1px solid var(--border); padding: 9px 0; } .ev-c + .ev-row { border-top: none; }
-.ev-q { flex-shrink: 0; text-align: center; } .ev-q small { font-size: 11.5px; color: var(--text-2); } .ev-q .qty-btn, .ev-n .qty-btn { width: 38px; height: 38px; border: 1px solid var(--border); background: var(--surface-2); } .ev-q input, .ev-n input { width: 44px; height: 38px; min-width: 0; padding: 0; text-align: center; font: 500 16px 'DM Sans',sans-serif; border: none; background: none; color: var(--text); } .ev-n input { flex: 1; } .ev-row .pantry-act-btn { min-height: 36px; flex-shrink: 0; } .link.danger { color: var(--red); }
+.ev-q { flex-shrink: 0; text-align: center; } .ev-q small { font-size: 11.5px; color: var(--text-2); } .ev-q .qty-btn, .ev-n .qty-btn { width: 38px; height: 38px; border: 1px solid var(--border); background: var(--surface-2); } .ev-q input, .ev-n input { width: 44px; height: 38px; min-width: 0; padding: 0; text-align: center; font: 500 16px 'DM Sans',sans-serif; border: none; background: none; color: var(--text); } .ev-n input { flex: 1; } .ev-each .qty-btn { width: 40px; height: 44px; background: var(--surface-2); border: 1px solid var(--border); } .field .ev-each input { flex: 1; min-width: 0; text-align: center; padding-left: 4px; padding-right: 4px; } .ev-row .pantry-act-btn { min-height: 36px; flex-shrink: 0; } .link.danger { color: var(--red); }
 #toast { position: fixed; left: 50%; top: calc(env(safe-area-inset-top, 0px) + 10px); width: max-content; transform: translate(-50%, -20px); opacity: 0; pointer-events: none; background: var(--text); color: var(--surface); padding: 10px 16px; border-radius: var(--r); font-size: 13.5px; max-width: 88vw; z-index: 300; transition: .2s; } #toast.on { opacity: 1; transform: translate(-50%, 0); } #toast.bad { background: var(--red); }
 
 /* ── LOGIN SCREEN ───────────────────────── */
@@ -3008,11 +3008,11 @@ function drow(label, value) {
 // ═══════════════════════════════════════════
 const COURSES = [['welcome', 'Welcome snacks'], ['cold', 'Cold starters'], ['hot', 'Hot starters'], ['mains', 'Mains'], ['sides', 'Sides'], ['desserts', 'Desserts'], ['kids', 'Kids'], ['late', 'Late night']];
 const courseName = c => (COURSES.find(x => x[0] === c) || [, 'Other'])[1];
-const SERVES = [['shared', 'Shared plate'], ['person', 'One each'], ['platter', 'Platter']];
+const SERVES = [['shared', 'Shared plate'], ['person', 'For each guest'], ['platter', 'Platter']];
 Object.assign(S, { events: [], evItems: [], ev: null, evPast: false });
 const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
-const serveUnit = (i, n) => ({ shared: 'plate', person: 'portion', platter: 'platter' }[i.serve] + (n === 1 ? '' : 's'));
-const serveTxt = i => i.serve === 'shared' ? `1 plate for ${+i.per} guests` : i.serve === 'platter' ? 'Platter' : i.course === 'kids' ? '1 for each child' : i.course === 'mains' ? 'Split between the mains' : '1 each';
+const serveUnit = (i, n) => ({ shared: 'plate', person: +i.per_guest > 1 ? 'piece' : 'portion', platter: 'platter' }[i.serve] + (n === 1 ? '' : 's'));
+const serveTxt = i => i.serve === 'shared' ? `1 plate for ${+i.per} guests` : i.serve === 'platter' ? 'Platter' : i.course === 'kids' ? `${+i.per_guest} for each child` : i.course === 'mains' ? 'Split between the mains' + (+i.per_guest > 1 ? `, ${+i.per_guest} each` : '') : +i.per_guest > 1 ? `${+i.per_guest} for each guest` : '1 each';
 const dLong = iso => new Date(iso + 'T12:00').toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'long', year: 'numeric' });
 const daysTo = iso => Math.round((new Date(iso + 'T12:00') - new Date(dayISO() + 'T12:00')) / 864e5);
 const away = iso => { const n = daysTo(iso); return n < 0 ? 'Past' : n === 0 ? 'Today' : n === 1 ? 'Tomorrow' : n < 60 ? `In ${n} days` : `In ${Math.round(n / 30.4)} months`; };
@@ -3125,8 +3125,12 @@ async function deleteEvent(id) {
 
 // one dish at one event
 const opts = (list, cur) => list.map(([v, t]) => `<option value="${v}" ${v === cur ? 'selected' : ''}>${t}</option>`).join('');
+// one amount next to "Served as": guests per shared plate, or pieces per guest
+const amtField = (p, serve, per, each) => serve === 'platter' ? '' : serve === 'shared' ? `<label for="${p}-per">Guests per plate</label><input type="text" inputmode="decimal" id="${p}-per" value="${+per || 4}">`
+  : `<label for="${p}-each">Pieces per guest</label><div class="st-in ev-each"><button type="button" class="qty-btn" aria-label="Fewer per guest" onclick="stepEach('${p}',-1)">−</button><input type="text" inputmode="decimal" id="${p}-each" value="${+each || 1}" onfocus="this.select()"><button type="button" class="qty-btn" aria-label="More per guest" onclick="stepEach('${p}',1)">+</button></div>`;
+function stepEach(p, d) { const el = $id(p + '-each'); el.value = Math.min(20, Math.max(1, (num(el.value) || 1) + d)); }
 const serveFields = (p, i) => `<div class="field"><label for="${p}-course">Course</label><select id="${p}-course">${opts(COURSES, i.course)}</select></div>
-    <div class="field-row"><div class="field"><label for="${p}-serve">Served as</label><select id="${p}-serve" onchange="$id('${p}-per-w').style.visibility=this.value==='shared'?'':'hidden'">${opts(SERVES, i.serve)}</select></div><div class="field" id="${p}-per-w" style="${i.serve === 'shared' ? '' : 'visibility:hidden'}"><label for="${p}-per">Guests per plate</label><input type="text" inputmode="decimal" id="${p}-per" value="${+i.per || 4}"></div></div>`;
+    <div class="field-row"><div class="field"><label for="${p}-serve">Served as</label><select id="${p}-serve" onchange="$id('${p}-amt').innerHTML=amtField('${p}',this.value)">${opts(SERVES, i.serve)}</select></div><div class="field" id="${p}-amt">${amtField(p, i.serve, i.per, i.per_guest)}</div></div>`;
 async function openDish(id) {
   await evFlush(); const i = S.evItems.find(x => x.id === id); if (!i) return; const r = S.recipes.find(x => x.id === i.recipe_id);
   $id('dish-body').innerHTML = `<div class="modal-title">${esc(i.title)}</div>${i.qty_from !== 'auto' ? `<div class="tip">${i.qty} ${serveUnit(i, +i.qty)}, ${i.qty_from === 'hand' ? 'set by you' : 'from the sheet'}. It stays when the guests change.<br><button class="link" onclick="autoQty('${id}')">Use the suggested amount</button></div>` : ''}
@@ -3137,8 +3141,13 @@ async function openDish(id) {
     <div class="offer-b" style="justify-content:space-between;margin-top:8px">${r ? `<button class="link" onclick="closeModal('m-dish');openRecDetail('${r.id}')">Open recipe</button>` : '<span></span>'}<button class="link danger" onclick="removeDish('${id}')">Remove from event</button></div>`;
   showModal('m-dish');
 }
-function readServe(p) { const v = { course: $id(p + '-course').value, serve: $id(p + '-serve').value, per: num($id(p + '-per').value) }; if (v.serve !== 'shared') v.per = v.per >= 1 ? v.per : 4; if (!(v.per >= 1)) { toast('Write how many guests share one plate.', true); return null; } return v; }
-async function saveDish(id) { const v = readServe('di'); if (!v) return; const b = $id('di-before').value; v.prep_before = b === '' ? null : +b; v.note = $id('di-note').value.trim() || null; if (await evDo(() => must(db.from('kos_event_items').update(v).eq('id', id)))) closeModal('m-dish'); }
+function readServe(p) {
+  const v = { course: $id(p + '-course').value, serve: $id(p + '-serve').value }, per = $id(p + '-per'), each = $id(p + '-each');
+  if (per) { v.per = num(per.value); if (!(v.per >= 1)) { toast('Write how many guests share one plate.', true); return null; } }
+  if (each) { v.per_guest = num(each.value); if (!(v.per_guest >= 1 && v.per_guest <= 20)) { toast('Write 1 to 20 pieces per guest.', true); return null; } }
+  return v;
+}
+async function saveDish(id) { const v = readServe('di'); if (!v) return; const b = $id('di-before').value; v.prep_before = b === '' ? null : +b; v.note = $id('di-note').value.trim() || null; const i = S.evItems.find(x => x.id === id); if (v.serve !== i.serve || (v.per && v.per !== +i.per) || (v.per_guest && v.per_guest !== +i.per_guest)) v.qty_from = 'auto'; if (await evDo(() => must(db.from('kos_event_items').update(v).eq('id', id)))) closeModal('m-dish'); }
 async function autoQty(id) { if (await evDo(() => must(db.from('kos_event_items').update({ qty_from: 'auto' }).eq('id', id)))) closeModal('m-dish'); }
 async function removeDish(id) { const i = S.evItems.find(x => x.id === id); if (!confirm(`Remove ${i.title} from this event?`)) return; if (await evDo(() => must(db.from('kos_event_items').delete().eq('id', id)))) closeModal('m-dish'); }
 
@@ -3169,19 +3178,19 @@ const recKind = () => ({ components: 'component', events: 'event' }[S.recType] |
 function renderEvMenu() {
   let l = evMenu().filter(r => S.recCat === 'all' || r.event_course === S.recCat); if (S.recQ) { const q = normSearch(S.recQ); l = l.filter(r => normSearch(r.name).includes(q)); }
   $id('rec-count').textContent = l.length; let c = '';
-  $id('rec-list').innerHTML = l.map(r => `${c !== r.event_course && (c = r.event_course) ? `<h3 class="ev-c">${courseName(c)}</h3>` : ''}<div class="ev-row"><button class="st-main" onclick="openRecDetail('${r.id}')"><span class="st-name">${esc(r.name)}</span>${r.type === 'event' ? '' : `<span class="st-sub">Same recipe as in ${r.type === 'component' ? 'Components' : 'Dishes'}</span>`}</button><button class="pantry-act-btn" aria-label="How ${esc(r.name)} is served" onclick="openEvRec('${r.id}')">${r.event_serve === 'shared' ? `Shared by ${+r.event_per}` : r.event_serve === 'platter' ? 'Platter' : 'One each'}</button></div>`).join('') || '<div class="empty"><p>No event dishes here.</p></div>';
+  $id('rec-list').innerHTML = l.map(r => `${c !== r.event_course && (c = r.event_course) ? `<h3 class="ev-c">${courseName(c)}</h3>` : ''}<div class="ev-row"><button class="st-main" onclick="openRecDetail('${r.id}')"><span class="st-name">${esc(r.name)}</span>${r.type === 'event' ? '' : `<span class="st-sub">Same recipe as in ${r.type === 'component' ? 'Components' : 'Dishes'}</span>`}</button><button class="pantry-act-btn" aria-label="How ${esc(r.name)} is served" onclick="openEvRec('${r.id}')">${r.event_serve === 'shared' ? `Shared by ${+r.event_per}` : r.event_serve === 'platter' ? 'Platter' : +r.event_each > 1 ? `${+r.event_each} per guest` : 'One each'}</button></div>`).join('') || '<div class="empty"><p>No event dishes here.</p></div>';
 }
 function openEvRec(id) {
   const r = id ? S.recipes.find(x => x.id === id) : null;
   $id('evrec-body').innerHTML = `<div class="modal-title">${r ? esc(r.name) : 'New event dish'}</div>${r ? '' : '<div class="field"><label for="er-name">Name</label><input type="text" id="er-name" oninput="evRecHits()"><div id="er-hits"></div></div>'}
-    ${serveFields('er', { course: r?.event_course || (S.recCat === 'all' ? 'cold' : S.recCat), serve: r?.event_serve || 'shared', per: r?.event_per })}
+    ${serveFields('er', { course: r?.event_course || (S.recCat === 'all' ? 'cold' : S.recCat), serve: r?.event_serve || 'shared', per: r?.event_per, per_guest: r?.event_each })}
     <p class="hint" style="margin-bottom:12px">Used when you add the dish to an event. Events you already made don't change.</p>
     <button class="btn btn-primary" onclick="saveEvRec('${id || ''}')">Save</button>${r && r.type !== 'event' ? `<div class="offer-b"><button class="link" onclick="offEvRec('${id}')">Take off the event menu</button></div>` : r ? `<div class="offer-b"><button class="link danger" onclick="closeModal('m-evrec');deleteRec('${id}',S.recipes.find(x=>x.id==='${id}').name)">Delete dish</button></div>` : ''}`;
   showModal('m-evrec');
 }
 function evRecHits() { const q = normSearch($id('er-name').value); $id('er-hits').innerHTML = q.length < 3 ? '' : S.recipes.filter(r => !r.event_course && normSearch(r.name).includes(q)).slice(0, 4).map(r => `<button class="link" onclick="openEvRec('${r.id}')">Use your recipe “${esc(r.name)}”</button>`).join('<br>'); }
 async function saveEvRec(id) {
-  const s = readServe('er'); if (!s) return; const v = { event_course: s.course, event_serve: s.serve, event_per: s.per };
+  const s = readServe('er'); if (!s) return; const v = { event_course: s.course, event_serve: s.serve }; if (s.per) v.event_per = s.per; if (s.per_guest) v.event_each = s.per_guest;
   if (!id) { v.name = $id('er-name').value.trim(); if (!v.name) { toast('Give the dish a name.', true); return; } v.type = 'event'; v.event_pos = 99; }
   try { await must(id ? db.from('recipes').update(v).eq('id', id) : db.from('recipes').insert(v)); } catch (e) { return; }
   closeModal('m-evrec'); await loadRec();
