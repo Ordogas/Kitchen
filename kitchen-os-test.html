@@ -378,7 +378,7 @@ main { flex: 1; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling
 .wx { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; margin: 4px 0 8px; } .wx > div { flex: 1 0 46px; text-align: center; padding: 7px 2px; border-radius: var(--r-sm); } .wx > .op { background: var(--green-light); } .wx b { display: block; font-size: 17px; font-weight: 600; } .wx small { display: block; font-size: 11.5px; line-height: 1.35; color: var(--text-2); } .wx .mm { color: var(--blue); } .td a { color: inherit; white-space: nowrap; }
 .pk-top { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; } .pk-top b { font-size: 15px; font-weight: 600; min-width: 70px; text-align: center; } .pk-top .qty-btn { width: 38px; height: 38px; border: 1px solid var(--border); background: var(--surface-2); } .pk-s { padding: 12px 0; border-top: 1px solid var(--border); } .pk-s h4 { font-size: 15.5px; font-weight: 600; margin-bottom: 4px; } .pk-h { background: var(--amber-light); color: var(--amber); border-radius: var(--r-sm); padding: 7px 10px; font-size: 14px; font-weight: 600; margin: 5px 0; } .pk-d { font-size: 14.5px; line-height: 1.5; white-space: pre-line; margin-top: 6px; }
 .pk-i { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 6px 0; font-size: 15px; border-bottom: 1px solid var(--surface-2); } .pk-i > span, .pk-i .link { min-width: 0; text-align: left; font-size: 15px; overflow-wrap: anywhere; } .pk-i .link { padding: 4px 0; } .pk-i b { font-weight: 600; text-align: right; max-width: 55%; } .pk-i small { display: block; font-weight: 400; font-size: 12px; color: var(--text-2); } #m-peek .modal { padding-bottom: 0; } .pk-f { position: sticky; bottom: 0; background: var(--surface); padding: 12px 0 calc(16px + env(safe-area-inset-bottom, 0px)); margin-top: 0; }
-.need .st-in span { overflow: hidden; text-overflow: ellipsis; } #stock-chips, .pantry-row .st-act, .sug .st-row:has(.ord) { flex-wrap: wrap; } .need .st-in input { flex: 1 1 34px; } .stock-wk { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 0 18px 8px; font-size: 13px; color: var(--text-2); } .st-h { font-size: 15px; font-weight: 600; margin: 10px 2px 2px; } .st-h span { color: var(--text-2); font-weight: 400; }
+.need .st-in span { overflow: hidden; text-overflow: ellipsis; } #stock-chips, .pantry-row .st-act, .sug .st-row:has(.ord) { flex-wrap: wrap; } .need .st-in input { flex: 1 1 34px; } .tap-q { flex-shrink: 0; } .tap-q input { width: 64px; height: 40px; text-align: center; } .tap-q span { min-width: 34px; font-size: 13px; } #taps-body .del-btn { width: 36px; height: 36px; flex-shrink: 0; } .stock-wk { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 0 18px 8px; font-size: 13px; color: var(--text-2); } .st-h { font-size: 15px; font-weight: 600; margin: 10px 2px 2px; } .st-h span { color: var(--text-2); font-weight: 400; }
 .go-stock { display: flex; justify-content: space-between; align-items: center; gap: 12px; width: 100%; min-height: 58px; margin-top: 18px; padding: 10px 14px; text-align: left; background: var(--green-light); border: none; border-radius: var(--r); font-family: inherit; color: var(--text); cursor: pointer; } .go-stock b { display: block; font-size: 16px; font-weight: 600; } .go-stock small { font-size: 13px; color: var(--text-2); } .go-stock i { font-style: normal; font-size: 14px; font-weight: 500; color: var(--green); white-space: nowrap; }
 .need-d { margin-top: 14px; } .need-d summary { min-height: 40px; padding: 10px 2px; font-size: 14.5px; font-weight: 500; color: var(--green); cursor: pointer; }
 .por-tip { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 9px; padding: 8px 10px; background: var(--amber-light); border-radius: var(--r-sm); font-size: 13.5px; } .por-x { display: block; padding: 6px 0 2px; } .por.slim { display: flex; align-items: center; gap: 6px 12px; flex-wrap: wrap; } .por.slim .por-t { flex: 1 1 0; min-width: 0; } .por.slim .por-b { padding: 0; } .por.slim .por-f > span { display: none; } .por.slim .por-tip { width: 100%; margin: 0; } .por.moved .por-f:first-child input { color: var(--amber); }
@@ -641,6 +641,7 @@ main { flex: 1; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling
 <div class="overlay" id="m-menu"><div class="modal"><div class="modal-handle"></div><div id="menu-body"></div></div></div>
 <div class="overlay" id="m-peek"><div class="modal"><div class="modal-handle"></div><div id="peek-body"></div></div></div>
 <div class="overlay" id="m-special"><div class="modal"><div class="modal-handle"></div><div id="special-body"></div></div></div>
+<div class="overlay" id="m-taps"><div class="modal"><div class="modal-handle"></div><div id="taps-body"></div></div></div>
 <div id="toast" role="status"></div>
 
 <!-- ADD / EDIT CHEF -->
@@ -818,8 +819,11 @@ main { flex: 1; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling
       <div class="field">
         <label>Scale</label>
         <select id="prep-scale">
+          <option value="0.5">½×</option>
           <option value="1">1×</option>
+          <option value="1.5">1½×</option>
           <option value="2">2×</option>
+          <option value="3">3×</option>
           <option value="4">4×</option>
           <option value="8">8×</option>
         </select>
@@ -2047,7 +2051,7 @@ async function fetchStatus() {
 }
 async function loadPantry() {
   if (!S.status.length) $id('pantry-ing-list').innerHTML = '<div class="loading">Loading…</div>';
-  await Promise.all([fetchStatus(), loadComps().then(compNeeds), loadOffers()]);
+  await Promise.all([fetchStatus(), loadComps().then(compNeeds), loadOffers(), loadTaps()]);
   renderStock();
 }
 function setStockType(t) { S.stockType = t; renderStock(); }
@@ -2065,7 +2069,7 @@ function renderStock() {
   const q = normSearch($id('pantry-ing-search').value), keep = (nm, state) => q ? normSearch(nm).includes(q) : S.stockView === 'act' ? ACT.includes(state) : S.stockView === 'use' ? state !== 'idle' : true;
   const cs = C.filter(c => keep(c.name, compState(c))).sort((a, b) => ORDER[compState(a)] - ORDER[compState(b)] || a.name.localeCompare(b.name, 'lt')), is = I.filter(x => keep(x.name, x.state)).sort((a, b) => ORDER[a.state] - ORDER[b.state] || a.name.localeCompare(b.name, 'lt'));
   const gaps = [...S.gaps, ...S.planGap.map(g => `${g} has no plate recipe yet`)];
-  $id('stock-gaps').innerHTML = gaps.length ? `<details class="gaps"><summary>${gaps.length} planned ${gaps.length > 1 ? 'items' : 'item'} can't be calculated yet</summary>${gaps.map(g => `<div>${esc(g)}</div>`).join('')}</details>` : '';
+  $id('stock-gaps').innerHTML = (S.taps.length ? `<div class="pad"><button class="note" style="width:100%" onclick="openTaps()">${plural(S.taps.length, 'widget update')} to confirm</button></div>` : '') + (gaps.length ? `<details class="gaps"><summary>${gaps.length} planned ${gaps.length > 1 ? 'items' : 'item'} can't be calculated yet</summary>${gaps.map(g => `<div>${esc(g)}</div>`).join('')}</details>` : '');
   const empty = q ? 'Nothing with that name.' : S.stockView === 'act' && n(x => x !== 'idle') ? 'All good. Nothing to make, order or count.' : 'Nothing is tracked yet.<br>Plan portions, or open <b>Everything</b> and set a weekly minimum.';
   const head = (t, a) => S.stockType === 'all' ? `<h3 class="st-h">${t} <span>${a.length}</span></h3>` : '';
   $id('pantry-ing-list').innerHTML = (cs.length ? head('Components', cs) + cs.map(compRow).join('') : '') + (is.length ? head('Ingredients', is) + is.map(stockRow).join('') : '') || `<div class="empty"><p>${empty}</p></div>`;
@@ -2231,7 +2235,7 @@ async function saveComp(id, input) {
 }
 function openCompStock(id) {
   const c = S.comps.find(x => x.id === id), u = unitTxt(c.yield_unit), r = cRow(c), b = cBatches(c), miss = cNeed(c) - (+c.in_stock || 0);
-  $id('stock-body').innerHTML = `<div class="modal-title" style="margin-bottom:4px">${esc(c.name)}</div><p class="hint" style="margin-bottom:14px">${c.counted_at ? 'Last counted ' + new Date(c.counted_at).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }) : 'Not counted yet'}${c.portions ? ` · 1 batch is ${wq(c.portions, c.yield_unit)}` : ''}${c.keep_fridge ? ` · ${plural(c.keep_fridge, 'day')} in the fridge` : ''}${c.keep_freezer ? ` · ${plural(c.keep_freezer, 'day')} in the freezer` : ''}</p>
+  $id('stock-body').innerHTML = `<div class="modal-title" style="margin-bottom:4px">${esc(c.name)}</div><p class="hint" style="margin-bottom:14px">${c.counted_at ? 'Last counted ' + new Date(c.counted_at).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }) : c.in_stock != null ? 'From finished prep, not counted yet' : 'Not counted yet'}${c.portions ? ` · 1 batch is ${wq(c.portions, c.yield_unit)}` : ''}${c.keep_fridge ? ` · ${plural(c.keep_fridge, 'day')} in the fridge` : ''}${c.keep_freezer ? ` · ${plural(c.keep_freezer, 'day')} in the freezer` : ''}</p>
     <div class="field-row"><div class="field"><label for="cd-stock">In stock (${esc(u)})</label><input id="cd-stock" inputmode="decimal" autocomplete="off" value="${c.in_stock == null ? '' : +c.in_stock}"></div><div class="field"><label for="cd-min">Always keep at least</label><input id="cd-min" inputmode="decimal" autocomplete="off" value="${c.week_min == null ? '' : +c.week_min}"></div></div>
     <button class="btn btn-primary" onclick="saveCompDetail('${id}')">Save</button>
     <div class="eqs"><div class="eq"><span>Portions and events<small>${wName()}</small></span><b>${r ? wq(r.need, c.yield_unit) : '0'}</b></div><div class="eq"><span>In stock</span><b>− ${wq(c.in_stock || 0, c.yield_unit)}</b></div><div class="eq total"><span>${r?.problem ? esc(r.problem) : b ? `Make ${batchTxt(b)}` : miss > 0 ? 'Short' : 'Enough'}</span><b>${miss > 0 ? wq(miss, c.yield_unit) : ''}</b></div></div>
@@ -2242,6 +2246,11 @@ async function saveCompDetail(id) {
   const a = num($id('cd-stock').value), m = num($id('cd-min').value), c = S.comps.find(x => x.id === id); if ([a, m].some(Number.isNaN)) { toast('Please check the numbers.', true); return; }
   const row = { week_min: m }; if ((a == null) !== (c.in_stock == null) || +a !== +c.in_stock) row.in_stock = a;
   try { await putComp(id, row); closeModal('m-stock'); toast('Saved'); } catch (e) {}
+}
+// a ticked task moves stock in the database; say what changed
+async function doneToast(id, title) {
+  let t; try { t = await must(db.from('prep_list').select('stock_moves,recipes(id,name,yield_unit)').eq('id', id).single()); } catch (e) { return; }
+  const m = (t?.stock_moves || []).find(x => x.made); toast(m ? `${title} done. ${wq(m.q, t.recipes.yield_unit)} added to stock` : `${title} done`);
 }
 async function prepComp(id) {
   const c = S.comps.find(x => x.id === id);
@@ -2678,7 +2687,7 @@ function renderPrep() {
             <div class="task-content" onclick="${hasSteps?`toggleStepExpand('${t.id}')`:''}" style="${hasSteps?'':'cursor:default'}">
               <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
                 <div class="task-title ${done?'done':''}">${esc(t.title)}</div>
-                ${(t.scale&&t.scale>1)?`<span class="scale-badge">${t.scale}×</span>`:''}
+                ${(t.scale&&+t.scale!==1)?`<span class="scale-badge">${nice(+t.scale)}×</span>`:''}
               </div>
               <div style="margin-top:4px">
                 <select class="chef-select-inline" id="chef-sel-${t.id}" onchange="reassignChef('${t.id}',this.value)">
@@ -2764,8 +2773,9 @@ async function toggleTask(id, cur) {
   const next = cur==='done' ? 'pending' : 'done';
   const t = S.prepTasks.find(x => x.id === id);
   if (t) { t.status = next; renderPrep(); }
-  const { error } = await db.from('prep_list').update({ status: next }).eq('id', id);
-  if (error && t) { t.status = cur; renderPrep(); }
+  const { error } = await db.from('prep_list').update({ status: next, done_at: next === 'done' ? new Date().toISOString() : null }).eq('id', id);
+  if (error) { if (t) { t.status = cur; renderPrep(); } toast('Not saved: ' + error.message, true); return; }
+  fetchStatus().catch(() => {}); if (next === 'done') doneToast(id, t?.title || 'Task'); else toast('Back on the list, stock put back');
   // When marking done, auto-mark all steps complete in session
   if (next === 'done' && t?.recipe_id) {
     const steps = S.prepStepTimings.filter(s => s.recipe_id === t.recipe_id);
@@ -2801,7 +2811,7 @@ async function savePrepTask() {
   const titleEl  = document.getElementById('prep-title');
   const recipeId = titleEl.dataset.recId || null;
   const chefId   = document.getElementById('prep-chef-id').value || null;
-  const scale    = parseInt(document.getElementById('prep-scale').value) || 1;
+  const scale    = parseFloat(document.getElementById('prep-scale').value) || 1;
   // Auto-suggest chef from favorite if not manually set
   let finalChefId = chefId;
   if (!finalChefId && recipeId) {
@@ -3379,6 +3389,59 @@ async function hideRec(id, on) {
 }
 
 // ═══════════════════════════════════════════
+// WIDGET UPDATES: taps from the iPhone widget, waiting for a yes
+// ═══════════════════════════════════════════
+Object.assign(S, { taps: [], tapQ: {} });
+async function loadTaps() { S.taps = await must(db.from('kos_widget_taps').select('*').order('created_at'), "Couldn't load widget updates") || []; }
+const tapLast = () => new Date(S.taps.at(-1).created_at).toLocaleString('en-GB', { weekday: 'short', hour: '2-digit', minute: '2-digit' });
+const tapsTxt = () => { const n = w => S.taps.filter(t => t.what === w).length, p = [[n('have'), 'have'], [n('order'), 'to order'], [n('prep'), 'to prep']].filter(x => x[0]); return p.map(([c, l]) => `${c} ${l}`).join(', '); };
+// one waiting tap, with the amount it would write
+function tapLine(t) {
+  if (t.ingredient_id) {
+    const x = st(t.ingredient_id); if (!x) return null; if (t.what === 'have') return { t, name: x.name, unit: unitTxt(x.unit), q: +Math.max(+x.in_stock || 0, +x.need_w1 || 0).toFixed(3), say: 'In stock' };
+    const l = line(+x.short > 0 ? x : { ...x, short: +x.need_w1 || 1 }), q = l.packs || l.amt; return { t, x, o: l.o, packs: !!l.packs, name: x.name, unit: l.packs ? `× ${qty(l.o.pack_size, x.unit)}` : unitTxt(x.unit), q, say: 'Order', sub: +x.on_order > 0 ? `${qty(x.on_order, x.unit)} already in orders` : l.o ? sup(l.o.supplier_id)?.name : 'No supplier yet' };
+  }
+  const c = S.comps.find(k => k.id === t.recipe_id); if (!c) return null; if (t.what === 'have') return { t, name: c.name, unit: unitTxt(c.yield_unit), q: +Math.max(+c.in_stock || 0, cNeed(c, 1)).toFixed(3), say: 'In stock' };
+  return { t, c, name: c.name, unit: 'batches', q: cBatches(c) || 1, say: 'Prep today', sub: S.cprep[c.id] ? `Already in prep from ${dShort(S.cprep[c.id].day)}` : c.portions ? `1 batch is ${wq(c.portions, c.yield_unit)}` : '' };
+}
+async function openTaps() {
+  try { await Promise.all([loadTaps(), fetchStatus(), loadComps().then(compNeeds), loadOffers()]); } catch (e) { return; }
+  S.tapQ = {}; drawTaps(); showModal('m-taps');
+}
+function drawTaps() {
+  const ls = S.taps.map(tapLine).filter(Boolean), row = l => `<div class="ev-row"><div class="st-main"><span class="st-name">${esc(l.name)}</span><span class="st-sub">${esc(l.sub || (l.t.what === 'have' ? 'Enough for this week. Correct it if you counted' : ''))}</span></div>
+      <label class="st-in tap-q"><input type="text" inputmode="decimal" autocomplete="off" aria-label="${esc(l.name)} ${l.say}" value="${S.tapQ[l.t.id] ?? l.q}" onfocus="this.select()" onchange="S.tapQ['${l.t.id}']=this.value"><span>${esc(l.unit)}</span></label><button class="del-btn" aria-label="Skip ${esc(l.name)}" onclick="skipTap('${l.t.id}')">×</button></div>`;
+  const grp = (w, h) => { const a = ls.filter(l => l.t.what === w); return a.length ? `<h3 class="ev-c">${h}</h3>${a.map(row).join('')}` : ''; };
+  $id('taps-body').innerHTML = `<div class="modal-title" style="margin-bottom:4px">Widget updates</div><p class="hint" style="margin-bottom:6px">${ls.length ? 'You tapped these on the widget. Nothing changes until you confirm. × leaves one out.' : 'Nothing is waiting.'}</p>${grp('have', 'Have it: set the stock')}${grp('order', 'Add to orders')}${grp('prep', 'Add to prep, today')}
+    <div class="btn-row" style="margin-top:16px"><button class="btn btn-ghost" onclick="closeModal('m-taps')">${ls.length ? 'Later' : 'Close'}</button>${ls.length ? `<button class="btn btn-primary" id="taps-go" onclick="confirmTaps()">Confirm ${ls.length}</button>` : ''}</div>`;
+}
+async function tapGone(id) { await must(db.from('kos_widget_taps').delete().eq('id', id)); S.taps = S.taps.filter(t => t.id !== id); }
+async function skipTap(id) { try { await tapGone(id); } catch (e) { return; } drawTaps(); tapsDone(); }
+async function confirmTaps() {
+  const ls = S.taps.map(tapLine).filter(Boolean).map(l => ({ ...l, q: num(S.tapQ[l.t.id] ?? l.q) })), bad = ls.find(l => l.q == null || Number.isNaN(l.q) || (l.t.what !== 'have' && !(l.q > 0)));
+  if (bad) { toast(`Check the amount for ${bad.name}.`, true); return; }
+  const b = $id('taps-go'); b.disabled = true; let n = 0;
+  try {
+    // each one is written and then leaves the list, so a lost connection never writes it twice
+    for (const l of ls) {
+      if (l.t.what === 'have') { const key = l.t.ingredient_id ? 'ingredient_id' : 'recipe_id'; await must(db.from('kos_stock').upsert({ [key]: l.t[key], in_stock: l.q, counted_at: new Date().toISOString() }, { onConflict: key })); }
+      else if (l.t.what === 'order') await must(db.from('orders').insert(orderRow(l.x, l.o, l.packs ? l.q : null, l.q)));
+      else await must(db.from('prep_list').insert({ title: l.name, recipe_id: l.t.recipe_id, scheduled_date: dayISO(), scale: l.q, status: 'pending', priority: 'normal' }));
+      await tapGone(l.t.id); n++;
+    }
+    closeModal('m-taps'); toast(`${plural(n, 'update')} saved`);
+  } catch (e) { b.disabled = false; drawTaps(); }
+  tapsDone();
+}
+function tapsDone() { if (S.section === 'today') loadToday(); else if (S.section === 'pantry') loadPantry(); }
+// links from the widget: #updates opens the list, #item=<id> opens that item in Stock
+async function openHash() {
+  const h = location.hash.slice(1); if (!/^(updates$|item=)/.test(h)) return; history.replaceState(null, '', location.pathname + location.search);
+  if (h === 'updates') { openTaps(); return; } const id = /^item=([0-9a-f-]{36})$/.exec(h)?.[1]; if (!id) return;
+  S.stockView = 'all'; S.stockType = 'all'; goTo('pantry', () => { if (st(id)) openStock(id); else if (S.comps.some(c => c.id === id)) openCompStock(id); });
+}
+addEventListener('hashchange', () => { if (S.section) openHash(); });
+// ═══════════════════════════════════════════
 // PORTIONS: plan what you'll sell, write down what you sold
 // ═══════════════════════════════════════════
 Object.assign(S, { open: [4, 5, 6, 7], por: [], pDay: null, pWeek: null, pView: 'day', pSpan: 'week', pRows: [], pGap: [], season: {}, needOpen: false });
@@ -3598,7 +3661,7 @@ async function loadToday() {
     [a, b, set, por, recs, notes, chefs] = await Promise.all([
       must(db.from('prep_list').select('*, recipes(id,name,per_plate), kos_event_items(qty)').eq('scheduled_date', t).order('created_at'), "Couldn't load prep"), must(db.from('orders').select('id,status').neq('status', 'received')),
       must(db.from('kos_settings').select('*')), must(db.from('kos_portions').select('*').gte('day', addD(t, -70)).lte('day', addD(t, 7))), must(db.from('recipes').select('*').order('name')),
-      must(db.from('kos_notes').select('*').eq('dismissed', false).order('created_at', { ascending: false }).limit(1)), must(db.from('chefs').select('*').order('name')), fetchEvents(), fetchStatus(), loadComps()]);
+      must(db.from('kos_notes').select('*').eq('dismissed', false).order('created_at', { ascending: false }).limit(1)), must(db.from('chefs').select('*').order('name')), fetchEvents(), fetchStatus(), loadComps(), loadTaps()]);
   } catch (e) { return; }
   const cfg = readSettings(set);
   S.me = cfg.my_chef || null; S.por = (por || []).map(p => ({ ...p, day: String(p.day).slice(0, 10) })); S.recipes = recs || []; S.chefs = chefs || []; S.tdTasks = a || []; S.tdOrders = (b || []).length; S.tdNote = (notes || [])[0];
@@ -3650,6 +3713,7 @@ function drawToday() {
   const at = [...mk.map(x => [x.name, x.problem || `Make ${batchTxt(x.batches)}${x.have ? `, ${wq(x.have, x.unit)} left` : ''}`, `openPeek('${x.id}',${+x.batches || 1})`, 1]), ...low.map(c => [c.name, +c.in_stock > 0 ? `${wq(c.in_stock, c.yield_unit)} left` : 'None left', `openPeek('${c.id}')`, 1]), ...out.map(x => [x.name, x.state === 'out' ? 'Out of stock' : `${qty(x.in_stock, x.unit)} left`, `openStock('${x.ingredient_id}')`, 0])];
   const sunday = w === 7 ? 'Plan the coming week today, orders go out tomorrow.' : w === 1 ? 'Orders go out today.' : '';
   if (at.length || cnt || S.tdOrders || sunday) C.at = card('Needs attention', `${sunday ? `<p>${sunday}</p>` : ''}${at.slice(0, 6).map(([n, s, f, c]) => `<button class="td-a" onclick="${f}"><span>${esc(n)}<small>${c ? 'Prep' : 'Ingredient'}</small></span><b>${esc(s)}</b></button>`).join('')}${at.length > 6 ? `<p class="hint">and ${at.length - 6} more</p>` : ''}<div class="offer-b">${cnt ? `<button class="link" onclick="S.stockType='ingredient';S.stockView='act';goTo('pantry')">${cnt} to count</button>` : ''}${S.tdOrders ? `<button class="link" onclick="orderGo('orders')">${S.tdOrders} on the order list</button>` : ''}${out.length || sunday ? `<button class="link" onclick="orderGo('suggest')">Suggested orders</button>` : ''}</div>`);
+  if (S.taps.length) C.tp = card('Widget updates', `<p class="td-sum"><b>${S.taps.length}</b> to confirm</p><p class="hint">${tapsTxt()}. Last tap ${tapLast()}</p><button class="btn btn-primary" style="margin-top:10px" onclick="openTaps()">Check and confirm</button>`);
   // my tasks, then everyone
   const mine = S.tdTasks.filter(x => x.chef_id && x.chef_id === S.me), left = mine.filter(x => x.status !== 'done'), T = x => `<div class="td-t"><button class="task-check" role="checkbox" aria-checked="false" aria-label="${esc(x.title)} done" onclick="todayTick('${x.id}')"></button><span>${esc(x.title)}${x.scale > 1 ? ` × ${x.scale}` : ''}</span>${x.recipe_id ? `<button class="pantry-act-btn" aria-label="Recipe for ${esc(x.title)}" onclick="openPeek('${x.recipe_id}',${taskF(x)})">Recipe</button>` : ''}</div>`;
   const who = S.chefs.length > 1 || !S.me ? `<label class="td-me">I am <select aria-label="I am" onchange="setMe(this.value)"><option value="">choose</option>${S.chefs.map(c => `<option value="${c.id}" ${c.id === S.me ? 'selected' : ''}>${esc(c.name)}</option>`).join('')}</select></label>` : '';
@@ -3663,7 +3727,7 @@ function drawToday() {
   const miss = last14.filter(d => S.por.some(p => p.day === d && p.planned != null) || (first && d > first && menuDishes().some(r => usual(r, d)))).filter(d => !S.por.some(p => p.day === d && p.sold != null)).sort(), s = weekSales();
   const ins = s ? [`<p class="td-sum"><b>${s.a}</b> portions, ${s.when.toLowerCase()}${s.pc != null ? `, ${s.pc === 0 ? 'the same as' : `${Math.abs(s.pc)}% ${s.pc > 0 ? 'more' : 'less'} than`} the week before` : ''}</p>`, s.top ? `<p class="hint">Best seller: ${esc(s.top[0])}, ${s.top[1]}</p>` : '', s.move ? `<p class="hint">Biggest change: ${esc(s.move[0])}, ${s.move[1] > 0 ? '+' : '−'}${Math.abs(s.move[1])}</p>` : '', s.out.length ? `<p class="hint">Sold out: ${s.out.map(esc).join(', ')}</p>` : ''].join('') : '';
   if (ins || miss.length || (open && plan.length)) C.por = card('Sales', `${open && plan.length ? `<p class="hint">Planned for today: ${plan.map(([r, n]) => `${esc(r.name)} ${n}`).join(', ')}</p>` : ''}${ins}${miss.length ? `<p class="hint" style="margin-top:8px">Sales not written down yet:</p><div class="acc-c">${miss.map(d => `<button class="chip" onclick="${day(d)}">${dShort(d)}</button>`).join('')}</div>` : ''}`, day(t), 'Portions');
-  const order = open ? ['ev', 'at', 'me', 'team', 'note', 'por', 'wx'] : ['ev', 'at', 'note', 'me', 'team', 'por', 'wx'], had = document.activeElement?.id === 'td-q', q = $id('td-q')?.value || '';
+  const order = open ? ['tp', 'ev', 'at', 'me', 'team', 'note', 'por', 'wx'] : ['tp', 'ev', 'at', 'note', 'me', 'team', 'por', 'wx'], had = document.activeElement?.id === 'td-q', q = $id('td-q')?.value || '';
   $id('today-body').innerHTML = `<p class="hint td-date">${new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })}${open ? '' : ' · closed'}</p>${order.map(k => C[k] || '').join('')}<input type="search" id="td-q" class="td-q" aria-label="Find a recipe" placeholder="Find a recipe…" value="${esc(q)}" oninput="todayFind()"><div id="td-r"></div>`;
   if (q) todayFind(); if (had) $id('td-q').focus();
 }
@@ -3673,7 +3737,7 @@ function todayFind() {
   const q = normSearch($id('td-q').value), l = q ? S.recipes.filter(r => !r.hidden && normSearch(r.name).includes(q)).slice(0, 6) : [];
   $id('td-r').innerHTML = !q ? '' : l.map(r => `<button class="td-e" onclick="openPeek('${r.id}')"><b>${esc(r.name)}</b><small>${{ component: 'Component', event: 'Event dish' }[r.type] || 'Dish'}</small></button>`).join('') || '<p class="hint" style="padding:8px 2px">No recipe with that name.</p>';
 }
-async function todayTick(id) { const x = S.tdTasks.find(k => k.id === id); try { await must(db.from('prep_list').update({ status: 'done', done_at: new Date().toISOString() }).eq('id', id)); } catch (e) { return; } x.status = 'done'; drawToday(); fetchStatus().catch(() => {}); toast(`${x.title} done`); }
+async function todayTick(id) { const x = S.tdTasks.find(k => k.id === id); try { await must(db.from('prep_list').update({ status: 'done', done_at: new Date().toISOString() }).eq('id', id)); } catch (e) { return; } x.status = 'done'; drawToday(); fetchStatus().catch(() => {}); todayMake(); doneToast(id, x.title); }
 
 // ── RECIPE POPUP ──
 // event tasks for a plate recipe are counted in plates, other tasks in batches
@@ -3796,7 +3860,7 @@ async function enterApp() {
   db.from('chef_recipes').select('chef_id,recipe_id,recipes(id,name,type)').then(({ data }) => { if (data) S.chefRecipes = data; });
   db.from('recipes').select('*').order('name').then(({ data }) => { if (data && !S.recipes.length) S.recipes = data; });
   const to = location.hash.slice(1); goTo(titles[to] ? to : to === 'stock' ? 'pantry' : 'today');
-  fetchStatus().catch(() => {}); loadStaff().catch(() => {}); initRealtime();
+  fetchStatus().catch(() => {}); loadStaff().catch(() => {}); initRealtime(); openHash();
 }
 function showLogin(msg) { $id('login-screen').style.display = 'flex'; $id('app').style.display = 'none'; $id('login-error').textContent = msg || ''; }
 async function tryLogin() {
